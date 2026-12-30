@@ -1,0 +1,334 @@
+\section[Unsigned-Sphere Collapse and Negative Vertex-Cover Reduction]{Unsigned-Sphere Collapse, Negative Vertex-Cover Reduction, and the Sign-Graph Dichotomy}
+\label{sec:vc-blowup}
+
+For any nonzero weight vector $\beta \in \Cut_n^* \setminus \{0\}$ on $V = [n]$, let
+\begin{equation}
+  G_-(\beta) := \big(V,\; \{\{i, j\} : \beta_{ij} < 0\}\big)
+\end{equation}
+denote its negative-edge graph, and let $\tau_-(\beta) := \min\{|B| : B \subseteq V,\; \beta_{ij} \ge 0 \;\forall\,i, j \in V \setminus B\}$ denote the minimum vertex-cover number of $G_-(\beta)$ (since $W(\beta) > 0$, $\tau_-(\beta) \ge 1$). For every integer $q \ge 1$, define
+\begin{equation}
+  \Fmax(\tau_- = q) := \sup_{d \ge 1}\;\sup_{\substack{X \subset \HH^d \\ \text{finite}}}\;\sup_{\substack{\beta \in \Cut_{|X|}^* \setminus \{0\} \\ \tau_-(\beta) \le q}} F_{P(X)}(\beta).
+\end{equation}
+Recall also from Section~\ref{sec:prelim} that $\NT_n \subset \Cut_n^*$ already collapses to $F_P(\beta) \le 1$ universally (Theorem~\ref{thm:nt-collapse}). This section proves that bounded $\tau_-(\beta)$ forces uniform boundedness across all ranks and sharpens the bound to $\Fbdry(q)\,\Fmax(q)$, whereas unbounded $\tau_-(\beta)$ causes divergence even at finite radius and even when $G_-(\beta)$ is bipartite.
+
+\subsection{Single-Cover Collapse and Finite-Radius Unsigned-Sphere Collapse}
+
+\begin{theorem}[Exact Single-Cover Collapse]
+\label{thm:single-cover}
+Across all $d \ge 1$, all finite $X \subset \HH^d$, and all $\beta \in \Cut_{|X|}^* \setminus \{0\}$ with $\tau_-(\beta) = 1$,
+\begin{equation}
+  F_{P(X)}(\beta) \le 2, \qquad \text{so} \qquad \Fmax(\tau_- = 1) = 2.
+\end{equation}
+In particular, if $X = X_{(R_0, \dots, R_0)}(U, \{o\})$ lies on a sphere of equal radius $R_0 > 0$ around the cover vertex $o$ and $\beta_{UU} \ge 0$, then
+\begin{equation}
+  F_{P(X)}(\beta) \le 2 - \sech^2 R_0,
+\end{equation}
+attained sharply whenever $U$ contains an antipodal pair $\{u, -u\}$.
+\end{theorem}
+
+\begin{proof}
+\noindent\textbf{Step 1 (Degree slacks and logarithmic expansion).}
+Let $o \in X$ cover $G_-(\beta)$, and label the remaining vertices $x_1, \dots, x_m$. By an $O^+(1, d)$ isometry, place $o = (1, 0)$ and write $x_i = (\cosh R_i, \sinh R_i\,u_i)$ with $R_i \ge 0$ and $u_i \in S^{d-1}$. Since $\{o\}$ covers $G_-(\beta)$, $\beta_{ij} \ge 0$ for all $1 \le i < j \le m$. Normalize $W(\beta) = 1$, so $\sum_{i < j} \beta_{ij} + \sum_{i=1}^m \beta_{io} = -1$. Summing the singleton cut slacks $d_i(\beta) = -\sum_{j \neq i}\beta_{ij} - \beta_{io} \ge 0$ over $i = 1, \dots, m$ yields $2\sum_{i < j} \beta_{ij} + \sum_{i=1}^m \beta_{io} = -\sum_{i=1}^m d_i(\beta) \le 0$. Subtracting $-1$ gives $\sum_{1 \le i < j \le m} \beta_{ij} \le 1$. Expanding $\log P_{ij}$ and $\log P_{io}$ yields
+\[
+  \log F_{P(X)}(\beta) = -\sum_{i=1}^m d_i(\beta)\log\cosh R_i + \sum_{1 \le i < j \le m} \beta_{ij}\log\big(1 - \tanh R_i \tanh R_j\,(u_i \cdot u_j)\big).
+\]
+
+\medskip\noindent\textbf{Step 2 (Pointwise upper bound and sharpness).}
+Since $d_i(\beta) \ge 0$, $\log\cosh R_i \ge 0$, $\beta_{ij} \ge 0$, and $1 - \tanh R_i \tanh R_j\,(u_i \cdot u_j) < 2$, it follows that $\log F_{P(X)}(\beta) \le (\sum_{i < j} \beta_{ij})\log 2 \le \log 2$. When $R_1 = \dots = R_m = R_0$, $1 - \tanh^2 R_0\,(u_i \cdot u_j) \le 1 + \tanh^2 R_0 = 2 - \sech^2 R_0$ gives $F_{P(X)}(\beta) \le 2 - \sech^2 R_0$, attained on $U = \{u, -u\}$ with $\beta_{12} = +1$, $\beta_{1o} = \beta_{2o} = -1$. Sending $R_0 \to \infty$ gives $\Fmax(\tau_- = 1) = 2$.
+\end{proof}
+
+Define the finite- and unequal-radii unsigned-sphere constant for each integer $q \ge 1$:
+\begin{equation}
+  \Fsphplus(q) := \sup_{d \ge 1}\;\sup_{\substack{U \subset S^{d-1} \\ \text{finite}}}\;\sup_{R \in [0, \infty)^{|U|}}\;\sup_{\substack{\beta \in \Cut_{|U|+q}^* \setminus \{0\} \\ \beta_{UU} \ge 0}} F_{P(X_R(U, O_q))}(\beta).
+\end{equation}
+For $q \ge 2$, let $D_0^{(q)}$ denote the single-cut metric certifying $T_q = \log\Fbdry(q)$ in Theorem~\ref{thm:all-q-exact}(ii):
+\begin{itemize}[leftmargin=1.8em,itemsep=0.2em]
+  \item For even $q = 2m \ge 2$ (hemisphere cut $p = \frac{1}{2}$, uniform $m$-subset $s = \frac{1}{2}$, weight $w_{2m}^* > 0$): $D_0^{(2m)}(o_a, o_b) = T_{2m} = \frac{m}{2m - 1}w_{2m}^*$, $D_0^{(2m)}(z_i, o_a) = M_{UO}(2m) = \frac{1}{2}w_{2m}^*$, and $D_0^{(2m)}(z_i, z_j) = M_{UU}^{(2m)}(\theta_{ij})$.
+  \item For odd $q = 2m + 1 \ge 3$ (halfspace threshold $t_q^* > 0$, $p_q^* = \Phi(-t_q^*) < \frac{1}{2}$, $s_m = \frac{m}{2m+1}$, weight $w_{2m+1}^* > 0$): $D_0^{(2m+1)}(o_a, o_b) = T_{2m+1} = \frac{m + 1}{2m + 1}w_{2m+1}^*$, $D_0^{(2m+1)}(z_i, o_a) = M_{UO}(2m + 1) = w_{2m+1}^*(p_q^* + s_m - 2p_q^* s_m)$, and $D_0^{(2m+1)}(z_i, z_j) = M_{UU}^{(2m+1)}(\theta_{ij})$.
+\end{itemize}
+In both parities, the envelope $F_q(\theta) := T_q + M_{UU}^{(q)}(\theta) - 2M_{UO}(q)$ satisfies $F_q(\theta) \ge \log(1 - \cos\theta)$ for all $\theta \in (0, \pi]$.
+
+\begin{lemma}[Strict Slack Negativity]
+\label{lem:kappa-neg}
+For every integer $q \ge 2$, the origin--sphere slack $\kappa_q := M_{UO}(q) - T_q$ is strictly negative:
+\begin{equation}
+  \kappa_{2m} = -\frac{w_{2m}^*}{2(2m - 1)} < 0,
+  \qquad \kappa_{2m+1} = -\frac{w_{2m+1}^*}{2(2m + 1)} - \frac{\frac{1}{2} - p_q^*}{2m + 1}\,w_{2m+1}^* < -\frac{w_{2m+1}^*}{2(2m + 1)} < 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Direct algebraic simplification gives both formulas; positivity of $w_q^*$ and $p_q^* = \Phi(-t_q^*) < \frac{1}{2}$ (since $t_q^* > 0$ for all odd $q \ge 3$) make every right-hand side strictly negative.
+\end{proof}
+
+\begin{theorem}[Exact Finite- and Unequal-Radii Unsigned-Sphere Collapse]
+\label{thm:unsigned-sphere}
+For every integer $q \ge 1$, every $d \ge 1$, every finite multiset $U = \{u_1, \dots, u_m\} \subset S^{d-1}$, every finite radius tuple $R \in [0, \infty)^m$, and every $\beta \in \Cut_{m+q}^* \setminus \{0\}$ satisfying $\beta_{UU} \ge 0$,
+\begin{equation}
+  F_{P(X_R(U, O_q))}(\beta) \le \Fbdry(q), \qquad \text{and hence} \qquad \Fsphplus(q) = \Fbdry(q) \quad (\forall\,q \ge 1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\noindent\textbf{Step 1 (Base case $q = 1$ and orthogonal spherical lift).}
+For $q = 1$, Theorem~\ref{thm:single-cover} yields $F_{P(X_R(U, \{o\}))}(\beta) \le 2 = \Fbdry(1)$. Fix $q \ge 2$ and normalize $W(\beta) = 1$. Lift $u_1, \dots, u_m \in S^{d-1}$ to unit vectors in $S^{d+m-1}$ via
+\[
+  z_i := \big((\tanh R_i)u_i,\; (\sech R_i)e_i\big) \in S^{d+m-1} \qquad (1 \le i \le m),
+\]
+where $\{e_1, \dots, e_m\}$ are orthonormal vectors orthogonal to $\R^d$. Then $\|z_i\|_2 = 1$ and $z_i \cdot z_j = \tanh R_i \tanh R_j (u_i \cdot u_j) \in (-1, 1)$ strictly for every $1 \le i < j \le m$, so $\theta_{ij} := \arccos(z_i \cdot z_j) \in (0, \pi)$ and $\log(1 - \tanh R_i \tanh R_j(u_i \cdot u_j)) = \log(1 - \cos\theta_{ij})$.
+
+\medskip\noindent\textbf{Step 2 (Cut-metric pairing and envelope collapse).}
+Applying $D_0^{(q)} \in \Cut_{m+q}$ to $Z \cup O_q$ gives $\log F_{P(X_R(U, O_q))}(\beta) - T_q \le \sum_{x < y} \beta_{xy}(\log P_{xy} + T_q - (D_0^{(q)})_{xy})$. Expanding the three blocks $(o_a, o_b)$, $(u_i, o_a)$, and $(u_i, u_j)$ and collecting $\log\cosh R_i - \kappa_q$ with coefficient $\deg_\beta(u_i) = -d_i(\beta) \le 0$ yields
+\[
+  \log F_{P(X_R(U, O_q))}(\beta) - T_q \le -\sum_{i=1}^m (\log\cosh R_i - \kappa_q)\,d_i(\beta) - \sum_{1 \le i < j \le m} \beta_{ij}\big(F_q(\theta_{ij}) - \log(1 - \cos\theta_{ij})\big) \le 0,
+\]
+because $-\kappa_q > 0$ (Lemma~\ref{lem:kappa-neg}), $\log\cosh R_i \ge 0$, $d_i(\beta) \ge 0$, $\beta_{ij} \ge 0$, and $F_q(\theta_{ij}) \ge \log(1 - \cos\theta_{ij})$. Thus $\Fsphplus(q) \le e^{T_q} = \Fbdry(q)$. Since the extremal witnesses in Theorem~\ref{thm:all-q-exact}(ii) satisfy $\beta_{UU} \ge 0$, equality $\Fsphplus(q) = \Fbdry(q)$ holds for every $q \ge 1$.
+\end{proof}
+
+\subsection{Sharp Negative-Vertex-Cover Rank Reduction}
+
+\begin{theorem}[Sharp Negative-Vertex-Cover Rank Reduction]
+\label{thm:sharp-vc}
+Let $d \ge 1$, let $X = A \cup B \subset \HH^d$ be a finite point set with $|B| = q \ge 1$, and let $\beta \in \Cut_{|X|}^* \setminus \{0\}$ satisfy $\beta_{AA} \ge 0$ (so $B$ is a vertex cover of $G_-(\beta)$, with arbitrary signs inside $B$ and across $A \times B$). Set $W := \operatorname{span}(B) \subset \R^{1, d}$ and $s := \dim W \le q$. Then
+\begin{equation}
+  F_{P(X)}(\beta) \le \Fbdry(q)\,\Fmax(s) \le \Fbdry(q)\,\Fmax(q) \le \Fbdry(q)\,\FBC(q),
+\end{equation}
+where $\Fmax(1) = 1$, $\Fmax(2) = 2$, and $\FBC(r) := 2\exp\!\big(\frac{\psi(r/2) + \gamma}{2}\big)$ for $r \ge 2$ (Proposition~\ref{prop:brownian-crofton}). Consequently,
+\begin{equation}
+  \Fbdry(q) \le \Fmax(\tau_- = q) \le \Fbdry(q)\,\Fmax(q) \qquad (\forall\,q \ge 1),
+\end{equation}
+with strict cover-size separation
+\begin{equation}
+  2 = \Fmax(\tau_- = 1) < 2.11603225\ldots = \Fbdry(2) \le \Fmax(\tau_- = 2) \le 4.23206452 < e^{\pi/2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+If $q = 1$, then $s = 1$, $\Fmax(1) = 1$, and Theorem~\ref{thm:single-cover} gives $F_{P(X)}(\beta) \le 2 = \Fbdry(1)\,\Fmax(1)$. Assume $q \ge 2$ and normalize $W(\beta) = 1$. If $A = \emptyset$, then $\rank(P(X)) \le s$ gives $F_{P(X)}(\beta) \le \Fmax(s) < \Fbdry(q)\,\Fmax(s)$. Assume $A \neq \emptyset$. Pick $y_1 \in B$; in a frame with $y_1 = (1, 0, \dots, 0)$, any nonzero vector orthogonal to $y_1$ has zero time coordinate and strictly negative Lorentzian norm, so $W \cap W^\perp = \{0\}$. Hence $W$ is nondegenerate of Lorentzian signature $(1+, (s - 1)-)$ and $W^\perp$ is negative definite, inducing the Euclidean inner product $w \cdot w' := -\innerL{w}{w'}$ on $W^\perp$.
+
+Project each $x_i \in A$ orthogonally onto $W$: $x_i = u_i + w_i$ with $u_i \in W$ and $w_i \in W^\perp$. Then $\innerL{u_i}{u_i} = 1 + \|w_i\|_2^2 \ge 1$. Write $R_i := \operatorname{arsinh}\|w_i\|_2 \ge 0$, $\hat{x}_i := u_i / \cosh R_i \in \HH^{s-1} \subset W$, and $w_i = (\sinh R_i)n_i$ with unit $n_i \in W^\perp$ (or $n_i = 0$ if $R_i = 0$), forming $\hat{X} := \{\hat{x}_i\}_{i \in A} \cup B \subset \HH^{s-1}$ with Gram matrix $\bar{P}$ ($\rank(\bar{P}) \le s$). Direct expansion gives $P_{ab} = \bar{P}_{ab}$ ($a, b \in B$), $P_{ia} = (\cosh R_i)\bar{P}_{ia}$ ($i \in A, a \in B$), and
+\[
+  P_{ij} = \cosh R_i \cosh R_j\,\bar{P}_{ij}\,(1 - G_{ij}), \qquad G_{ij} := \frac{\tanh R_i \tanh R_j}{\bar{P}_{ij}}\,(n_i \cdot n_j) \qquad (i, j \in A).
+\]
+Collecting $\log\cosh R_i$ with coefficient $\deg_\beta(x_i) = -d_i(\beta) \le 0$ yields
+\[
+  \log F_{P(X)}(\beta) = \log F_{\bar{P}}(\beta) - \sum_{i \in A} d_i(\beta)\log\cosh R_i + \sum_{\substack{i < j \\ i, j \in A}} \beta_{ij}\log(1 - G_{ij}).
+\]
+Writing $\hat{x}_i \in \HH^{s-1}$ in Beltrami--Klein coordinates $\hat{v}_i \in B_2^{s-1}(1)$ gives $\bar{P}_{ij} = \frac{1 - \hat{v}_i \cdot \hat{v}_j}{\sqrt{1 - \|\hat{v}_i\|_2^2}\sqrt{1 - \|\hat{v}_j\|_2^2}}$, so the geometric series
+\[
+  M_{ij} := \frac{1}{\bar{P}_{ij}} = \sqrt{1 - \|\hat{v}_i\|_2^2}\sqrt{1 - \|\hat{v}_j\|_2^2}\sum_{k=0}^\infty (\hat{v}_i \cdot \hat{v}_j)^k
+\]
+converges absolutely and satisfies
+\[
+  \sum_{i,j \in A} c_i c_j M_{ij} = \sum_{k=0}^\infty \left\|\sum_{i \in A} c_i\sqrt{1 - \|\hat{v}_i\|_2^2}\,\hat{v}_i^{\otimes k}\right\|_2^2 \ge 0.
+\]
+Thus $M = (1/\bar{P}_{ij})$ is positive semidefinite with unit diagonal, and the Hadamard product $G = (\tanh R_i \tanh R_j) \circ M \circ (n_i \cdot n_j)$ is positive semidefinite with diagonal $G_{ii} \in [0, 1)$. Factor $G = \Xi\Xi^{\mathsf{T}}$ with rows $\xi_i \in \R^{|A|}$ ($\|\xi_i\|_2^2 = G_{ii} < 1$), and lift $A \cup B$ to unit vectors
+\[
+  z_i := \big(\xi_i,\; \sqrt{1 - G_{ii}}\,e_i,\; 0\big) \;\;(i \in A), \qquad z_a := (0,\; 0,\; f_a) \;\;(a \in B),
+\]
+so $z_i \cdot z_j = G_{ij} \in (-1, 1)$ strictly ($i \neq j \in A$) and $z_i \cdot z_a = z_a \cdot z_b = 0$. Applying the single-cut metric $D_0^{(q)} \in \Cut_{|A|+q}$ to $\{z_i\}_{i \in A} \cup B$ with $\theta_{ij} := \arccos(z_i \cdot z_j) \in (0, \pi)$ gives
+\[
+  -T_q \le \sum_{x < y} \beta_{xy}\big(T_q - (D_0^{(q)})_{xy}\big) = \kappa_q\sum_{i \in A} d_i(\beta) - \sum_{\substack{i < j \\ i, j \in A}} \beta_{ij}F_q(\theta_{ij}).
+\]
+Rearranging and using $\beta_{ij} \ge 0$, $F_q(\theta_{ij}) \ge \log(1 - \cos\theta_{ij})$, $d_i(\beta) \ge 0$, and Lemma~\ref{lem:kappa-neg} ($\kappa_q < 0$) yields
+\[
+  \sum_{\substack{i < j \\ i, j \in A}} \beta_{ij}\log(1 - G_{ij}) \le T_q + \kappa_q\sum_{i \in A} d_i(\beta) \le T_q = \log\Fbdry(q).
+\]
+By Proposition~\ref{prop:brownian-crofton}, $\log F_{\bar{P}}(\beta) \le \log\Fmax(s) \le \log\Fmax(q) \le \log\FBC(q)$, and $-\sum_{i \in A} d_i(\beta)\log\cosh R_i \le 0$. Summing gives $F_{P(X)}(\beta) \le \Fbdry(q)\,\Fmax(s)$. Finally, $\Fmax(\tau_- = q) \ge \Fbdry(q)$ follows from Theorem~\ref{thm:all-q-exact}(ii), whose witnesses satisfy $\beta_{UU} \ge 0$ (hence $\tau_-(\beta) \le q$).
+\end{proof}
+
+\begin{corollary}[Dimension-Free Bound for All Pure Clique-Webs]
+\label{cor:pure-clique-web}
+For integers $q \ge 2$ and $r \ge 1$, set $p := q + 2r + 1$ and $n := p + q$. The pure clique-web $CW_{q+2r+1, q}^r$ studied by Tang and Wang~\cite[Section~5.1, Theorem~1.10, and Proposition~5.4]{TW26} assigns weight $+1$ to the $q$-regular circulant web $\{\{i, j\} \subset [p] : r + 1 \le d_p(i, j) \le \lfloor p/2 \rfloor\}$, weight $-1$ to all $p q$ edges between $[p]$ and $B = [q]$, and weight $+1$ to all $\binom{q}{2}$ pairs in $B$ (normalized total weight $W = q(r + 1)$). Tang and Wang established the exact order-$7$ constant $F_{7,1} = \Theta^{5/4}$ ($\Theta = \frac{5+\sqrt{5}}{4}$) for $CW_{5,2}^1$ (denoted $CW_7^1$ in~\cite[Section~5.1]{TW26} and $CW_{7,2}^1$ in Section~\ref{sec:small-wheels}) and proved the general lower bounds $C_{n,r} \ge \max\{2^{q(r+1)-4}\Theta^5, L_{p,r}^{\mathrm{poly}}\}$ (\cite[Theorem~1.10 and Proposition~5.4]{TW26}). Because its negative-edge graph is $K_{q+2r+1, q}$ with vertex cover $B$ of size $q$, Theorem~\ref{thm:sharp-vc} yields the complementary dimension-free upper bound across every realization $P \in \Ln(\HH^d)$ (including symmetry-broken realizations with $q \ge 2r + 2$):
+\begin{equation}
+  F_{P(X)}(\beta_{CW}) \le \Fbdry(q)\,\Fmax(q) \le \Fbdry(q)\,\FBC(q)
+\end{equation}
+uniformly across all $r \ge 1$ and $d \ge 1$.
+\end{corollary}
+
+Table~\ref{tab:vc-comparison} lists the resulting numerical vertex-cover bounds across $q \in \{1, 2, 3, 4, 5, 6, 8, 10, 20\}$, improving the baseline $e^{\pi/2}\Fmax(q)$ by $e^{\pi/2}/\Fbdry(q) = 1 + \frac{\pi^{3/2}}{2\sqrt{q}} + O(q^{-1})$.
+
+\begin{table}[t]
+\centering
+\caption{Sharp negative-vertex-cover upper bounds $\Fbdry(q)\,\FBC(q)$ vs.\ the $e^{\pi/2}$ baseline.}
+\label{tab:vc-comparison}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rlllll@{}}
+\toprule
+$q$ & Exact $\Fbdry(q)$ & $\Fmax(q)$ upper bound & Theorem~\ref{thm:sharp-vc} bound & $e^{\pi/2}$ baseline & Improvement \\
+\midrule
+$1$  & $2$              & $1$ (exact)  & $2$ (exact)             & $4.81047739$  & $2.4052\times$ \\
+$2$  & $2.1160322576$   & $2$ (exact)  & $4.23206452 < e^{\pi/2}$ & $9.62095477$  & $2.2733\times$ \\
+$3$  & $2.2608551950$   & $2.71828183$ & $6.14564160$            & $13.07623326$ & $2.1277\times$ \\
+$4$  & $2.3530760469$   & $3.29744254$ & $7.75913307$            & $15.86227277$ & $2.0443\times$ \\
+$5$  & $2.4554491871$   & $3.79366789$ & $9.31515875$            & $18.24935360$ & $1.9591\times$ \\
+$6$  & $2.5224650277$   & $4.23400003$ & $10.68011702$           & $20.36756140$ & $1.9071\times$ \\
+$8$  & $2.6517786650$   & $5.00188003$ & $13.26387875$           & $24.06143074$ & $1.8141\times$ \\
+$10$ & $2.7557373449$   & $5.66787262$ & $15.61916824$           & $27.26517302$ & $1.7456\times$ \\
+$20$ & $3.0879211936$   & $8.22872686$ & $25.40966007$           & $39.58410443$ & $1.5578\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Non-Commuting Limit Blowup and Pure Bipartite-Negative Blowup}
+
+To keep the finite-$k$ blowup arguments self-contained, I first assemble three elementary spherical concentration estimates on $S^k$.
+
+\begin{lemma}[Spherical Cap-Shell, Equatorial Tail, and All-Pairs Log Bounds]
+\label{lem:sphere-tails}
+For every integer $k \ge 16$ and $\beta \in (0, \frac{\pi}{2}]$, let $C_\beta := \{u \in S^k : u_1 \ge \cos\beta\}$ have normalized measure $V_k(\beta) := \sigma_k(C_\beta)$. Then:
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item \emph{(Cap-shell inequality.)} For every $\lambda \in [0, 1]$, $\Prob_{u \in C_\beta}(\sqrt{1 - u_1^2} \le \lambda\sin\beta) \le \lambda^k$.
+  \item \emph{(Equatorial tails on $S^{k-1}$.)} Let $w \sim \sigma_{k-1}$. For every $t > 0$, $\Prob(w_1 \ge t) \le e^{-(k-3)t^2/2}$, and $\Prob(w_1 \le -\frac{1}{\sqrt{k}}) > \frac{1}{30}$.
+  \item \emph{(All-pairs logarithmic bound.)} For every $R \ge 0$,
+  \begin{equation}
+    \E_{u, v \sim \sigma_k}\big[\log(\cosh^2 R - \sinh^2 R\,(u \cdot v))\big]
+    \ge 2\log\cosh R + \frac{\psi(\frac{k}{2}) - \psi(\frac{k + 1}{2})}{2}
+    > 2\log\cosh R - \frac{1}{k}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(i)} Substituting $y = \sin\psi = \sqrt{1 - u_1^2} \in [0, \sin\beta]$ writes the normalized $\psi$-density on $C_\beta$ as proportional to $y^{k-1}h(y)$ with $h(y) := (1 - y^2)^{-1/2}$ increasing on $[0, \sin\beta]$. Because $h(y) \le h(\lambda\sin\beta)$ on $[0, \lambda\sin\beta]$ and $h(y) \ge h(\lambda\sin\beta)$ on $[\lambda\sin\beta, \sin\beta]$,
+\[
+  \frac{\int_0^{\lambda\sin\beta} y^{k-1}h(y)\,dy}{\int_{\lambda\sin\beta}^{\sin\beta} y^{k-1}h(y)\,dy} \le \frac{\int_0^{\lambda\sin\beta} y^{k-1}\,dy}{\int_{\lambda\sin\beta}^{\sin\beta} y^{k-1}\,dy} = \frac{\lambda^k}{1 - \lambda^k},
+\]
+which rearranges to $\Prob_{u \in C_\beta}(y \le \lambda\sin\beta) \le \lambda^k$.
+
+\emph{(ii)} On $S^{k-1}$, $w_1 \in [-1, 1]$ has density $Z_{k-1}^{-1}(1 - x^2)^{(k-3)/2}$ with
+\[
+  Z_{k-1} = \frac{\sqrt{\pi}\Gamma((k-1)/2)}{\Gamma(k/2)} \in \left(\sqrt{\frac{2\pi}{k}},\, \sqrt{\frac{2\pi}{k-2}}\right]
+\]
+by log-convexity of $\Gamma$. Since $1 - x^2 \le e^{-x^2}$ and $x^2 \ge (x - t)^2 + t^2$ for $x \ge t > 0$,
+\[
+  \Prob(w_1 \ge t) \le \frac{1}{\sqrt{2\pi/k}}\int_t^\infty e^{-\frac{k-3}{2}x^2}\,dx \le \frac{1}{2}\sqrt{\frac{k}{k - 3}}\,e^{-\frac{k-3}{2}t^2} \le e^{-\frac{k-3}{2}t^2}.
+\]
+For $t = -1/\sqrt{k}$ ($k \ge 16$), restricting to $x \in [-2/\sqrt{k}, -1/\sqrt{k}]$ gives $(1 - x^2)^{(k-3)/2} \ge (1 - \frac{4}{k})^{k/2} \ge (\frac{3}{4})^8 > \frac{1}{10}$, so $\Prob(w_1 \le -\frac{1}{\sqrt{k}}) \ge \frac{k^{-1/2}\cdot(1/10)}{\sqrt{2\pi/(k-2)}} > \frac{1}{30}$.
+
+\emph{(iii)} Set $X := u \cdot v$ and $\lambda := \tanh^2 R \in [0, 1)$. Expanding $\log(1 - \lambda X)$ and using $X \stackrel{d}{=} -X$ yields
+\[
+  \E\big[\log(1 - \lambda X)\big] = -\sum_{m=1}^\infty \frac{\lambda^{2m}}{2m}\E[X^{2m}] \ge -\sum_{m=1}^\infty \frac{1}{2m}\E[X^{2m}] = \frac{1}{2}\E\big[\log(1 - X^2)\big].
+\]
+Since $X^2 \sim \operatorname{Beta}(\frac{1}{2}, \frac{k}{2})$, $\E[\log(1 - X^2)] = \psi(\frac{k}{2}) - \psi(\frac{k + 1}{2})$. Gauss's digamma series gives $\psi(\frac{k+1}{2}) - \psi(\frac{k}{2}) = \sum_{n=0}^\infty (\frac{1}{n + k/2} - \frac{1}{n + (k+1)/2}) < \sum_{n=0}^\infty (\frac{1}{n + k/2} - \frac{1}{n + k/2 + 1}) = \frac{2}{k}$, completing the proof upon adding $2\log\cosh R$.
+\end{proof}
+
+Fix $k \ge 16$, $\theta_0 \in (0, \frac{\pi}{2})$, $\delta \in (0, \frac{1}{2}]$, $M \ge 1$, and $q \ge 2$. On $S^k \cup O_q$, define the signed spherical-cap weight system $\mathcal{W}_q(k, \theta_0, M, \delta)$ with total weight $-1$: weight $+(M + 1)$ uniformly on $S^k \times S^k$, weight $-1$ on the normalized acute cap $\1_{u \cdot v \ge \cos\theta_0}/V_k(\theta_0)$, weight $-(2M + \delta)$ uniformly on $S^k \times O_q$, and weight $\frac{2(M - 1 + \delta)}{q(q - 1)}$ on each of the $\binom{q}{2}$ distinct pairs of $O_q$. For measurable $A \subset S^k$ of measure $p = \sigma_k(A) \in [0, \frac{1}{2}]$ and $O_1 \subset O_q$ of size $j = q s \in \{0, \dots, q\}$ ($\Delta := s - p$), define $D_A^{(k)}(\le \theta_0) := V_k(\theta_0)^{-1}\iint_{u \cdot v \ge \cos\theta_0}\1_{u \in A \neq v \in A}\,d\sigma_k^2$ and the discrete-$q$ cut value
+\begin{equation}
+  \mathrm{cut\_val}_q(A, s) := (M + 1)2p(1 - p) - D_A^{(k)}(\le \theta_0) - (2M + \delta)(p + s - 2ps) + (M - 1 + \delta)\frac{2q}{q - 1}s(1 - s).
+\end{equation}
+
+\begin{theorem}[Non-Commuting Limit Blowup and Sharpened Rank-$r$ Lower Bound]
+\label{thm:noncommuting}
+\mbox{}
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item \emph{(Discrete-$q$ spherical-cap cut criterion.)} For every $A \subset S^k$ ($p \in [0, \frac{1}{2}]$) and $s = j/q \in [0, 1]$ ($\Delta = s - p$),
+  \begin{equation}
+    \mathrm{cut\_val}_q(A, s) = -2(M - 1 + \delta)\Delta^2 - (2 - \delta)(1 - 2p)\Delta - D_A^{(k)}(\le \theta_0) + \frac{2s(1 - s)}{q - 1}(M - 1 + \delta).
+  \end{equation}
+  Setting $M - 1 + \delta := D_{\min}^{-1}$ with $D_{\min} \in (0, \frac{1}{4}]$, if $D_A^{(k)}(\le \theta_0) \ge (2 - \delta)p$ for $p \le p_1 \le \frac{1}{4}$, $D_A^{(k)}(\le \theta_0) \ge D_{\min}$ for $p \in [p_1, \frac{1}{2}]$, and $q - 1 \ge D_{\min}^{-2}$, then $\mathrm{cut\_val}_q(A, j/q) \le 0$ for all $A \subset S^k$ and all $j \in \{0, \dots, q\}$.
+  \item \emph{(Non-commuting boundary-limit blowup.)} For every integer $q \ge \lceil e^{10^5} \rceil$ and every integer rank $r \ge \lceil e^{10^5} \rceil$,
+  \begin{equation}
+    \Fsph(q) \ge \frac{\log q}{5000\,\log\log\log q}, \qquad \Fmax(r) \ge \frac{\log r}{5000\,\log\log\log r}.
+  \end{equation}
+  In particular, sending $R_{\min} \to \infty$ before $|U| \to \infty$ gives $\Fbdry(q) \le e^{\pi/2}$, whereas sending $|U| \to \infty$ at finite $R$ gives $\Fsph(q) \to +\infty$. Combined with Proposition~\ref{prop:brownian-crofton},
+  \begin{equation}
+    \frac{\log r}{5000\,\log\log\log r} \le \Fmax(r) \le 2\exp\!\left(\frac{\psi(r/2) + \gamma}{2}\right) < \sqrt{2e^\gamma\,r} \qquad (r \ge \lceil e^{10^5} \rceil).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(i)} Expanding $(M + 1)2p(1 - p) - (2M + \delta)(p + s - 2ps) + (M - 1 + \delta)2s(1 - s)$ cancels $p(1 - p)$ and gives $-2(M - 1 + \delta)\Delta^2 - (2 - \delta)(1 - 2p)\Delta$; the discrete fraction $\frac{2q}{q-1}s(1 - s) = 2s(1 - s) + \frac{2s(1 - s)}{q - 1}$ adds the last term. Set $M - 1 + \delta = D_{\min}^{-1}$ and assume $q - 1 \ge D_{\min}^{-2}$ with $D_{\min} \le \frac{1}{4}$, $\delta \le \frac{1}{2}$, and $p_1 \le \frac{1}{4}$.
+\begin{itemize}[leftmargin=1.8em,itemsep=0.2em]
+  \item For $p \le p_1$ ($D_A^{(k)}(\le \theta_0) \ge (2 - \delta)p$): rearranging gives
+  \begin{align*}
+    \mathrm{cut\_val}_q(A, s) &\le -2(M - 1 + \delta)(s - p)^2 - 2(2 - \delta)p^2 \\
+    &\phantom{\le} + s\left[-(2 - \delta)(1 - 2p) + \frac{2(1 - s)(M - 1 + \delta)}{q - 1}\right] \le 0,
+  \end{align*}
+  because $(2 - \delta)(1 - 2p) \ge \frac{3}{4}$ while $\frac{2(1 - s)(M - 1 + \delta)}{q - 1} \le 2D_{\min} \le \frac{1}{2} < \frac{3}{4}$.
+  \item For $p \in [p_1, \frac{1}{2}]$ ($D_A^{(k)}(\le \theta_0) \ge D_{\min}$): maximizing the concave quadratic in $\Delta$ and using $2s(1 - s) \le \frac{1}{2}$ gives
+  \[
+    \mathrm{cut\_val}_q(A, s) \le \frac{(2 - \delta)^2(1 - 2p)^2}{8(M - 1 + \delta)} + \frac{M - 1 + \delta}{2(q - 1)} - D_{\min} \le \frac{4}{8}D_{\min} + \frac{1}{2}D_{\min} - D_{\min} = 0.
+  \]
+\end{itemize}
+
+\emph{(ii)} Let $L \ge 10^5$ denote either $\log q$ (for $\Fsph(q)$) or $\log r$ (for $\Fmax(r)$), and set
+\begin{align*}
+  \delta &:= \frac{1}{10\log L}, & \Lambda &:= \log\!\left(\frac{8}{\delta}\right) = \log(80\log L), & s_0 &:= \sin\theta_0 := \sqrt{\frac{640\Lambda}{L}}, \\
+  c &:= \frac{12\sqrt{\Lambda}}{s_0}, & \sinh R &:= \frac{1}{s_0}.
+\end{align*}
+Because $L \ge 10^5$ gives $\log\log L \ge 2.4434$, $\frac{\Lambda}{\log\log L} \le 1 + \frac{\log 80}{2.4434} < 2.80$, so $\delta < 0.0087 \le \frac{1}{2}$, $s_0^2 < \frac{1792\log\log L}{L} < 0.044 < 1$, and $2c^2 = \frac{288\Lambda}{s_0^2} = 0.45 L$. Set $D_{\min} := \frac{s_0}{400}e^{-2c^2} = \frac{s_0}{400}e^{-0.45L} < \frac{1}{4}$ and $M := 1 - \delta + D_{\min}^{-1}$. Since $s_0^2 > 640/L$ implies $s_0^{-2} < L$, $2\log(D_{\min}^{-1}) < 0.90 L + \log(160000L) < L - 1 < \log(e^L - 1)$ for all $L \ge 10^5$, giving $q - 1 \ge D_{\min}^{-2}$ when $L = \log q$. Choose $k := \lceil 100(M + 1) \rceil + 16$ for $\Fsph(q)$ and $k := r - 2 = e^L - 2$ for $\Fmax(r)$; in both cases $k \ge 4c^2$ and $(M + 1)/k \le 0.01$.
+
+For any measurable $A \subset S^k$ of measure $p \in (0, \frac{1}{2}]$, two-point polarization~\cite{BT76} (Lemma~\ref{lem:hemisphere-lb}(i)) yields $D_A^{(k)}(\le \theta_0) \ge D_{C_\alpha}^{(k)}(\le \theta_0) = 2p\,\Prob(v \notin C_\alpha \mid u \in C_\alpha, u \cdot v \ge \cos\theta_0)$ where $\sigma_k(C_\alpha) = p$. Writing $u_1 = \cos\phi$ ($\phi \le \alpha$), $\theta = \arccos(u \cdot v) \le \theta_0$, and $v_1 = \cos\phi\cos\theta + \sin\phi\sin\theta\,w_1$ ($w \sim \sigma_{k-1}$):
+\begin{itemize}[leftmargin=1.8em,itemsep=0.2em]
+  \item If $\cos\alpha \ge c/\sqrt{k}$ (note $p_1 := V_k(\arccos(c/\sqrt{k})) \le e^{-(k-2)c^2/(2k)} < e^{-0.11 L} < \frac{1}{4}$ by Lemma~\ref{lem:sphere-tails}(ii) applied on $S^k$, since $c^2 = 0.225 L$ and $k \ge 4c^2 = 0.90 L \ge 90{,}000$), set $\eta := \Lambda / k \le \frac{1}{576}$. By Lemma~\ref{lem:sphere-tails}(i), $\sin\phi \ge (1 - \eta)\sin\alpha$ and $\sin\theta \ge (1 - \eta)\sin\theta_0$ each fail with probability at most $(1 - \Lambda/k)^k \le e^{-\Lambda} = \frac{\delta}{8}$. On both events, $\sin^2\phi \ge (1 - 2\eta)\sin^2\alpha$ gives $\cos^2\phi \le \cos^2\alpha + 2\eta$, so $\cos\phi \le \sqrt{\cos^2\alpha + 2\eta} \le \cos\alpha + \frac{\eta}{\cos\alpha} = \cos\alpha + \frac{\Lambda}{k\cos\alpha}$; likewise $\cos\theta = \sqrt{1 - \sin^2\theta} \le 1 - \frac{1}{2}(1 - \eta)^2 s_0^2 < 1 - \frac{1}{3}s_0^2$. Hence $\cos\alpha - \cos\phi\cos\theta > \frac{1}{3}s_0^2\cos\alpha - \frac{\Lambda}{k\cos\alpha} \ge (\frac{1}{3} - \frac{1}{144})s_0^2\cos\alpha > \frac{1}{4}s_0^2\cos\alpha$ (using $k\cos^2\alpha\,s_0^2 \ge c^2 s_0^2 = 144\Lambda$). Thus $v_1 = \cos\phi\cos\theta + \sin\phi\sin\theta\,w_1 \ge \cos\alpha$ forces $w_1 > \frac{s_0^2\cos\alpha}{4\sin\phi\sin\theta} \ge \frac{s_0\cos\alpha}{4} \ge \frac{s_0 c}{4\sqrt{k}} = \frac{3\sqrt{\Lambda}}{\sqrt{k}}$, which has probability $< e^{-\frac{k-3}{2}\frac{9\Lambda}{k}} < \frac{\delta}{8}$ by Lemma~\ref{lem:sphere-tails}(ii). A union bound gives $D_{C_\alpha}^{(k)}(\le \theta_0) \ge (2 - \delta)p$.
+  \item If $\cos\alpha < c/\sqrt{k}$, setting $\epsilon_0 := \frac{s_0}{4\sqrt{k}}$ gives $x = \cos\phi \le \frac{c + 1/4}{\sqrt{k}} < \frac{3}{5}$ ($\sin\phi > \frac{4}{5}$, $x^2 \le \frac{2c^2}{k}$) for $u_1 \in [\cos\alpha, \cos\alpha + \epsilon_0]$. Using $Z_k \le \sqrt{2\pi/(k-1)} < \sqrt{3\pi/k}$ and $(1 - x^2)^{(k-2)/2} \ge e^{-k x^2} \ge e^{-2c^2}$ on $x \in [0, \frac{3}{5}]$ (since $-\log(1 - u) < 2u$ on $[0, \frac{9}{25}]$), the interval $u_1 \in [\cos\alpha, \cos\alpha + \epsilon_0]$ has probability $\ge \frac{\epsilon_0}{Z_k}e^{-2c^2} > \frac{s_0}{4\sqrt{3\pi}}e^{-2c^2}$. Whenever $u_1 \in [\cos\alpha, \cos\alpha + \epsilon_0]$, $\sin\theta \ge \frac{3}{4}s_0$ (probability $> \frac{1}{2}$), and $w_1 \le -\frac{1}{\sqrt{k}}$ (probability $> \frac{1}{30}$ by Lemma~\ref{lem:sphere-tails}(ii)), the point satisfies $v_1 \le (\cos\alpha + \frac{s_0}{4\sqrt{k}}) - \frac{4}{5}\cdot\frac{3}{4}s_0\cdot\frac{1}{\sqrt{k}} = \cos\alpha - \frac{7}{20}\frac{s_0}{\sqrt{k}} < \cos\alpha$. Multiplying independent probabilities ($120\sqrt{3\pi} < 400$) gives $D_{C_\alpha}^{(k)}(\le \theta_0) \ge \frac{s_0}{400}e^{-2c^2} = D_{\min}$.
+\end{itemize}
+By~(i), $\mathrm{cut\_val}_q(A, j/q) \le 0$ for all $A \subset S^k$ and $j \in \{0, \dots, q\}$ (and $\mathrm{cut\_val}(A, t) \le 0$ for all $t \in [0, 1]$ in the $q \to \infty$ continuum limit used for $\Fmax(r)$).
+
+On the acute cap $u \cdot v \ge \cos\theta_0$, $\cosh^2 R - \sinh^2 R\,(u \cdot v) \le 1 + \frac{1}{s_0^2}(1 - \cos\theta_0) < 2$. Combining this with Lemma~\ref{lem:sphere-tails}(iii) and $\delta\log\cosh R < \frac{1}{10\log L}(\frac{1}{2}\log L + \frac{1}{10}) < 0.051$, the continuum objective $\mathcal{J}$ satisfies
+\[
+  \mathcal{J} > (2 - \delta)\log\cosh R - \frac{M + 1}{k} - \log 2 > \log\frac{1}{s_0^2} - 0.051 - 0.01 - \log 2 > \log\frac{1}{s_0^2} - 0.755.
+\]
+Hence $e^{\mathcal{J}} > \frac{0.470 L}{1792\log\log L} > \frac{L}{5000\log\log L}$. Partitioning $S^k = \bigsqcup_{a=1}^N E_a$ into $N$ equal-measure cells of diameter $\le \varepsilon \to 0$ with representatives $u_a \in E_a$ and keeping $O_q$ exact for $\Fsph(q)$ (or sending $Q \to \infty$ for $\Fmax(r)$), zero-error cut transfer ($\langle \beta, \delta_{I \cup O_1}\rangle = \mathrm{cut\_val}_q(\bigcup_{a \in I} E_a, |O_1|/q) \le 0$) and $W(\beta) \to 1$ yield both lower bounds.
+\end{proof}
+
+\subsection{Pure Bipartite-Negative Blowup and the Sign-Graph Dichotomy}
+
+Eliminating all odd negative cycles and internal negative edges does not restore boundedness. Let $k \ge 16$, $\theta_0 \in (0, \frac{\pi}{2})$, $R > 0$, $\delta \in (0, \frac{1}{2}]$, and $M \ge 1$. Consider $V = A \sqcup B$ with $A = S^k_R$ and $B = B_1 \sqcup O$, where $B_1 = S^k_R$ is a second radius-$R$ sphere copy and $O$ is an origin clique at $(1, 0, \dots, 0) \in \HH^{k+1}$ (rank $r = k + 2$). Define the pure bipartite-negative weight system $\mathcal{W}_{\mathrm{bip}}(k, \theta_0, M, \delta)$ with total weight $-1$: $+M$ uniformly on $A \times A$, $0$ on $B_1 \times B_1$ and $B_1 \times O$, $+(M - 1 + \delta)$ uniformly on $O \times O$, $-1$ against $V_k(\theta_0)^{-1}\1_{u \cdot v \ge \cos\theta_0}\,d\sigma_k^2$ on $A \times B_1$, and $-(2M - 1 + \delta)$ uniformly on $A \times O$. Let $(\mathcal{T}_{\theta_0} f)(v) := V_k(\theta_0)^{-1}\int_{u \cdot v \ge \cos\theta_0} f(u)\,d\sigma_k(u)$ be the cap-averaging operator on $L^2(S^k, \sigma_k)$, and for measurable $A_1 \subset A$ ($\sigma_k(A_1) = p \in [0, \frac{1}{2}]$), $B_1' \subset B_1$, and origin split $t \in [0, 1]$, set
+\begin{align*}
+  D_{A_1, B_1'}^{\mathrm{acute}} &:= \frac{1}{V_k(\theta_0)}\iint_{u \cdot v \ge \cos\theta_0}\1_{u \in A_1 \neq v \in B_1'}\,d\sigma_k^2, \\
+  \mathrm{cut\_val}_{\mathrm{bip}}(A_1, B_1', t) &:= 2Mp(1 - p) + 2(M - 1 + \delta)t(1 - t) - (2M - 1 + \delta)(p + t - 2pt) - D_{A_1, B_1'}^{\mathrm{acute}}.
+\end{align*}
+Define the bipartite-negative supremum at rank $r$:
+\begin{equation}
+  \Fbip(r) := \sup\Big\{F_P(\beta) : n \ge 3,\; P \in \Ln,\; \rank(P) \le r,\; \beta \in \Cut_n^* \setminus \{0\},\; G_-(\beta)\text{ bipartite}\Big\}.
+\end{equation}
+
+\begin{theorem}[Two-Step Spherical-Cap Escape and Pure Bipartite-Negative Blowup]
+\label{thm:bipartite-blowup}
+\mbox{}
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item \emph{(Bipartite quadratic reduction and 2-step overlap bound.)} Writing $t = p + \Delta$,
+  \begin{equation}
+    \mathrm{cut\_val}_{\mathrm{bip}}(A_1, B_1', p + \Delta) = -2(M - 1 + \delta)\Delta^2 - (1 - \delta)(1 - 2p)\Delta - D_{A_1, B_1'}^{\mathrm{acute}},
+  \end{equation}
+  with
+  \[
+    \inf_{B_1'} D_{A_1, B_1'}^{\mathrm{acute}} = \E_{v \in S^k}\!\big[\min\big((\mathcal{T}_{\theta_0}\1_{A_1})(v),\, 1 - (\mathcal{T}_{\theta_0}\1_{A_1})(v)\big)\big] \ge p - \langle \1_{A_1}, \mathcal{T}_{\theta_0}^2 \1_{A_1} \rangle.
+  \]
+  Thus $\mathrm{cut\_val}_{\mathrm{bip}} \le 0$ holds when $p - \langle \1_{A_1}, \mathcal{T}_{\theta_0}^2 \1_{A_1} \rangle \ge (1 - \delta)p$ (for any $M \ge 1$), or when $p - \langle \1_{A_1}, \mathcal{T}_{\theta_0}^2 \1_{A_1} \rangle \ge D_{\min}^{(2)} > 0$ and $M \ge 1 + (8D_{\min}^{(2)})^{-1}$.
+  \item \emph{(Finite-$k$ 2-step cap-escape bounds.)} Set $\Lambda := \log(16/\delta)$ and $c_2 := \frac{24\sqrt{\Lambda}}{\sin\theta_0}$, and assume $k \ge 4c_2^2$. For every $A_1 \subset S^k$ of measure $p \in (0, \frac{1}{2}]$ and equal-measure cap $C_\alpha = \{u_1 \ge \cos\alpha\}$, $p - \langle \1_{A_1}, \mathcal{T}_{\theta_0}^2 \1_{A_1} \rangle \ge p - \langle \1_{C_\alpha}, \mathcal{T}_{\theta_0}^2 \1_{C_\alpha} \rangle$, which is at least $(1 - \delta)p$ when $\cos\alpha \ge c_2/\sqrt{k}$ and at least $D_{\min}^{(2)} := \frac{\sin\theta_0}{1600}e^{-2c_2^2}$ when $\cos\alpha < c_2/\sqrt{k}$.
+  \item \emph{(Unconditional pure bipartite-negative blowup.)} For every integer rank $r \ge \lceil e^{10^5} \rceil$,
+  \begin{equation}
+    \Fbip(r) \ge \sqrt{\frac{\log r}{25000\,\log\log\log r}} \longrightarrow +\infty.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(i)} Direct expansion cancels $p(1 - p)$ to yield the quadratic in $\Delta$. Setting $g(v) := (\mathcal{T}_{\theta_0}\1_{A_1})(v) \in [0, 1]$ gives $D_{A_1, B_1'}^{\mathrm{acute}} = \E[\1_{v \notin B_1'} g(v) + \1_{v \in B_1'}(1 - g(v))] \ge \E[\min(g(v), 1 - g(v))] \ge \E[g(v)(1 - g(v))] = p - \langle \1_{A_1}, \mathcal{T}_{\theta_0}^2\1_{A_1} \rangle$ because $\mathcal{T}_{\theta_0}$ is self-adjoint and $\E[g] = p$. In the first regime, $\Delta \in [-p, 0)$ gives $-(1 - \delta)(1 - 2p)\Delta \le (1 - \delta)p \le D_{A_1, B_1'}^{\mathrm{acute}}$; in the second, completing the square gives $\frac{(1 - \delta)^2(1 - 2p)^2}{8(M - 1 + \delta)} \le \frac{1}{8(M - 1)} \le D_{\min}^{(2)}$.
+
+\emph{(ii)} The kernel of $\mathcal{T}_{\theta_0}^2$ is $K_2(u \cdot w) := V_k(\theta_0)^{-2}\sigma_k(C(u, \theta_0) \cap C(w, \theta_0))$. Writing $2\psi = \arccos(u \cdot w)$ with $u = (\cos\psi, \sin\psi, 0, \dots)$ and $w = (\cos\psi, -\sin\psi, 0, \dots)$, a point $v \in S^k$ lies in the intersection iff $v_1\cos\psi - |v_2|\sin\psi \ge \cos\theta_0$, which shrinks by set inclusion as $\psi$ increases ($\psi \le \theta_0$ forces $v_1 > 0$). Hence $K_2(u \cdot w)$ is nondecreasing in $u \cdot w$. Two-point polarization~\cite{BT76} (Lemma~\ref{lem:hemisphere-lb}(i)) gives $\langle \1_{A_1}, \mathcal{T}_{\theta_0}^2 \1_{A_1} \rangle \le \langle \1_{C_\alpha}, \mathcal{T}_{\theta_0}^2 \1_{C_\alpha} \rangle$, so $p - \langle \1_{C_\alpha}, \mathcal{T}_{\theta_0}^2 \1_{C_\alpha} \rangle = \Prob(u \in C_\alpha, w \notin C_\alpha)$ for the 2-step cap chain $u \to v \to w$. Writing $v_1 = \cos\phi\cos\theta_1 + \sin\phi\sin\theta_1\,z_1$ and $w_1 = v_1\cos\theta_2 + \sin\psi\sin\theta_2\,z_2$ with $\phi = \arccos(u_1)$, $\psi = \arccos(v_1)$, $\theta_1, \theta_2 \le \theta_0$, and independent $z_1, z_2 \sim (w_1)_{S^{k-1}}$:
+\begin{itemize}[leftmargin=1.8em,itemsep=0.2em]
+  \item For $\cos\alpha \ge c_2/\sqrt{k}$ ($\eta := \Lambda/k \le \frac{1}{2304}$): by Lemma~\ref{lem:sphere-tails}(i)--(ii), each of the four bad events $\sin\phi \le e^{-\eta}\sin\alpha$, $\sin\theta_1 \le \frac{15}{16}\sin\theta_0$, $z_1 \ge \frac{1}{8}\cos\alpha\sin\theta_0$, and $z_2 \ge \frac{1}{5}\cos\alpha\sin\theta_0$ has probability $< \frac{\delta}{16}$. On their complement, $v_1 < \cos\alpha(1 - \frac{1}{5}\sin^2\theta_0)$ and $w_1 \le v_1\cos\theta_2 + \sin\theta_0\cdot\frac{1}{5}\cos\alpha\sin\theta_0 < \cos\alpha$, giving escape probability $\ge 1 - \frac{4\delta}{16} > 1 - \delta$.
+  \item For $\cos\alpha < c_2/\sqrt{k}$: taking $u_1 \in [\cos\alpha, \cos\alpha + \frac{\sin\theta_0}{4\sqrt{k}}]$ ($\Prob \ge \frac{\sin\theta_0}{4\sqrt{3\pi}}e^{-2c_2^2}$), $\sin\theta_1 \ge \frac{3}{4}\sin\theta_0$ ($\Prob \ge \frac{1}{2}$), $z_1 \le -1/\sqrt{k}$ ($\Prob > \frac{1}{30}$), and $z_2 \le 0$ ($\Prob = \frac{1}{2}$) yields $v_1 < \cos\alpha$ and $w_1 \le v_1\cos\theta_2 < \cos\alpha$, with product probability $\ge \frac{\sin\theta_0}{1600}e^{-2c_2^2} = D_{\min}^{(2)}$.
+\end{itemize}
+
+\emph{(iii)} For $r \ge \lceil e^{10^5} \rceil$, set $k := r - 2$, $L := \log r \ge 10^5$, $\delta := \frac{1}{10\log L}$, $\Lambda := \log(160\log L)$, $s_0 := \sin\theta_0 := \sqrt{\frac{1440\Lambda}{L}}$, $c_2 := \frac{24\sqrt{\Lambda}}{s_0}$, $\sinh R := \frac{1}{s_0}$, $D_{\min}^{(2)} := \frac{s_0}{1600}e^{-0.80L}$, and $M := 1 + (8D_{\min}^{(2)})^{-1}$. Then $\frac{\Lambda}{\log\log L} < 3.10$, $s_0^2 < \frac{4464\log\log L}{L} < 0.11$, $2c_2^2 = 0.80L$, $k \gg 4c_2^2$, and $M/k < 0.001$. By~(i)--(ii), $\mathrm{cut\_val}_{\mathrm{bip}} \le 0$ globally. Lemma~\ref{lem:sphere-tails}(iii) gives
+\[
+  \mathcal{J}_{\mathrm{bip}} > (1 - \delta)\log\cosh R - \frac{M}{k} - \log 2 > \log\frac{1}{s_0} - 0.051 - 0.001 - \log 2 > \log\frac{1}{s_0} - 0.746,
+\]
+so $e^{\mathcal{J}_{\mathrm{bip}}} > \frac{0.474}{\sqrt{4464}}\sqrt{\frac{L}{\log\log L}} > \sqrt{\frac{\log r}{25000\log\log\log r}}$. Partitioning $S^k = \bigsqcup_{a=1}^N E_a$ into $N$ equal-measure cells of diameter $\le \varepsilon \to 0$ with $A = \{x_a\}_{a=1}^N$, $B_1 = \{y_b\}_{b=1}^N$ ($x_a = y_a = (\cosh R, \sinh R\,u_a)$), $O_Q = \{o_j\}_{j=1}^Q$, weights $\beta_{x_a x_b} = \frac{2M}{N^2}$, $\beta_{y_a y_b} = \beta_{y_a o_j} = 0$, $\beta_{o_i o_j} = \frac{2(M - 1 + \delta)}{Q^2}$, $\beta_{x_a y_b} = -V_k(\theta_0)^{-1}\iint_{E_a \times E_b}\1_{u\cdot v \ge \cos\theta_0}\,d\sigma_k^2$ (for all $a, b$), and $\beta_{x_a o_j} = -\frac{2M - 1 + \delta}{NQ}$ gives a strictly bipartite negative-edge graph $G_-(\beta)$ between $A$ and $B_1 \cup O_Q$ with zero-error cut validity $\mathrm{cut\_val}_{\mathrm{bip}} \le 0$, $W(\beta) \to 1$, and ratio converging to $e^{\mathcal{J}_{\mathrm{bip}}}$.
+\end{proof}
+
+\begin{corollary}[Sign-Graph Dichotomy]
+\label{cor:sign-dichotomy}
+For any family $\mathcal{F}$ of negative-edge graphs $G_-(\beta)$:
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item If $\sup_{G \in \mathcal{F}} \tau_-(G) = q < \infty$, then $\sup\{F_P(\beta) : n \ge 3,\; P \in \Ln,\; \beta \in \Cut_n^* \setminus \{0\},\; G_-(\beta) \in \mathcal{F}\} \le \Fbdry(q)\,\Fmax(q) < \infty$ uniformly across all ranks $r \ge 2$ and arbitrary signs inside the cover $B$.
+  \item Conversely, if $\sup_{G \in \mathcal{F}} \tau_-(G) = \infty$, infinite blowup $\sup F_P(\beta) = +\infty$ occurs even when every $G \in \mathcal{F}$ is bipartite ($\chi(G) = 2$, $\beta_{AA} \ge 0$, $\beta_{BB} \ge 0$, $\beta_{AB} \le 0$), at explicit rank-$r$ rate $\Omega(\sqrt{\log r / \log\log\log r})$.
+\end{enumerate}
+\end{corollary}

@@ -1,0 +1,348 @@
+\section{Universal All-$q$ Hypermetric Collapse in $\HH^3$ and $\HH^2$}
+\label{sec:hypermetric}
+
+\subsection{Hypermetric Vertex-Splitting and RKHS Multiplication Log-Majorization}
+
+Tang and Wang~\cite{TW26} showed that every integer hypermetric reduces by vertex-splitting to the unit-weight complete bipartite case $K_{q, q+1}$ ($u_q = (1^{q+1}, (-1)^q)$, total weight $W(K_{q,q+1}) = q$). Lemma~\ref{lem:vertex-splitting} records a self-contained quantitative formulation of this reduction tracking the multiplicity-tightening exponent $q(b)/W(b) \le 1$ required in Theorem~\ref{thm:h3-boundary-hyp} and Corollary~\ref{cor:hypermetric-multiplicity}.
+
+\begin{lemma}[Hypermetric Vertex-Splitting with Multiplicity Factor; cf.\ {\cite{TW26}}]
+\label{lem:vertex-splitting}
+Let $b \in \Z^n$ satisfy $\sum_{i=1}^n b_i = 1$, and define
+\begin{equation}
+  q(b) := \sum_{b_r < 0} |b_r| = \frac{\|b\|_1 - 1}{2}, \qquad W(b) := \frac{\|b\|_2^2 - 1}{2}.
+\end{equation}
+Then $\sum_{b_i > 0} b_i = q(b) + 1$, $q(b) \le W(b)$ (with equality if and only if $b_i \in \{-1, 0, 1\}$ for all $i$), and splitting each vertex $i$ into $|b_i|$ coincident copies embeds $\beta^{(b)}$ into $\beta_{K_{q(b), q(b)+1}}$ with
+\begin{equation}
+  F_P(\beta^{(b)}) = F_{\tilde{P}}(\beta_{K_{q(b), q(b)+1}})^{q(b)/W(b)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Because $\sum_{b_i > 0} b_i - \sum_{b_i < 0} |b_i| = \sum_{i=1}^n b_i = 1$, the positive-weight copies number $q(b) + 1$ and the negative-weight copies number $q(b)$. Since $b_i^2 \ge |b_i|$ for every $b_i \in \Z$, $W(b) = \frac{1}{2}(\sum b_i^2 - 1) \ge \frac{1}{2}(\sum |b_i| - 1) = q(b)$, with equality iff $b_i^2 = |b_i|$ for all $i$. Under coincident splitting, every pair of identical copies contributes $\log P_{ii} = \log 1 = 0$, so the numerator $\sum_{i < j} b_i b_j \log P_{ij}$ agrees identically with the $K_{q(b), q(b)+1}$ numerator on the split configuration $\tilde{P}$, while the total weight changes from $W(b)$ to $W(K_{q(b), q(b)+1}) = q(b)$.
+\end{proof}
+
+To analyze all-$q$ hypermetric configurations in $\HH^3$ and $\HH^2$ without collinearity assumptions, for $u_1, \dots, u_q \in \C$ and $h_1, \dots, h_q > 0$, expand the Hermitian polynomial reproducing kernel
+\begin{equation}
+  K_q(z, w) := \prod_{r=1}^q \big((z - u_r)(\bar{w} - \bar{u}_r) + h_r^2\big) = \sum_{a=0}^q \sum_{b=0}^q C^{(q)}_{a,b}\, z^a \bar{w}^b.
+\end{equation}
+For $q = 1$, $C^{(1)} = \begin{psmallmatrix} |u_1|^2 + h_1^2 & -u_1 \\ -\bar{u}_1 & 1 \end{psmallmatrix}$ is Hermitian positive definite with $\det C^{(1)} = h_1^2 > 0$; positivity of $C^{(q)} \in \Herm_{q+1}^+(\C)$ for all $q \ge 1$ follows by induction below.
+
+\begin{lemma}[Translation Invariance]
+\label{lem:rkhs-translation}
+For every $s \in \C$, shifting $u_r \mapsto u_r + s$ ($1 \le r \le q$) leaves $\det C^{(q)}$ unchanged.
+\end{lemma}
+
+\begin{proof}
+Substituting $(z, w) \mapsto (z + s, w + s)$ replaces $K_q(z, w)$ by $K_q(z + s, w + s)$, whose monomial matrix is $T_s C^{(q)} T_s^*$ where $(T_s)_{i,j} = \binom{j}{i} s^{j-i}$ ($0 \le i \le j \le q$) is upper unitriangular with $\det T_s = 1$. Thus $\det(T_s C^{(q)} T_s^*) = |\det T_s|^2 \det C^{(q)} = \det C^{(q)}$.
+\end{proof}
+
+\begin{proposition}[Exact Dual Determinant Identity]
+\label{prop:dual-det}
+Let $q \ge 2$, shift $u_q = 0$ by Lemma~\ref{lem:rkhs-translation}, and set $A := C^{(q-1)} \in \Herm_q^+(\C)$, $t := h_q^2 > 0$, $X := (A^{-1})_{1..q-1,\;1..q-1}$, and $Y := (A^{-1})_{0..q-2,\;0..q-2}$. Then
+\begin{equation}
+  \det\big(C^{(q)}\big) = t\,(\det A)^2\,\det(X + t Y).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\noindent\textbf{Step 1 (Block factorization of $C^{(q)}$).}
+Multiplying $K_{q-1}(z, w)$ by $z\bar{w} + t$ shifts monomial indices up by $1$ on the $z\bar{w}$ branch and keeps them fixed on the $t$ branch. With the $(q + 1) \times q$ matrices $E := \begin{psmallmatrix} I_q \\ 0_{1\times q} \end{psmallmatrix}$ and $S := \begin{psmallmatrix} 0_{1\times q} \\ I_q \end{psmallmatrix}$,
+\[
+  C^{(q)} = t E A E^* + S A S^* = B M B^*, \qquad B := \begin{pmatrix} \sqrt{t}\,E & S \end{pmatrix} \in \C^{(q+1)\times 2q}, \quad M := \diag(A, A) \in \Herm_{2q}^+(\C).
+\]
+
+\medskip\noindent\textbf{Step 2 (Invertible completion and Jacobi minor identity).}
+Define $E_{q-1} := \begin{psmallmatrix} I_{q-1} \\ 0_{1\times(q-1)} \end{psmallmatrix}$, $S_{q-1} := \begin{psmallmatrix} 0_{1\times(q-1)} \\ I_{q-1} \end{psmallmatrix} \in \C^{q\times(q-1)}$, $e_0 := (1, 0, \dots, 0)^T \in \C^q$, and the $2q \times 2q$ block matrix
+\[
+  \Omega := \begin{pmatrix} \tilde{B} & K \end{pmatrix}, \qquad
+  \tilde{B} := \begin{pmatrix} t^{-1/2} e_0 & 0_{q\times q} \\ 0_{q\times 1} & I_q \end{pmatrix} \in \C^{2q\times(q+1)}, \qquad
+  K := \begin{pmatrix} S_{q-1} \\ -\sqrt{t}\,E_{q-1} \end{pmatrix} \in \C^{2q\times(q-1)}.
+\]
+Direct block multiplication gives $B\tilde{B} = I_{q+1}$ and $BK = \sqrt{t} E S_{q-1} - \sqrt{t} S E_{q-1} = 0_{(q+1)\times(q-1)}$, so $B\Omega = \begin{pmatrix} I_{q+1} & 0 \end{pmatrix}$. Expanding $\det \Omega$ along row $0$ (whose sole nonzero entry is $t^{-1/2}$ in column $0$) leaves $\begin{psmallmatrix} 0_{(q-1)\times q} & I_{q-1} \\ I_q & -\sqrt{t}\,E_{q-1} \end{psmallmatrix}$, which after $q(q - 1)$ row swaps becomes upper block-triangular with diagonal blocks $I_q$ and $I_{q-1}$. Hence $\det \Omega = (-1)^{q(q-1)} t^{-1/2} = t^{-1/2}$, $\Omega$ is invertible, and the top $q + 1$ rows of $\Omega^{-1}$ equal $B$.
+
+Set $Z := \Omega^* M^{-1} \Omega \in \Herm_{2q}^+(\C)$. Then $\det Z = |\det \Omega|^2 \det(M^{-1}) = t^{-1}(\det A)^{-2}$, the bottom-right $(q - 1) \times (q - 1)$ principal block of $Z$ is $K^* M^{-1} K = S_{q-1}^* A^{-1} S_{q-1} + t E_{q-1}^* A^{-1} E_{q-1} = X + t Y$, and the top-left $(q + 1) \times (q + 1)$ principal block of $Z^{-1} = \Omega^{-1} M (\Omega^{-1})^*$ is $B M B^* = C^{(q)}$. Applying Jacobi's complementary minor identity to $Z$ yields
+\[
+  \det\big(C^{(q)}\big) = \det\big((Z^{-1})_{0..q,\;0..q}\big) = \frac{\det\big(Z_{q+1..2q-1,\;q+1..2q-1}\big)}{\det Z} = t\,(\det A)^2\,\det(X + t Y). \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Universal RKHS Multiplication Log-Majorization]
+\label{thm:rkhs-log-maj}
+Let $m \ge 1$, $u_1, \dots, u_m \in \C$, and $h_1, \dots, h_m > 0$. Order indices so that $d_1 \ge d_2 \ge \cdots \ge d_m > 0$, where $d_r := |u_r|^2 + h_r^2$. Set $A := C^{(m)} \in \Herm_{m+1}^+(\C)$, $X := (A^{-1})_{1..m,\;1..m}$, and $Y := (A^{-1})_{0..m-1,\;0..m-1}$, and let $\mu_1 \ge \mu_2 \ge \cdots \ge \mu_m > 0$ be the eigenvalues of $Y^{-1/2} X Y^{-1/2}$ (equivalently, the squared singular values of multiplication by $z$ on the $(m + 1)$-dimensional reproducing kernel Hilbert space $\mathcal{H}_m$). Then $\mu$ log-majorizes $d$:
+\begin{equation}
+  \prod_{j=1}^k \mu_j \ge \prod_{j=1}^k d_j \qquad (1 \le k \le m),
+  \qquad\text{with exact equality}\qquad
+  \prod_{j=1}^m \mu_j = \prod_{j=1}^m d_j.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Because $A_{0,0} = K_m(0, 0) = \prod_{r=1}^m d_r$ and $A_{m,m} = 1$ (the coefficient of $z^m \bar{w}^m$ in $K_m$), Jacobi's complementary minor identity on $A^{-1}$ gives $\det X = A_{0,0}/\det A$ and $\det Y = A_{m,m}/\det A = 1/\det A$. Hence
+\[
+  \prod_{j=1}^m \mu_j = \det(Y^{-1/2} X Y^{-1/2}) = \frac{\det X}{\det Y} = \frac{A_{0,0}}{A_{m,m}} = \prod_{j=1}^m d_j.
+\]
+
+Now fix $k \in \{1, \dots, m\}$, set $P_{\mathrm{tail}}(z) := \prod_{r=k+1}^m (z - u_r)$ (monic of degree $m - k$; $P_{\mathrm{tail}} \equiv 1$ for $k = m$), and let $T \in \C^{(m+1)\times(k+1)}$ be the Toeplitz multiplication matrix whose $j$-th column ($0 \le j \le k$) contains the monomial coefficients of $z^j P_{\mathrm{tail}}(z)$ in $\{1, z, \dots, z^m\}$. Since the columns of $T$ have strictly increasing degrees $m - k, \dots, m$, $T$ has full column rank $k + 1$ even when points $u_r$ coincide. Let $C_k \in \Herm_{k+1}^+(\C)$ be the kernel matrix of the first $k$ factors $K_k(z, w) = \prod_{r=1}^k ((z - u_r)(\bar{w} - \bar{u}_r) + h_r^2)$.
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.25em]
+  \item \emph{Finite-dimensional Schur-complement contraction.} Expanding the remaining $m - k$ factors,
+  \[
+    \prod_{r=k+1}^m \big((z - u_r)(\bar{w} - \bar{u}_r) + h_r^2\big)
+    = P_{\mathrm{tail}}(z)\overline{P_{\mathrm{tail}}(w)} + \sum_{S \subsetneq \{k+1, \dots, m\}} \Big(\prod_{r \notin S} h_r^2\Big) P_S(z)\overline{P_S(w)},
+  \]
+  where $P_S(z) := \prod_{r \in S}(z - u_r)$. Multiplying by $K_k(z, w)$ expresses $A - T C_k T^*$ as a finite sum of positive-semidefinite congruence matrices $T_S C_k T_S^* \succeq 0$, so $A \succeq T C_k T^*$. By the Schur complement criterion,
+  \[
+    A \succeq T C_k T^* \;\Longleftrightarrow\; \begin{pmatrix} A & T \\ T^* & C_k^{-1} \end{pmatrix} \succeq 0 \;\Longleftrightarrow\; C_k^{-1} \succeq T^* A^{-1} T =: H_k \;\Longleftrightarrow\; H_k^{-1} \succeq C_k,
+  \]
+  where $H_k \in \Herm_{k+1}^+(\C)$ is positive definite because $T$ has full column rank and $A^{-1} \succ 0$.
+
+  \item \emph{Exact Jacobi reduction on $H_k$.} Let $G_k := (H_k)_{0..k-1,\;0..k-1}$ and $G_k^+ := (H_k)_{1..k,\;1..k}$. Jacobi's complementary minor identity on $H_k$ gives
+  \[
+    \frac{\det(G_k^+)}{\det(G_k)} = \frac{(\det H_k)\,(H_k^{-1})_{0,0}}{(\det H_k)\,(H_k^{-1})_{k,k}} = \frac{(H_k^{-1})_{0,0}}{(H_k^{-1})_{k,k}}.
+  \]
+
+  \item \emph{Two one-line diagonal bounds.} From $H_k^{-1} \succeq C_k$, entry $(0, 0)$ gives $(H_k^{-1})_{0,0} \ge (C_k)_{0,0} = \prod_{r=1}^k d_r$. By the variational Schur-complement formula, $((H_k^{-1})_{k,k})^{-1} = \min_{c \in \C^{k+1},\; c_k = 1} c^* H_k c = \min_{c_k = 1} (Tc)^* A^{-1}(Tc)$. Since $P_{\mathrm{tail}}$ is monic of degree $m - k$, every $y = T c$ with $c_k = 1$ satisfies $y_m = 1$; relaxing to all $y \in \C^{m+1}$ with $y_m = 1$ yields
+  \[
+    \frac{1}{(H_k^{-1})_{k,k}} \ge \min_{y \in \C^{m+1},\; y_m = 1} y^* A^{-1} y = \frac{1}{((A^{-1})^{-1})_{m,m}} = \frac{1}{A_{m,m}} = 1 \;\Longrightarrow\; (H_k^{-1})_{k,k} \le 1.
+  \]
+
+  \item \emph{Poincar\'e separation.} Let $U \in \C^{m \times k}$ hold the first $m$ rows of the first $k$ columns of $T$ (coefficients of $z^j P_{\mathrm{tail}}(z)$ in $\C_{m-1}[z]$, full column rank $k$). For $0 \le j \le k - 1$, $z^j P_{\mathrm{tail}}(z)$ has degree at most $m - 1$ (zero in row $m$), while column $j + 1$ of $T$ shifts column $j$ down by one row (zero in row $0$, entries $1..m$ equal to column $j$ of $U$). Hence $G_k = U^* Y U$ and $G_k^+ = U^* X U$. Setting $V := Y^{1/2} U \in \C^{m \times k}$ (rank $k$) and $M := Y^{-1/2} X Y^{-1/2}$, Poincar\'e's eigenvalue interlacing theorem on $(V^* V)^{-1/2} V^* M V (V^* V)^{-1/2}$ yields
+  \[
+    \prod_{j=1}^k \mu_j \ge \frac{\det(V^* M V)}{\det(V^* V)} = \frac{\det(G_k^+)}{\det(G_k)} = \frac{(H_k^{-1})_{0,0}}{(H_k^{-1})_{k,k}} \ge \prod_{j=1}^k d_j. \qedhere
+  \]
+\end{enumerate}
+\end{proof}
+
+\begin{corollary}[Karamata and Elementary Symmetric Monotonicity]
+\label{cor:karamata}
+Under the hypotheses of Theorem~\ref{thm:rkhs-log-maj}, the elementary symmetric polynomials satisfy $e_k(\mu_1, \dots, \mu_m) \ge e_k(d_1, \dots, d_m)$ for every $0 \le k \le m$, and for every $t > 0$,
+\begin{equation}
+  (\det A)\,\det(X + t Y) = \prod_{j=1}^m (\mu_j + t) \ge \prod_{j=1}^m (d_j + t).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Because $(\det A)(\det Y) = A_{m,m} = 1$, $(\det A)\det(X + t Y) = \det(Y^{-1/2} X Y^{-1/2} + t I_m) = \prod_{j=1}^m (\mu_j + t)$. By Theorem~\ref{thm:rkhs-log-maj}, $(\log\mu_1, \dots, \log\mu_m)$ majorizes $(\log d_1, \dots, \log d_m)$ on $\R^m$. For every $t > 0$, $\varphi(x) := \log(e^x + t)$ is strictly convex ($\varphi''(x) = \frac{t e^x}{(e^x + t)^2} > 0$), so Karamata's inequality gives $\sum_{j=1}^m \log(\mu_j + t) \ge \sum_{j=1}^m \log(d_j + t)$. Equally, $e_k(e^{x_1}, \dots, e^{x_m}) = \sum_{|S| = k} \exp(\sum_{j \in S} x_j)$ is symmetric and convex, hence Schur-convex, giving $e_k(\mu) \ge e_k(d)$ for all $0 \le k \le m$.
+\end{proof}
+
+\begin{corollary}[Universal All-$q$ Polynomial Kernel Determinant Inequality]
+\label{cor:all-q-det}
+For every integer $q \ge 1$, every $u_1, \dots, u_q \in \C$, and every $h_1, \dots, h_q > 0$,
+\begin{equation}
+  \det\big(C^{(q)}\big) \ge \Big(\prod_{r=1}^q h_r^2\Big)\Big(\prod_{1 \le r < s \le q} \big(|u_r - u_s|^2 + h_r^2 + h_s^2\big)\Big).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The base case $q = 1$ holds with equality $\det C^{(1)} = h_1^2$. For $q \ge 2$, shift $u_q = 0$ by Lemma~\ref{lem:rkhs-translation}; Proposition~\ref{prop:dual-det} and Corollary~\ref{cor:karamata} (with $t = h_q^2$ and $d_r = |u_r - u_q|^2 + h_r^2$) yield
+\[
+  \frac{\det C^{(q)}}{\det C^{(q-1)}} = h_q^2\,\big(\det C^{(q-1)}\big)\,\det(X + h_q^2 Y) \ge h_q^2 \prod_{r=1}^{q-1} \big(|u_r - u_q|^2 + h_r^2 + h_q^2\big).
+\]
+Multiplying over $q$ completes the induction.
+\end{proof}
+
+Sixty-digit numerical checks across $q \in \{2, \dots, 7\}$ (Table~\ref{tab:rkhs-cert}, including coincident points $u_1 = u_2$ and collinear axes $u_r = 0$; see Appendix~\ref{app:verifier}) confirm every intermediate inequality in Theorem~\ref{thm:rkhs-log-maj} and Corollaries~\ref{cor:karamata}--\ref{cor:all-q-det} with zero violations, and confirm the dual determinant identity of Proposition~\ref{prop:dual-det} to relative residual below $1.22 \times 10^{-52}$.
+
+\begin{table}[t]
+\centering
+\caption{Sixty-digit verification summary for RKHS log-majorization (Theorem~\ref{thm:rkhs-log-maj}) and the determinant inequality (Corollary~\ref{cor:all-q-det}) across $15$ trials per $q$ ($q \in \{2, \dots, 7\}$; RHS denotes the right-hand side of Corollary~\ref{cor:all-q-det}).}
+\label{tab:rkhs-cert}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$q$ & $\min \frac{(H_k^{-1})_{0,0}}{\prod_{r \le k} d_r}$ & $\max (H_k^{-1})_{k,k}$ & $\min \frac{\prod_{j \le k} \mu_j}{\prod_{j \le k} d_j}$ & $\min \frac{e_k(\mu)}{e_k(d)}$ & $\min \frac{\det C^{(q)}}{\text{RHS}}$ \\
+\midrule
+$2$ & $1.0$ & $1.0$ & $1.0$ & $1.0$ & $1.0$ \\
+$3$ & $1.0$ & $1.0$ & $1.0$ & $1.0$ & $1.00003468$ \\
+$4$ & $1.0$ & $1.0$ & $1.0$ & $1.0$ & $1.00065448$ \\
+$5$ & $1.0$ & $1.0$ & $1.0$ & $1.0$ & $1.00027021$ \\
+$6$ & $1.0$ & $1.0$ & $1.0$ & $1.0$ & $1.00191991$ \\
+$7$ & $1.0$ & $1.0$ & $1.0$ & $1.0$ & $1.03115121$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Exact Complex $q = 3$ Excess and Geodesic-Axis $q = 2$ SOS]
+\label{prop:q3-excess-q2-sos}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item For arbitrary non-collinear complex $u_1, u_2, u_3 \in \C$ and $h_1, h_2, h_3 > 0$, writing $D_{rs} := |u_r - u_s|^2 + h_r^2 + h_s^2$,
+  \begin{equation}
+    \det\big(C^{(3)}\big) - h_1^2 h_2^2 h_3^2 D_{12} D_{13} D_{23} = h_1^4 h_2^4 h_3^4 > 0.
+  \end{equation}
+  \item On the geodesic axis $u_1 = u_2 = 0$, the $\mathcal{H}_2$-norm of $f(z) = (z - z_1)(z - z_2)$ ($r_i := |z_i|$) satisfies
+  \begin{equation}
+    (h_1^2 + h_2^2)\,\|f\|_{\mathcal{H}_2}^2 - \big(|z_1|^2 + |z_2|^2\big)
+    \ge \frac{h_1^2 + h_2^2}{h_1^2 h_2^2}(r_1 r_2 - h_1 h_2)^2 + \frac{2(h_1 - h_2)^2}{h_1 h_2} r_1 r_2 + 2 r_1 r_2 \ge 0.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(i) follows by shifting $u_1 = 0$ (Lemma~\ref{lem:rkhs-translation}) and exact symbolic expansion of $\det C^{(3)}$ over $\Q[\operatorname{Re} u_2, \operatorname{Im} u_2, \operatorname{Re} u_3, \operatorname{Im} u_3, h_1, h_2, h_3]$. Part~(ii) substitutes $|z_1 + z_2|^2 \ge (r_1 - r_2)^2$ into $(h_1^2 + h_2^2)(\frac{r_1^2 r_2^2}{h_1^2 h_2^2} + \frac{|z_1 + z_2|^2}{h_1^2 + h_2^2} + 1) - (r_1^2 + r_2^2)$ and matches the exact sum-of-squares expansion.
+\end{proof}
+
+\subsection{Universal All-$q$ Full-Boundary Hypermetric Collapse in $\HH^3$ and $\HH^2$}
+
+Tang and Wang~\cite[Proposition~4.3]{TW26} converted the unit-weight hypermetric ratio $C(u_q)$ into the Euclidean/upper-half-space supremum $C(u_q) = 2^q \sup_{d_E, a, b, h} \mathcal{F}_q(a, b, h)$, where $a_i, b_r \in \R^{d_E}$ and $h_r > 0$. Theorem~\ref{thm:h3-boundary-hyp} resolves the $d_E \le 2$ case ($\partial\HH^3$ and $\partial\HH^2$) across all $q \ge 1$ without collinearity assumptions.
+
+\begin{theorem}[Universal All-$q$ Boundary Hypermetric Collapse in $\HH^3$ and $\HH^2$; cf.\ {\cite[Proposition~4.3]{TW26}}]
+\label{thm:h3-boundary-hyp}
+Let $n \ge 3$ and $b \in \Z^n$ satisfy $\sum_{i=1}^n b_i = 1$, with $q(b) := \frac{\|b\|_1 - 1}{2} \le \frac{\|b\|_2^2 - 1}{2} =: W(b)$. Place the negative-weight vertices $\{r : b_r < 0\}$ at arbitrary finite (not necessarily collinear, and possibly coincident) points $b_r = (u_r, h_r) \in \HH^3$ ($u_r \in \C$, $h_r > 0$), and place the positive-weight vertices $\{i : b_i > 0\}$ at distinct points $z_i \in \C$ on the ideal boundary $\partial\HH^3$ with heights $s_i = \epsilon \to 0^+$.
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item For every complete bipartite hypermetric $K_{q, q+1}$ ($q \ge 1$),
+  \begin{equation}
+    F_\partial(\beta_{K_{q, q+1}}) := \lim_{\epsilon \to 0^+} F_P(\beta_{K_{q, q+1}}) \le 2,
+  \end{equation}
+  and this bound is sharp for every $q \ge 1$ (attained in the one-dimensional alternating geodesic limit).
+  \item If every positive entry satisfies $b_i \in \{0, 1\}$ (allowing arbitrary negative multiplicities $b_r \le -1$), then the boundary limit $F_\partial(\beta^{(b)})$ is finite and obeys
+  \begin{equation}
+    F_\partial(\beta^{(b)}) \le 2^{q(b)/W(b)} \le 2.
+  \end{equation}
+  \item If any positive entry satisfies $b_i \ge 2$, then $F_P(\beta^{(b)})^{W(b)}$ carries the vanishing height factor $s_i^{b_i(b_i - 1)}$, so $\lim_{\epsilon \to 0^+} F_P(\beta^{(b)}) = 0 \le 2^{q(b)/W(b)} \le 2$.
+\end{enumerate}
+All three statements specialize directly to $\partial\HH^2$ upon restricting $z_i, u_r \in \R$.
+\end{theorem}
+
+\begin{proof}
+\emph{(i)} In upper half-space $\HH^3$, for $a_i = (z_i, \epsilon)$ ($1 \le i \le q + 1$) and $b_r = (u_r, h_r)$ ($1 \le r \le q$), every $\epsilon$ cancels identically as $\epsilon \to 0^+$ (each $a_i$ appears $q$ times in both numerator and denominator), and the powers of $2$ contribute $2^q$. Thus $F_\partial(\beta_{K_{q,q+1}}) \le 2$ is equivalent to
+\[
+  \Big(\prod_{r=1}^q h_r^2\Big)\Big(\prod_{1 \le r < s \le q} \big(|u_r - u_s|^2 + h_r^2 + h_s^2\big)\Big)\Big(\prod_{1 \le i < j \le q+1} |z_i - z_j|^2\Big)
+  \le \prod_{i=1}^{q+1}\prod_{r=1}^q \big(|z_i - u_r|^2 + h_r^2\big).
+\]
+Form the $(q + 1) \times (q + 1)$ Hermitian positive-semidefinite matrix $H_{ij} := K_q(z_i, z_j) = \prod_{r=1}^q ((z_i - u_r)\overline{(z_j - u_r)} + h_r^2)$. With the complex Vandermonde matrix $V_{k,i} := z_i^k$ ($0 \le k \le q$, $1 \le i \le q + 1$), $H = V^T C^{(q)} \bar{V}$ has diagonal entries $H_{ii} = \prod_{r=1}^q (|z_i - u_r|^2 + h_r^2)$ and determinant $\det H = \det(C^{(q)}) \prod_{1 \le i < j \le q+1} |z_i - z_j|^2$. Hadamard's inequality $\det H \le \prod_{i=1}^{q+1} H_{ii}$ combined with Corollary~\ref{cor:all-q-det} establishes $F_\partial(\beta_{K_{q,q+1}}) \le 2$.
+
+\emph{(ii)} Split each negative vertex $r$ into $|b_r|$ coincident copies at $(u_r, h_r) \in \HH^3$ via Lemma~\ref{lem:vertex-splitting}. Because identical finite copies satisfy $P(b_r, b_r) = 1$ ($\log P = 0$) and Corollary~\ref{cor:all-q-det} holds for coincident $u_r = u_s$, the split configuration yields a valid $K_{q(b), q(b)+1}$ configuration in $\partial\HH^3 \times (\HH^3)^{q(b)}$, giving $F_\partial(\beta^{(b)}) = F_\partial(\beta_{K_{q(b), q(b)+1}})^{q(b)/W(b)} \le 2^{q(b)/W(b)} \le 2$.
+
+\emph{(iii)} In $F_P(\beta^{(b)})^{W(b)}$, vertex $i$ contributes $s_i^{-b_i(q(b) + 1 - b_i)}$ to the numerator (from pairs with distinct positive vertices $j \neq i$, as $P(a_i, a_i) = 1$) and $s_i^{-b_i q(b)}$ to the denominator (from pairs with negative vertices), leaving a net factor $s_i^{b_i q(b) - b_i(q(b) + 1 - b_i)} = s_i^{b_i(b_i - 1)} \to 0$ as $s_i = \epsilon \to 0^+$.
+\end{proof}
+
+Notice that every all-unit-positive hypermetric ($b_i \in \{0, 1\}$ for $b_i \ge 0$, arbitrary negative multiplicities $b_r \le -1$) satisfies the tightened ceiling $F_\partial(\beta^{(b)}) \le 2^{q(b)/W(b)}$: for $n = 6$ Orbit~4 ($b = (1, 1, 1, 1, -2, -1)$), this tightens the boundary bound from $2$ to $2^{3/4} \le 1.68179284$ (Table~\ref{tab:h3-boundary-mult}).
+
+\begin{table}[t]
+\centering
+\caption{Tightened $\partial\HH^3$ boundary bounds $2^{q(b)/W(b)}$ (Theorem~\ref{thm:h3-boundary-hyp}(ii)) versus observed maxima across $300$ non-collinear random trials.}
+\label{tab:h3-boundary-mult}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Hypermetric $b$} & $q(b)$ & $W(b)$ & \textbf{Proved bound $2^{q(b)/W(b)}$} & \textbf{Max observed ($300$ trials)} \\
+\midrule
+$(1, 1, 1, 1, -2, -1)$ (Orbit~4) & $3$ & $4$ & $1.68179284$ & $1.19248442$ \\
+$(1, 1, 1, 1, 1, -2, -2)$        & $4$ & $6$ & $1.58740106$ & $1.23034694$ \\
+$(1, 1, 1, 1, 1, 1, -3, -2)$     & $5$ & $9$ & $1.46973450$ & $1.01774431$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact All-$q$ Full-Interior $\HH^2$ and $\HH^3$ Visual-Poisson Collapse}
+
+In upper half-space coordinates $\HH^2 = \R \times (0, \infty)$ and $\HH^3 = \C \times (0, \infty)$, where $P((z, s), (u, h)) = \frac{|z - u|^2 + s^2 + h^2}{2sh}$, define the visual-Poisson kernels on $\HH^2$ and $\HH^3$:
+\begin{equation}
+  Q_2(p, q) := P(p, q) + 1 = 2\cosh^2\!\left(\frac{d_{\HH}(p, q)}{2}\right), \qquad
+  Q_3(p, q) := \frac{1}{2}\exp\!\big(d_{\HH}(p, q)\coth d_{\HH}(p, q)\big),
+\end{equation}
+with continuous diagonal value $Q_3(p, p) = \frac{e}{2}$ at $d_{\HH} = 0$.
+
+\begin{lemma}[Exact Visual-Poisson Log-Potential Identities]
+\label{lem:visual-poisson-potentials}
+\leavevmode
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item For $a = (z_0, s) \in \HH^2$, let $d\mu_a^{(2)}(t) := \frac{s}{\pi((t - z_0)^2 + s^2)}\,dt$ on $\partial\HH^2 = \R$. Then for every $b = (u, h) \in \HH^2$,
+  \begin{align}
+    \E_{t \sim \mu_a^{(2)}}\!\big[\log\big((t - u)^2 + h^2\big)\big]
+    &= \E_{t \sim \mu_a^{(2)},\; \tau \sim \mu_b^{(2)}}\!\big[\log\big((t - \tau)^2\big)\big] \nonumber \\
+    &= \log\big((z_0 - u)^2 + (s + h)^2\big)
+     = \log\big(2 s h\,Q_2(a, b)\big).
+  \end{align}
+  \item For $a = (z_0, s) \in \HH^3$, let $d\mu_a^{(3)}(\zeta) := \frac{s^2}{\pi(|\zeta - z_0|^2 + s^2)^2}\,d^2\zeta$ on $\partial\HH^3 = \C$. Then for every $w \in \C$ and every $b = (u, h) \in \HH^3$,
+  \begin{align}
+    \E_{\zeta \sim \mu_a^{(3)}}\!\big[\log|\zeta - w|^2\big] &= \log\big(|z_0 - w|^2 + s^2\big), \\
+    \E_{\zeta \sim \mu_a^{(3)}}\!\big[\log\big(|\zeta - u|^2 + h^2\big)\big]
+    &= \E_{\zeta \sim \mu_a^{(3)},\; \eta \sim \mu_b^{(3)}}\!\big[\log|\zeta - \eta|^2\big] \nonumber \\
+    &= \log(s h) + d_{\HH}(a, b)\coth d_{\HH}(a, b) = \log\big(2 s h\,Q_3(a, b)\big).
+  \end{align}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(i)} The function $v(x, y) := \log((x - u)^2 + (y + h)^2) = 2\operatorname{Re}\log((x - u) + i(y + h))$ is harmonic on the closed upper half-plane $y \ge 0$ with $O(\log(1 + |x|))$ growth, so Poisson's integral formula gives $\E_{t \sim \mu_a^{(2)}}[v(t, 0)] = v(z_0, s) = \log((z_0 - u)^2 + (s + h)^2)$. Applying this at $h = 0$ conditionally on $t$ and invoking Fubini's theorem (justified by $\log_+((t - \tau)^2) \le \log(2 + 2t^2) + \log(2 + 2\tau^2) \in L^1(\mu_a^{(2)} \times \mu_b^{(2)})$ and $\int_{|\tau - t| < 1}|\log((t - \tau)^2)|\,d\mu_b^{(2)}(\tau) \le \frac{1}{\pi h}\int_{-1}^1 |\log\omega^2|\,d\omega = \frac{4}{\pi h} < \infty$ uniformly in $t$) gives $\E_{t, \tau}[\log((t - \tau)^2)] = \E_t[\log((t - u)^2 + h^2)] = \log(2sh\,Q_2(a, b))$.
+
+\emph{(ii)} Set $R := |z_0 - w|$ and write $\zeta = z_0 + \rho e^{i\theta}$. Jensen's mean-value formula $\frac{1}{2\pi}\int_0^{2\pi}\log|\rho e^{i\theta} + (z_0 - w)|^2\,d\theta = \log\max(\rho^2, R^2)$ and the substitution $x = \rho^2$ give
+\[
+  \E_{\zeta \sim \mu_a^{(3)}}\!\big[\log|\zeta - w|^2\big]
+  = \int_0^{R^2} \log(R^2)\,\frac{s^2}{(x + s^2)^2}\,dx + \int_{R^2}^\infty \log(x)\,\frac{s^2}{(x + s^2)^2}\,dx
+  = \log(R^2 + s^2),
+\]
+using the exact antiderivative $G(x) := -\frac{s^2\log x}{x + s^2} + \log\frac{x}{x + s^2}$ with $G'(x) = \frac{s^2\log x}{(x + s^2)^2}$ and $\lim_{x\to\infty} G(x) = 0$. The same Fubini bound ($\int_{|\eta - \zeta| < 1} |\log|\zeta - \eta|^2|\,d\mu_b^{(3)}(\eta) \le \frac{1}{\pi h^2}\int_{|w| < 1}|\log|w|^2|\,d^2 w = \frac{2}{h^2} < \infty$) yields $\E_{\zeta, \eta}[\log|\zeta - \eta|^2] = \E_{\zeta \sim \mu_a^{(3)}}[\log(|\zeta - u|^2 + h^2)]$.
+
+To evaluate the latter expectation by pure $O^+(1, 3)$ Lorentzian equivariance, embed $\HH^3$ into $\R^{1,3}$ via
+\begin{align*}
+  \iota(z, s) &:= \left(\frac{1 + |z|^2 + s^2}{2s},\; \frac{\operatorname{Re} z}{s},\; \frac{\operatorname{Im} z}{s},\; \frac{1 - |z|^2 - s^2}{2s}\right), \\
+  \xi(\zeta) &:= \left(\frac{1 + |\zeta|^2}{2},\; \operatorname{Re}\zeta,\; \operatorname{Im}\zeta,\; \frac{1 - |\zeta|^2}{2}\right) \in \mathcal{C}^+.
+\end{align*}
+Direct expansion confirms $\innerL{\iota(a)}{\iota(b)} = P(a, b)$ and $\innerL{\iota(a)}{\xi(\zeta)} = \frac{|\zeta - z_0|^2 + s^2}{2s}$. Under stereographic projection $S^2 \setminus \{(0, 0, -1)\} \to \C$, $u \mapsto \zeta = \frac{u_1 + i u_2}{1 + u_3}$, the normalized uniform area measure $d\sigma(u)$ on $S^2$ pushes forward to $d\mu_{(0,1)}^{(3)}(\zeta) = \frac{d^2\zeta}{\pi(1 + |\zeta|^2)^2}$. The affine $O^+(1, 3)$ isometry $L_a$ (horizontal translation by $z_0$ and dilation by $s$) maps $e_0 = \iota(0, 1)$ to $\iota(a)$ and pushes forward $d\mu_{(0,1)}^{(3)}$ to $d\mu_a^{(3)}$. Choose a rotation $R \in SO(3)$ fixing $e_0$ so that $L := L_a \circ R \in O^+(1, 3)$ maps $e_0 \mapsto \iota(a)$ and $(\cosh d, 0, 0, \sinh d) \mapsto \iota(b)$, where $d = d_{\HH}(a, b)$. Since $R_* d\sigma = d\sigma$, $L$ pushes $d\sigma$ forward to $d\mu_a^{(3)}$ while acting linearly on the future null cone $\mathcal{C}^+$, so positive ray scalings cancel in the ratio:
+\[
+  \E_{\zeta \sim \mu_a^{(3)}}\!\left[\log\frac{\innerL{\iota(b)}{\xi(\zeta)}}{\innerL{\iota(a)}{\xi(\zeta)}}\right]
+  = \frac{1}{2}\int_{-1}^1 \log(\cosh d - t\sinh d)\,dt = d\coth d - 1.
+\]
+Meanwhile, radial integration with antiderivative $-\frac{s^2(\log(x + s^2) + 1)}{x + s^2}$ yields $\E_{\zeta \sim \mu_a^{(3)}}[\log(|\zeta - z_0|^2 + s^2)] = \log(s^2) + 1$. Substituting $\innerL{\iota(b)}{\xi(\zeta)}/\innerL{\iota(a)}{\xi(\zeta)} = \frac{s}{h}\frac{|\zeta - u|^2 + h^2}{|\zeta - z_0|^2 + s^2}$ cancels $+1$ and $-1$ identically:
+\begin{align*}
+  \E_{\zeta \sim \mu_a^{(3)}}\!\big[\log\big(|\zeta - u|^2 + h^2\big)\big]
+  &= \log\frac{h}{s} + \big(\log(s^2) + 1\big) + (d\coth d - 1) \\
+  &= \log(sh) + d\coth d = \log\big(2sh\,Q_3(a, b)\big).
+\end{align*}
+Thirty-digit quadrature across interior parameter triples confirms both identities to error below $10^{-22}$.
+\end{proof}
+
+\begin{theorem}[Exact All-$q$ Full-Interior $\HH^2$ and $\HH^3$ Visual-Poisson Collapse]
+\label{thm:visual-poisson}
+For every $q \ge 1$, every $k \in \{2, 3\}$, and every completely arbitrary interior configuration $a_1, \dots, a_{q+1}, b_1, \dots, b_q \in \HH^k$,
+\begin{equation}
+  \frac{\big(\prod_{1 \le r < s \le q} P(b_r, b_s)\big)\big(\prod_{1 \le i < j \le q+1} Q_k(a_i, a_j)\big)}{\prod_{i=1}^{q+1}\prod_{r=1}^q Q_k(a_i, b_r)} \le 2^q,
+\end{equation}
+and the constant $2^q$ is sharp (attained asymptotically in the one-dimensional alternating large-separation limit). The kernels also satisfy the uniform strict ordering
+\begin{equation}
+  P(d) < Q_3(d) < Q_2(d) \qquad (\forall\, d \ge 0),
+\end{equation}
+with $Q_3(d)/P(d) = 1 + O(d\,e^{-2d})$ as $d \to \infty$, compared with $Q_2(d)/P(d) = 1 + O(e^{-d})$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:h3-boundary-hyp}(i) (and its proof via Corollary~\ref{cor:all-q-det}), for every tuple of distinct boundary points $\zeta_1, \dots, \zeta_{q+1} \in \partial\HH^k$ ($\R$ for $k = 2$, $\C$ for $k = 3$) and arbitrary interior points $b_r = (u_r, h_r) \in \HH^k$,
+\[
+  \sum_{1 \le r < s \le q} \log\big(|u_r - u_s|^2 + h_r^2 + h_s^2\big)
+  + \sum_{1 \le i < j \le q+1} \log|\zeta_i - \zeta_j|^2
+  - \sum_{i=1}^{q+1}\sum_{r=1}^q \log\big(|\zeta_i - u_r|^2 + h_r^2\big)
+  \le -2\sum_{r=1}^q \log h_r.
+\]
+Draw independent $\zeta_i \sim \mu_{a_i}^{(k)}$ ($1 \le i \le q + 1$), where $a_i = (z_i, s_i) \in \HH^k$; the $\zeta_i$ are pairwise distinct almost surely. Taking expectations and substituting Lemma~\ref{lem:visual-poisson-potentials} together with $|u_r - u_s|^2 + h_r^2 + h_s^2 = 2 h_r h_s P(b_r, b_s)$ cancels every height logarithm:
+\begin{itemize}[leftmargin=1.8em,itemsep=0.2em]
+  \item $\log s_i$ carries coefficient $+q$ from $\sum_{i < j} \log(s_i s_j)$ minus $q$ from $-\sum_{i,r} \log(s_i h_r)$, cancelling to $0$;
+  \item $\log h_r$ carries coefficient $+(q - 1)$ from $\sum_{r < s} \log(h_r h_s)$ minus $(q + 1)$ from $-\sum_{i,r} \log(s_i h_r)$, equalling $-2$ and cancelling $-2\sum_{r=1}^q \log h_r$ identically;
+  \item $\log 2$ carries coefficient $\binom{q}{2} + \binom{q+1}{2} - q(q + 1) = -q$ on the left-hand side.
+\end{itemize}
+Moving $-q\log 2$ to the right-hand side and exponentiating yields the sharp $2^q$ inequality. On one-dimensional alternating configurations $a_0 < b_0 < a_1 < \dots < b_{q-1} < a_q$ with spacing $R \to \infty$, $\langle \beta_{K_{q,q+1}}, d_{\HH}\rangle = 0$ and $Q_k(d) \sim P(d) \sim \frac{1}{2}e^d$, so the $q$-th root of the left-hand side tends to $2$ (reaching $1.99992$ for $Q_2$ and $1.99999999$ for $Q_3$ at $R = 10^5$ across $q \in \{1, \dots, 6\}$).
+
+For the uniform kernel ordering $P(d) < Q_3(d) < Q_2(d)$: at $d = 0$, $1 < \frac{e}{2} < 2$. For $d > 0$, setting $u := 2d > 0$, convexity of $e^{-u}$ gives $e^{-u} > 1 - u \iff \frac{u}{e^u - 1} > e^{-u} > \log(1 + e^{-u})$, so $\log\frac{Q_3(d)}{P(d)} = \frac{2d}{e^{2d} - 1} - \log(1 + e^{-2d}) > 0$. Conversely, $e^d - 1 > d$ implies $\frac{d}{e^{2d}-1} = \frac{d}{e^d - 1}\cdot\frac{1}{e^d + 1} < \frac{e^{-d}}{1 + e^{-d}} < \log(1 + e^{-d})$, whence $d\coth d < d + 2\log(1 + e^{-d}) = \log(2 Q_2(d))$, proving $Q_3(d) < Q_2(d)$.
+\end{proof}
+
+\begin{corollary}[General Integer Hypermetrics with Multiplicities]
+\label{cor:hypermetric-multiplicity}
+Let $b \in \Z^n$ satisfy $\sum_{i=1}^n b_i = 1$, $q(b) := \sum_{b_r < 0} |b_r| \ge 1$, and $M_+(b) := \sum_{b_i > 0} \binom{b_i}{2}$. For every $k \in \{2, 3\}$ and every $x_1, \dots, x_n \in \HH^k$,
+\begin{equation}
+  \frac{\big(\prod_{i < j,\; b_i, b_j < 0} P(x_i, x_j)^{b_i b_j}\big)\big(\prod_{i < j,\; b_i, b_j > 0} Q_k(x_i, x_j)^{b_i b_j}\big)}{\prod_{b_i > 0,\; b_r < 0} Q_k(x_i, x_r)^{b_i |b_r|}}
+  \le 2^{q(b)}\,Q_k(0)^{-M_+(b)},
+\end{equation}
+where $Q_2(0) = 2$ (right-hand side $2^{q(b) - M_+(b)}$) and $Q_3(0) = \frac{e}{2}$ (right-hand side $2^{q(b)}(2/e)^{M_+(b)}$). In particular, since $P < Q_k$,
+\begin{equation}
+  F_P\big(\beta_{K_{q, q+1}}\big) < 2\left(\prod_{i=1}^{q+1}\prod_{r=1}^q \frac{Q_k(a_i, b_r)}{P(a_i, b_r)}\right)^{1/q}
+  \qquad (k \in \{2, 3\}).
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:visual-poisson} to the $(q(b) + 1, q(b))$ multiset obtained by repeating each $x_i$ ($b_i > 0$) with multiplicity $b_i$ and each $x_r$ ($b_r < 0$) with multiplicity $|b_r|$. Negative self-pairs contribute $P(x_r, x_r)^{\binom{|b_r|}{2}} = 1$, while positive self-pairs contribute $Q_k(x_i, x_i)^{\binom{b_i}{2}} = Q_k(0)^{\binom{b_i}{2}}$ in the numerator. Dividing both sides by $Q_k(0)^{M_+(b)}$ yields the distinct-vertex inequality, and replacing numerator $Q_k(a_i, a_j)$ factors by $P(a_i, a_j) < Q_k(a_i, a_j)$ gives the $K_{q, q+1}$ comparison.
+\end{proof}

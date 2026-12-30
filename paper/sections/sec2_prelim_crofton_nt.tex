@@ -1,0 +1,143 @@
+\section{Preliminaries, Cut-Cone Duality, and Universal Collapse Laws}
+\label{sec:prelim}
+
+\subsection{Hyperbolic Models, Cut Cones, and Conic Duality}
+
+Let $\R^{1,d}$ be $(d+1)$-dimensional Minkowski space with Lorentzian bilinear form $\innerL{x}{y} := x_0 y_0 - \sum_{a=1}^d x_a y_a$ and hyperboloid $\HH^d := \{x \in \R^{1,d} : \innerL{x}{x} = 1,\; x_0 > 0\}$. Every $n$-tuple $X = (x_1, \dots, x_n) \in (\HH^d)^n$ determines a normalized Lorentzian Gram matrix $P = P(X) \in \Ln$ via $P_{ij} = \innerL{x_i}{x_j} = \cosh d_{\HH}(x_i, x_j) \ge 1$ ($P_{ii} = 1$) and its entrywise logarithm $L(P)_{ij} := \log P_{ij}$ ($L(P)_{ii} = 0$). Three isometric coordinate realizations of $\HH^d$ appear throughout:
+\begin{itemize}[leftmargin=1.8em,itemsep=0.2em]
+  \item \emph{Polar hyperboloid coordinates:} $x_i = (\cosh R_i, \sinh R_i\,u_i)$ with $R_i \ge 0$ and $u_i \in S^{d-1}$.
+  \item \emph{Beltrami--Klein ball coordinates:} $v_i := (\tanh R_i) u_i \in B_2^d(1)$ ($\|v_i\|_2 < 1$), so that $P_{ij} = \cosh R_i \cosh R_j (1 - v_i \cdot v_j)$ and $1 - \|v_i\|_2^2 = \sech^2 R_i$.
+  \item \emph{Upper half-space coordinates:} $\HH^d = \R^{d-1} \times (0, \infty)$ (with $\R^2 \cong \C$ for $\HH^3$), where
+  $P((z, s), (w, h)) = (\|z - w\|_2^2 + s^2 + h^2)/(2 s h)$.
+\end{itemize}
+All coordinate changes and normalizations use only pure $O^+(1, d)$ Lorentzian isometries.
+
+For $n \ge 3$, let $\Cut_n := \cone\{\delta_S : \emptyset \neq S \subsetneq [n]\} \subset \R^{\binom{n}{2}}$ be the metric cut cone, where $(\delta_S)_{ij} := \1_{|S \cap \{i, j\}| = 1}$. Its polar cone is
+\begin{equation}
+  \Cut_n^* := \Big\{\beta \in \R^{\binom{n}{2}} : \langle \beta, \delta_S \rangle = \sum_{i \in S,\, j \notin S} \beta_{ij} \le 0 \quad \forall\,\emptyset \neq S \subsetneq [n]\Big\}.
+\end{equation}
+Averaging $\langle \beta, \delta_S \rangle \le 0$ over uniform subsets $S \subset [n]$ shows that every nonzero $\beta \in \Cut_n^*$ satisfies $W(\beta) := -\sum_{1 \le i < j \le n} \beta_{ij} > 0$, while singleton cuts $S = \{i\}$ yield nonnegative degree slacks $d_i(\beta) := -\sum_{j \neq i} \beta_{ij} \ge 0$. Notice that $\sum_{i=1}^n d_i(\beta) = 2 W(\beta)$. When normalizing $\beta \in \Cut_n^* \setminus \{0\}$ by $W(\beta) = 1$, I write
+\begin{equation}
+  \log F_P(\beta) := \frac{\langle \beta, L(P) \rangle}{W(\beta)} = \frac{1}{W(\beta)} \sum_{1 \le i < j \le n} \beta_{ij} \log P_{ij}.
+\end{equation}
+By~\cite{HHSw}, $\BR(\Ln)$ coincides with the rational points of $\Cut_n^*$ (and by density, suprema over $\BR(\Ln)\setminus\{0\}$ and $\Cut_n^*\setminus\{0\}$ agree).
+
+\begin{proposition}[Cut-Cone Strong Duality]
+\label{prop:duality}
+For every $n \ge 3$ and every $P \in \Ln$, letting $J - I \in \R^{\binom{n}{2}}$ denote the all-ones vector on off-diagonal pairs,
+\begin{equation}
+  \sup_{\beta \in \Cut_n^* \setminus \{0\}} \log F_P(\beta)
+  = \tau(L(P)) := \inf\big\{T \ge 0 : L(P) + T(J - I) \in \Cut_n\big\}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $\Cut_n$ is a finitely generated closed convex cone and $J - I = 2^{-(n-2)}\sum_{\emptyset \neq S \subsetneq [n]} \delta_S \in \operatorname{relint}(\Cut_n)$, strong conic duality (Farkas' lemma) applies to the linear program minimizing $T \in \R$ subject to $L(P) + T(J - I) \in \Cut_n$:
+\[
+  \inf\{T \in \R : L(P) + T(J - I) \in \Cut_n\}
+  = \sup\big\{\langle \beta, L(P) \rangle : \beta \in \Cut_n^*,\; \langle \beta, -(J - I) \rangle = 1\big\}.
+\]
+The normalization $\langle \beta, -(J - I) \rangle = 1$ is precisely $W(\beta) = 1$. Since $P_{ij} \ge 1$ implies $L(P)_{ij} \ge 0$ and the all-zeros vector lies in $\Cut_n$, any $T$ attaining the infimum must be nonnegative (else testing a single-edge vector $\beta$ with $\beta_{ij} = -1$ yields $T \ge -\min_{i<j} L(P)_{ij}$, and in fact $\sup_\beta \log F_P(\beta) \ge 0$ because $\lim_{T \to 0}$ fails whenever $L(P) \notin \Cut_n$, while $\tau(L(P)) = 0$ if $L(P) \in \Cut_n$).
+\end{proof}
+
+Define the principal universal constants studied in this paper:
+\begin{align}
+  \Fmax(r) &:= \sup\big\{F_P(\beta) : n \ge 3,\; P \in \Ln,\; \rank(P) \le r,\; \beta \in \Cut_n^* \setminus \{0\}\big\} \quad (r \ge 2,\; \Fmax(1) := 1), \\
+  \Fpts(n) &:= \sup\big\{F_P(\beta) : d \ge 1,\; P \in \Ln(\HH^d),\; \beta \in \Cut_n^* \setminus \{0\}\big\} \quad (n \ge 3).
+\end{align}
+For a finite distinct unit set $U = \{u_1, \dots, u_m\} \subset S^{d-1}$ ($m \ge 2$), radius tuple $R = (R_1, \dots, R_m) \in (0, \infty)^m$ with $R_{\min} := \min_i R_i$, and $q \ge 1$ copies of the origin $O_q = \{o_1, \dots, o_q\}$ at $(1, 0) \in \HH^d$, write $X_R(U, O_q) := \{(\cosh R_i, \sinh R_i\,u_i)\}_{i=1}^m \cup O_q \subset \HH^d$ and define
+\begin{align}
+  \Fbdry(\HH^d, q) &:= \sup_{\substack{U \subset S^{d-1} \\ \text{finite distinct}}}\;\limsup_{R_{\min} \to \infty}\;\sup_{\beta \in \Cut_{|U|+q}^* \setminus \{0\}} F_{P(X_R(U, O_q))}(\beta), \\
+  \Fbdry(\HH^d) &:= \sup_{q \ge 1} \Fbdry(\HH^d, q), \qquad \Fbdry(q) := \sup_{d \ge 1} \Fbdry(\HH^d, q), \\
+  \Fsph(q) &:= \sup_{d \ge 1}\;\sup_{R_0 > 0}\;\sup_{\substack{U \subset S^{d-1} \\ \text{finite}}}\;\sup_{\beta \in \Cut_{|U|+q}^* \setminus \{0\}} F_{P(X_{(R_0,\dots,R_0)}(U, O_q))}(\beta).
+\end{align}
+
+\subsection{Universal Crofton Short-Distance Defect and Separation Collapse}
+
+\begin{theorem}[All-Dimension Crofton Decomposition and Short-Distance Defect Law]
+\label{thm:crofton-defect}
+Let $n \ge 3$, $d \ge 1$, and $x_1, \dots, x_n \in \HH^d$.
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item \emph{(Hyperbolic $L_1$-embeddability.)} The distance vector $(d_{\HH}(x_i, x_j))_{1 \le i < j \le n}$ belongs to $\Cut_n$.
+  \item \emph{(Exact short-distance defect identity.)} For every $\beta \in \Cut_n^* \setminus \{0\}$, setting $\psi(r) := \log(1 + e^{-2r}) \in (0, \log 2]$,
+  \begin{equation}
+    \log F_P(\beta) = \log 2 + \frac{\langle \beta, d_{\HH} \rangle}{W(\beta)} + \frac{\langle \beta, \psi(d_{\HH}) \rangle}{W(\beta)},
+    \qquad \langle \beta, d_{\HH} \rangle \le 0.
+  \end{equation}
+  \item \emph{(Universal large-separation collapse and proximity law.)} Let $E_+(\beta) := \sum_{\beta_{ij} > 0} \beta_{ij}$. If $E_+(\beta) = 0$, then $F_P(\beta) \le 1 < 2$. If $E_+(\beta) > 0$, define $d_+(\beta) := \min\{d_{\HH}(x_i, x_j) : \beta_{ij} > 0\}$. Then
+  \begin{equation}
+    F_P(\beta) \le 2\big(1 + e^{-2 d_+(\beta)}\big)^{E_+(\beta)/W(\beta)},
+    \qquad \limsup_{d_+(\beta) \to \infty} F_P(\beta) \le 2.
+  \end{equation}
+  In particular, every finite configuration attaining $F_P(\beta) > 2$ obeys the proximity ceiling
+  \begin{equation}
+    d_+(\beta) < \frac{1}{2}\log\!\left(\frac{1}{(F_P(\beta)/2)^{W(\beta)/E_+(\beta)} - 1}\right).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(i)} For $d = 1$, $x_i = (\cosh t_i, \sinh t_i)$ satisfies $d_{\HH}(x_i, x_j) = |t_i - t_j|$, a one-dimensional $L_1$ metric in $\Cut_n$. For $d \ge 2$, consider the de Sitter hyperboloid $\dS^d := \{w \in \R^{1,d} : \innerL{w}{w} = -1\}$ of unit spacelike normals to totally geodesic hyperplanes~\cite{San76,DL97}. Parameterizing $\dS^d$ by $w = (\sinh s, \cosh s\,\theta)$ ($s \in \R$, $\theta \in S^{d-1}$) yields the $O^+(1, d)$-invariant Gelfand--Leray measure $d\mu(w) := \cosh^{d-1}(s)\,ds\,d\sigma_{d-1}(\theta)$, where $\sigma_{d-1}$ is the normalized surface measure on $S^{d-1}$ with first-coordinate normalization $Z_{d-1} := \int_0^\pi \sin^{d-2}\phi\,d\phi$.
+
+Each $w \in \dS^d$ induces the halfspace cut $S_w := \{i \in [n] : \innerL{x_i}{w} > 0\}$, separating $x$ and $y$ iff $\innerL{x}{w}\innerL{y}{w} < 0$. By $O^+(1, d)$-invariance, evaluate $\Phi_d(r) := \mu(\{w \in \dS^d : \innerL{x}{w}\innerL{y}{w} < 0\})$ at $x = (1, 0, \dots, 0)$ and $y = (\cosh r, \sinh r, 0, \dots, 0)$ ($r > 0$, $t := \tanh r$). Symmetry $w \mapsto -w$ doubles the region $\theta_1 > 0$, $0 < s < \artanh(t\theta_1)$, giving
+\[
+  \Phi_d(r) = 2\int_0^1 \frac{(1 - \theta_1^2)^{(d-3)/2}}{Z_{d-1}}\left(\int_0^{\artanh(t\theta_1)} \cosh^{d-1}(s)\,ds\right)d\theta_1.
+\]
+Differentiating under the integral sign with respect to $r$ and substituting $u = \theta_1^2$ yields
+\[
+  \Phi_d'(r) = \frac{1 - t^2}{Z_{d-1}}\int_0^1 \frac{(1 - u)^{(d-3)/2}}{(1 - t^2 u)^{(d+1)/2}}\,du.
+\]
+The M\"obius substitution $v := \frac{1 - u}{1 - t^2 u} \in (0, 1)$ satisfies $-dv = \frac{1 - t^2}{(1 - t^2 u)^2}\,du$ and cancels $t$ identically: $\Phi_d'(r) = \frac{1}{Z_{d-1}}\int_0^1 v^{(d-3)/2}\,dv = \frac{2}{(d-1)Z_{d-1}}$. Since $\Phi_d(0) = 0$, $\Phi_d(r) = \frac{2}{(d-1)Z_{d-1}}\,r$. Grouping $w \in \dS^d$ by the finite cut $S_w$ expresses $d_{\HH}(x_i, x_j)$ as a finite nonnegative linear combination of $\delta_S$, proving $d_{\HH} \in \Cut_n$.
+
+\emph{(ii)} For every $r \ge 0$, $\log\cosh r = r - \log 2 + \psi(r)$. Pairing with $\beta \in \Cut_n^*$ and dividing by $W(\beta) = -\sum_{i<j}\beta_{ij} > 0$ gives the exact defect identity, with $\langle \beta, d_{\HH} \rangle \le 0$ by~(i).
+
+\emph{(iii)} If $E_+(\beta) = 0$, then every $\beta_{ij} \le 0$ and $P_{ij} \ge 1$ yields $F_P(\beta) \le 1$. If $E_+(\beta) > 0$, dropping $\langle \beta, d_{\HH} \rangle \le 0$ and the nonpositive terms $\sum_{\beta_{ij} < 0} \beta_{ij}\psi(d_{\HH}(x_i, x_j)) \le 0$ yields
+\[
+  \langle \beta, \psi(d_{\HH}) \rangle \le \sum_{\beta_{ij} > 0} \beta_{ij}\,\psi(d_{\HH}(x_i, x_j)) \le E_+(\beta)\,\psi(d_+(\beta)),
+\]
+because $\psi$ is strictly decreasing on $[0, \infty)$. Exponentiating gives $F_P(\beta) \le 2(1 + e^{-2d_+(\beta)})^{E_+(\beta)/W(\beta)}$, which tends to $2$ as $d_+(\beta) \to \infty$ and rearranges to the strict proximity ceiling whenever $F_P(\beta) > 2$ (equality requires $\psi = 0$ on all negative-weight edges, impossible for finite points).
+\end{proof}
+
+\begin{remark}[Concrete proximity ceilings]
+For the odd circular wheels $CW_{7,2}^1$ ($W = 4$, $E_+ = 6$) and $CW_{9,2}^1$ ($W = 6$, $E_+ = 8$) analyzed in Section~\ref{sec:small-wheels}, attaining their sharp limits $g(5) = (1 + \cos\frac{\pi}{5})^{5/4}$ and $g(7) = (1 + \cos\frac{\pi}{7})^{7/6}$ requires at least one numerator edge to satisfy $d_+ \le 1.71476618$ and $d_+ \le 1.57198557$, respectively.
+\end{remark}
+
+\subsection{Beltrami--Klein $\ell_2^2$ Identity and Negative-Type Subcone Collapse}
+
+Recall that a symmetric zero-diagonal matrix $D \in \R^{n \times n}$ has \emph{negative type} ($D \in \NegType_n$) if $\sum_{i,j=1}^n c_i c_j D_{ij} \le 0$ for every $c \in \R^n$ with $\sum_{i=1}^n c_i = 0$~\cite{DL97}. Define the corresponding negative-type weight cone
+\begin{equation}
+  \NT_n := \cone\Big\{\beta^{(c)} := (c_i c_j)_{1 \le i < j \le n} : c \in \R^n,\; \sum_{i=1}^n c_i = 0\Big\}.
+\end{equation}
+
+\begin{theorem}[Beltrami--Klein $\ell_2^2$ Identity and Negative-Type Collapse]
+\label{thm:nt-collapse}
+Let $n \ge 2$ and $d \ge 1$.
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item For every $x_1, \dots, x_n \in \HH^d$ with Beltrami--Klein vectors $v_i = (\tanh R_i)u_i \in B_2^d(1)$,
+  \begin{equation}
+    \log \innerL{x_i}{x_j} = \frac{1}{2}\sum_{m=1}^\infty \frac{1}{m}\big\|v_i^{\otimes m} - v_j^{\otimes m}\big\|_2^2 \qquad (\forall\, 1 \le i, j \le n),
+  \end{equation}
+  where $\langle v_i^{\otimes m}, v_j^{\otimes m}\rangle = (v_i \cdot v_j)^m$ and the series converges absolutely and uniformly on compact subsets of $B_2^d(1)$. In particular, $L(P) \in \NegType_n$ for every $P \in \Ln(\HH^d)$.
+  \item The cone inclusion $\NT_n \subset \Cut_n^*$ holds for all $n \ge 2$. For every $P \in \Ln(\HH^d)$ and every $\beta \in \NT_n \setminus \{0\}$, $F_P(\beta) \le 1$, with strict inequality $F_P(\beta) < 1$ whenever $x_1, \dots, x_n$ are pairwise distinct.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(i)} Because $\|v_i\|_2 < 1$ and $|v_i \cdot v_j| < 1$, expanding $-\log(1 - z) = \sum_{m=1}^\infty z^m/m$ and using $1 - \|v_i\|_2^2 = \sech^2 R_i$ gives
+\begin{align*}
+  \frac{1}{2}\sum_{m=1}^\infty \frac{1}{m}\big(\|v_i\|_2^{2m} + \|v_j\|_2^{2m} - 2(v_i \cdot v_j)^m\big)
+  &= -\frac{1}{2}\log(1 - \|v_i\|_2^2) - \frac{1}{2}\log(1 - \|v_j\|_2^2) + \log(1 - v_i \cdot v_j) \\
+  &= \log\big(\cosh R_i \cosh R_j (1 - v_i \cdot v_j)\big),
+\end{align*}
+which equals $\log \innerL{x_i}{x_j}$. Every summand $\frac{1}{2m}\|v_i^{\otimes m} - v_j^{\otimes m}\|_2^2$ is a squared Euclidean metric, hence belongs to the closed cone $\NegType_n$.
+
+\emph{(ii)} For any $c \in \R^n \setminus \{0\}$ with $\sum_{i=1}^n c_i = 0$ and any cut $S \subset [n]$,
+\[
+  \langle \beta^{(c)}, \delta_S \rangle = \sum_{i \in S,\, j \notin S} c_i c_j = \left(\sum_{i \in S} c_i\right)\left(-\sum_{i \in S} c_i\right) = -\left(\sum_{i \in S} c_i\right)^2 \le 0,
+\]
+and $W(\beta^{(c)}) = -\sum_{i<j} c_i c_j = \frac{1}{2}\|c\|_2^2 > 0$, so $\NT_n \subset \Cut_n^*$. Any $\beta \in \NT_n \setminus \{0\}$ decomposes as $\beta = \sum_{a=1}^k \beta^{(c^{(a)})}$ with nonzero zero-sum vectors $c^{(a)} \in \R^n$. Applying~(i) gives
+\[
+  W(\beta)\log F_P(\beta) = \frac{1}{2}\sum_{a=1}^k \sum_{i, j=1}^n c_i^{(a)} c_j^{(a)} \log P_{ij} = -\frac{1}{2}\sum_{a=1}^k \sum_{m=1}^\infty \frac{1}{m}\left\|\sum_{i=1}^n c_i^{(a)} v_i^{\otimes m}\right\|_2^2 \le 0.
+\]
+If $x_1, \dots, x_n$ are pairwise distinct, so are $v_1, \dots, v_n \in B_2^d(1)$; choose $w \in \R^d$ such that the scalars $t_i := w \cdot v_i$ are pairwise distinct. If $\sum_{i=1}^n c_i^{(a)} v_i^{\otimes m} = 0$ for all $1 \le m \le n - 1$, pairing with $w^{\otimes m}$ gives $\sum_{i=1}^n c_i^{(a)} t_i^m = 0$ for all $0 \le m \le n - 1$, forcing $c^{(a)} = 0$ by nonsingularity of the Vandermonde matrix. Thus at least one summand is strictly positive, proving $F_P(\beta) < 1$.
+\end{proof}

@@ -1,0 +1,66 @@
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+Let $\Ln$ denote the cone of $n \times n$ real symmetric entrywise positive Lorentzian matrices—matrices having exactly one positive eigenvalue (signature $(1+, d-)$ on their image, with rank $r = d + 1$). Normalizing each row and column by $P_{ii}^{-1/2}$ preserves $\Ln$ and realizes every $P \in \Ln$ of rank at most $d + 1$ as the Lorentzian Gram matrix
+\begin{equation}
+  P_{ij} = \innerL{x_i}{x_j} = \cosh d_{\HH}(x_i, x_j) \ge 1,
+  \qquad x_1, \dots, x_n \in \HH^d \subset \R^{1,d},
+\end{equation}
+on the upper sheet of the $d$-dimensional hyperboloid $\HH^d := \{x \in \R^{1,d} : \innerL{x}{x} = 1,\; x_0 > 0\}$, where $\innerL{x}{y} := x_0 y_0 - \sum_{a=1}^d x_a y_a$.
+
+A monomial product $\prod_{1 \le i < j \le n} P_{ij}^{\beta_{ij}}$ defines a \emph{reduced bounded ratio} on $\Ln$ if it remains bounded above as $P$ ranges over $\Ln$. Huang, Huh, Soskin, and Wang~\cite{HHSw} proved that the cone $\BR(\Ln)$ of reduced bounded-ratio exponent vectors coincides with the polar $\Cut_n^*$ of the metric cut cone $\Cut_n$:
+\begin{equation}
+  \Cut_n^* = \BR(\Ln) := \Big\{\beta \in \R^{\binom{n}{2}} : \sum_{i \in S,\, j \notin S} \beta_{ij} \le 0 \quad \forall\,\emptyset \neq S \subsetneq [n]\Big\}.
+\end{equation}
+Every nonzero $\beta \in \Cut_n^*$ has strictly positive total weight $W(\beta) := -\sum_{1 \le i < j \le n} \beta_{ij} > 0$, giving the scale-invariant normalized bounded-ratio factor
+\begin{equation}
+  F_P(\beta) := \exp\!\left(\frac{1}{W(\beta)} \sum_{1 \le i < j \le n} \beta_{ij} \log P_{ij}\right).
+\end{equation}
+Huang, Huh, Soskin, and Wang~\cite{HHSw} conjectured that $F_P(\beta) \le 2$ universally (Conjecture~1.10) and asked in Footnote~3 whether $\sup_{n, P, \beta} F_P(\beta)$ admits an absolute finite upper bound independent of matrix order $n$. Qiping Zhou~\cite{Zhou26} (August~2026, via a rank-three counterexample) and Baldi and Kummer~\cite{BK} (September~2026, at order $n = 7$) independently refuted Conjecture~1.10, and Tang and Wang~\cite{TW26} proved sharp constants for two infinite hypermetric families (settling the order-$6$ case) as well as the exact order-$7$ clique-web constant $F_{7,1}$, while conjecturing that every hypermetric ratio $\beta^{(b)}_{ij} = b_i b_j$ ($b \in \Z^n$, $\sum_i b_i = 1$) obeys $F_P(\beta^{(b)}) \le 2$.
+
+In this paper, I answer Footnote~3 in the negative unconditionally ($\sup F_P(\beta) = +\infty$, even when the denominator-edge graph is bipartite) and build a unified geometric, analytic, and spectral theory of $F_P(\beta)$ across boundary limits, finite-radius spheres, sign-graph vertex covers, small orders, infinite circular-wheel families, and hyperbolic hypermetrics. All geometric reductions use pure $O^+(1,d)$ Lorentzian isometries with no sphere or height inversions. Table~\ref{tab:overview} summarizes the main constants and regimes proved in Sections~\ref{sec:prelim}--\ref{sec:hypermetric} (with self-contained small-order proofs deferred to Appendix~\ref{app:small-order}), and Figure~\ref{fig:geom-wheels} illustrates the two core geometric mechanisms driving boundary collapse and the finite-order circular-wheel peak.
+
+\begin{table}[t]
+\centering
+\caption{Overview of the principal exact constants, bounds, and separations proved in this paper.}
+\label{tab:overview}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Regime / Constant} & \textbf{Proved Result} & \textbf{Ref.} \\
+\midrule
+Universal large separation ($\beta \in \Cut_n^*$) & $\limsup_{d_+(\beta)\to\infty} F_P(\beta) \le 2$ & Thm.~\ref{thm:crofton-defect} \\
+Negative-type subcone ($\beta \in \NT_n \setminus \{0\}$) & $F_P(\beta) \le 1$ ($< 1$ for distinct points) & Thm.~\ref{thm:nt-collapse} \\
+Single-origin boundary / single cover & $\Fbdry(1) = \Fmax(\tau_- = 1) = 2$ & Thms.~\ref{thm:gaussian-single}, \ref{thm:single-cover} \\
+Planar ($\HH^2$) boundary constant & $\Fbdry(\HH^2) = \frac{1}{4}e^{8G/\pi} \approx 2.57588424$ & Thm.~\ref{thm:h2-exact} \\
+All-dimension $q$-origin boundary ($q \ge 2$) & $\Fbdry(q) = e^{\pi/2}(1 - \frac{\pi^{3/2}}{2\sqrt{q}} + O(q^{-1}))$ & Thm.~\ref{thm:all-q-exact} \\
+Consecutive-dimension boundary ladder & $2 < \Fbdry(\HH^2) < \Fbdry(\HH^3) < \Fbdry(\HH^4) < \Fbdry(\HH^6) < e^{\pi/2}$ & Thm.~\ref{thm:s2-s3-sep} \\
+Finite-radius unsigned spheres ($\beta_{UU} \ge 0$) & $\Fsphplus(q) = \Fbdry(q)$ for every $q \ge 1$ & Thm.~\ref{thm:unsigned-sphere} \\
+Negative vertex-cover reduction ($\tau_- \le q$) & $\Fmax(\tau_- = q) \le \Fbdry(q)\,\Fmax(q)$ & Thm.~\ref{thm:sharp-vc} \\
+Signed spheres \& bipartite blowup & $\Fsph(q) = \Omega(\frac{\log q}{\log\log\log q})$, $\Fbip(r) = \Omega(\sqrt{\frac{\log r}{\log\log\log r}})$ & Thms.~\ref{thm:noncommuting}, \ref{thm:bipartite-blowup} \\
+Exact small-order threshold & $\Fpts(3) = \dots = \Fpts(6) = 2 < (1+\cos\frac{\pi}{5})^{5/4} \le \Fpts(7)$ & Thm.~\ref{thm:small-order} \\
+Infinite odd circular wheels $CW_{M+2,2}^1$ & Peak at $M=7$ ($n=9$): $\Fpts(9) \ge (1+\cos\frac{\pi}{7})^{7/6}$ & Thm.~\ref{thm:circular-wheels} \\
+All-$q$ $\HH^3$/$\HH^2$ boundary hypermetrics & $F_\partial(\beta^{(b)}) \le 2^{q(b)/W(b)} \le 2$ (non-collinear) & Thm.~\ref{thm:h3-boundary-hyp} \\
+All-$q$ $\HH^2$/$\HH^3$ full-interior hypermetrics & Sharp $2^q$ bound ($Q_2 = P+1$, $Q_3 = \frac{1}{2}e^{d\coth d}$) & Thm.~\ref{thm:visual-poisson} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proof Overview and Key Ideas}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_hyperbolic_geometry_and_wheels.pdf}
+\caption{\textbf{Conceptual mechanisms driving boundary collapse and finite-order wheel peaks.} \textbf{A:}~A finite-radius shell $x_i = (\cosh R_i, \sinh R_i\,u_i)$ approaching $\partial\HH^d$ paired with an origin clique $O_q$; positive weights $\beta_{ij} \ge 0$ live on boundary chords while negative weights connect to $O_q$. Gaussian halfspace duality forces $\Fbdry(1) = 2$ for a single origin, whereas splitting across $q \ge 2$ origins raises the ceiling to $\Fbdry(q) \nearrow e^{\pi/2}$. \textbf{B:}~Coincident-hub limits $g(M) = (1+\cos\frac{\pi}{M})^{M/(M-1)}$ of the odd circular wheels $CW_{M+2,2}^1$, peaking uniquely at $M = 7$ ($n = 9$) and decaying to $2$. Inset: the star $7$-gon realization of $CW_{9,2}^1$ on $S^1$.}
+\label{fig:geom-wheels}
+\end{figure}
+
+Before entering the technical proofs, I summarize the geometric mechanisms behind the dichotomy between collapse and blowup. Every Lorentzian Gram entry $\log P_{ij} = \log\cosh d_{\HH}(x_i,x_j)$ decomposes as $d_{\HH}(x_i,x_j) - \log 2 + \psi(d_{\HH}(x_i,x_j))$ with $\psi(r) = \log(1+e^{-2r})$. Because hyperbolic distance is $L_1$-embeddable via de~Sitter Crofton hyperplanes, $\langle \beta, d_{\HH} \rangle \le 0$ for every $\beta \in \Cut_n^*$. Thus $F_P(\beta)$ can exceed $2$ only when positive-weight pairs lie within $O(1)$ hyperbolic distance, while negative-type weights ($\NT_n \subset \Cut_n^*$) pair against the Beltrami--Klein tensor expansion $\log P_{ij} = \frac{1}{2}\sum_{m\ge 1} \frac{1}{m}\|v_i^{\otimes m} - v_j^{\otimes m}\|_2^2$ to collapse below $1$.
+
+To control radial configurations $U \cup O_q$ (Figure~\ref{fig:geom-wheels}A), Plackett's bivariate normal identity converts $-\log(1 - u\cdot v)$ into a Gaussian-weighted halfspace cut integral. When $q = 1$, no origin-splitting cuts exist and single-origin boundary ratios collapse to $\Fbdry(1) = 2$. For $q \ge 2$, cuts splitting $O_q$ earn slack $c_q(k)$ that raises $\Fbdry(q)$ to $e^{\pi/2} - \Theta(q^{-1/2})$. For $\beta_{UU} \ge 0$, an orthogonal spherical lift shows that finite-radius shells are no worse than the boundary ($\Fsphplus(q) = \Fbdry(q)$), which combines with Lorentzian projection onto a denominator vertex cover $B$ ($|B| = q$) to bound $\Fmax(\tau_- = q) \le \Fbdry(q)\,\Fmax(q)$. Conversely, reversing the limit order, by fixing a finite radius $R$ and sending $|U| \to \infty$ with negative acute caps, breaks the $e^{\pi/2}$ barrier and produces $\Omega(\log r/\log\log\log r)$ blowup, and duplicating the sphere with cross-cap negatives achieves $\Omega(\sqrt{\log r/\log\log\log r})$ blowup even for bipartite negative-edge graphs.
+
+At small orders $n \le 6$, all cut-cone facets are hypermetric and collapse to $2$ via Hadamard--Vandermonde duality and elementary Lorentzian four-point bounds. At $n = 7$, non-hypermetric odd circular wheels $CW_{M+2,2}^1$ break $2$ (Figure~\ref{fig:geom-wheels}B), peaking at $M = 7$ ($n = 9$) because the cycle spectral gain $(1+\cos\frac{\pi}{M})$ saturates while the exponent $\frac{M}{M-1}$ decays toward $1$; separating the two hubs forces $F_P \le 2$ across all dimensions. Finally, for general hypermetrics $K_{q,q+1}$ in $\HH^3$ and $\HH^2$, multiplying the reproducing kernel $K_q(z,w)$ induces a Schur-complement contraction whose multiplication singular values log-majorize $|u_r|^2 + h_r^2$, forcing boundary collapse $F_\partial \le 2$, which averages cleanly against visual--Poisson boundary measures into the full-interior kernels $Q_2$ and $Q_3$.
+
+\medskip\noindent\textbf{Organization.} Section~\ref{sec:prelim} establishes the Crofton defect law and negative-type collapse; Section~\ref{sec:boundary} develops Gaussian halfspace duality, $\Fbdry(\HH^2)$, all-$q$ constants, and $S^2$/$S^3$ dimension separation; Section~\ref{sec:vc-blowup} proves unsigned-sphere collapse, vertex-cover rank reduction, and the signed/bipartite blowups; Section~\ref{sec:small-wheels} treats infinite odd circular wheels peaking at $n = 9$; Section~\ref{sec:hypermetric} proves all-$q$ $\HH^3$/$\HH^2$ boundary and visual--Poisson interior hypermetric collapse; and Section~\ref{sec:open} and Appendices~\ref{app:bc}--\ref{app:verifier} record open problems, the Brownian--Crofton finite-rank bound, self-contained $n \le 6$ geometric proofs, and the companion verification scripts.

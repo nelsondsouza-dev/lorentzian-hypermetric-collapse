@@ -1,0 +1,298 @@
+\section{Open Problems and Scope Boundaries}
+\label{sec:open}
+
+To maintain a clean boundary between proved theorems and open frontier questions, I list six natural problems left open by the results of Sections~\ref{sec:prelim}--\ref{sec:hypermetric}:
+
+\begin{enumerate}[leftmargin=1.8em,itemsep=0.35em]
+  \item \textbf{Pure-$P$ full-interior hypermetric collapse in $\HH^3$ and higher dimensions.}
+  Theorem~\ref{thm:h3-boundary-hyp} proves $F_\partial(\beta^{(b)}) \le 2^{q(b)/W(b)} \le 2$ for arbitrary non-collinear negative-weight points in $\HH^3$ and $\HH^2$ on the ideal boundary, and Theorem~\ref{thm:visual-poisson} proves the sharp full-interior $2^q$ bound for the mixed visual-Poisson kernels $(P, Q_2)$ in $\HH^2$ and $(P, Q_3)$ in $\HH^3$ (where $P < Q_3 < Q_2$). Replacing $Q_k$ by the bare kernel $P$ on all interior edges simultaneously for $q \ge 3$—and establishing universal hypermetric collapse $F_P(\beta^{(b)}) \le 2^{q(b)/W(b)} \le 2$ across all dimensions $d \ge 4$ for $q \ge 3$—remains open.
+
+  \item \textbf{Closing the universal rank-$r$ growth gap.}
+  Combining Theorem~\ref{thm:noncommuting} with Appendix~\ref{app:bc} brackets the rank-$r$ supremum across all orders $n \ge 3$ by
+  \[
+    \frac{\log r}{5000\,\log\log\log r} \;\le\; \Fmax(r) \;\le\; 2\exp\!\left(\frac{\psi(r/2) + \gamma}{2}\right) \;<\; \sqrt{2e^\gamma\,r}
+    \qquad (r \ge \lceil e^{10^5} \rceil).
+  \]
+  Determining the true asymptotic order of $\Fmax(r)$ as $r \to \infty$ (and of $\Fbip(r)$ relative to $\Fmax(r)$) remains open.
+
+  \item \textbf{Exact negative-vertex-cover constants for $q \ge 2$.}
+  Theorem~\ref{thm:single-cover} establishes $\Fmax(\tau_- = 1) = 2$, and Theorem~\ref{thm:sharp-vc} brackets $\Fbdry(q) \le \Fmax(\tau_- = q) \le \Fbdry(q)\,\Fmax(q)$ for every $q \ge 2$. Whether $\Fmax(\tau_- = q) = \Fbdry(q)$ holds for $q \ge 2$ is open.
+
+  \item \textbf{Finiteness of signed $\Fsph(q)$ at fixed small $q$.}
+  Theorem~\ref{thm:unsigned-sphere} proves $\Fsphplus(q) = \Fbdry(q)$ under $\beta_{UU} \ge 0$, whereas Theorem~\ref{thm:noncommuting} proves $\Fsph(q) \to \infty$ as $q \to \infty$ with signed weights on $S^k_R$. Whether $\Fsph(q) < \infty$ holds for a fixed small integer $q$ (such as $q = 1$ or $q = 2$) under unrestricted signed $\beta_{UU}$ remains open.
+
+  \item \textbf{Exact finite-dimension boundary constants for $d \ge 3$ and intermediate hub windows.}
+  Theorem~\ref{thm:h2-exact} evaluates $\Fbdry(\HH^2) = \frac{1}{4}e^{8G/\pi}$ exactly, while Theorem~\ref{thm:s2-s3-sep} brackets $\Fbdry(\HH^3) \in [2.89521184,\allowbreak 2.99760187]$ and $\Fbdry(\HH^4) \in [3.10047552,\allowbreak 3.31925062]$. Exact closed forms for $\Fbdry(\HH^d)$ ($d \ge 3$) and strict separation between $\Fbdry(\HH^4)$ and $\Fbdry(\HH^5)$ remain open. For the odd circular wheels $CW_{M+2,2}^1$ of Theorem~\ref{thm:circular-wheels}, the narrow intermediate hub-separation window $s \in (0, s_*(M))$ with $\sum_{k=0}^{M-1} x_k^2 > M - 2$ also remains open analytically.
+
+  \item \textbf{Global facet optimality at $n = 7$ and $n = 9$.}
+  Theorems~\ref{thm:small-order} and~\ref{thm:circular-wheels} prove $\Fpts(6) = 2 < (1 + \cos\frac{\pi}{5})^{5/4} \le \Fpts(7)$ and $\Fpts(9) \ge (1 + \cos\frac{\pi}{7})^{7/6}$, leaving open whether $CW_{7,2}^1$ and $CW_{9,2}^1$ attain the exact global maxima over all facets of $\Cut_7$ ($38{,}780$ facets) and $\Cut_9$.
+\end{enumerate}
+
+\appendix
+\section{Self-Contained Finite-Rank Brownian--Crofton Upper Bound}
+\label{app:bc}
+
+Theorem~\ref{thm:sharp-vc} uses the universal finite-rank upper bound $\Fmax(r) \le \FBC(r) := 2\exp\!\big(\frac{\psi(r/2)+\gamma}{2}\big)$ for $r = d + 1 \ge 2$ (where $\psi(z) = \Gamma'(z)/\Gamma(z)$ is the digamma function and $\gamma$ is the Euler--Mascheroni constant, with $\Fmax(2) = 2 = \FBC(2)$). For completeness, I record the self-contained proof for all $d \ge 2$.
+
+\begin{proposition}[All-Dimension Polynomial Resolvent Ladder and Brownian--Crofton Bound]
+\label{prop:brownian-crofton}
+For every integer $d \ge 2$, define $c_k(d) := (2k + 2)(2k + d + 1)$ ($k \ge 0$) and let $\tau_d := \sum_{k=0}^\infty T_k$ be a sum of independent random variables $T_k \sim \operatorname{Gamma}(\frac{1}{2}, c_k(d))$. For any finite point set $x_1, \dots, x_n \in \HH^d$, draw independent diffusion times $\tau_1, \dots, \tau_n \stackrel{\mathrm{i.i.d.}}{\sim} \tau_d$ and independent hyperbolic Brownian endpoints $Z_i \sim P_{\tau_i}^{(d)}(x_i, \cdot)$ governed by the heat semigroup $P_t^{(d)} = e^{t\Delta_{\HH^d}}$. Then
+\begin{equation}
+  \E\big[d_{\HH}(Z_i, Z_j)\big] = \log\cosh d_{\HH}(x_i, x_j) + \log 2 + \frac{\psi\!\left(\frac{d+1}{2}\right) + \gamma}{2}
+  \qquad (\forall\, 1 \le i < j \le n).
+\end{equation}
+Consequently, $L(P) + T_d^{\mathrm{BC}}(J - I) \in \Cut_n$ with $T_d^{\mathrm{BC}} := \log 2 + \frac{1}{2}(\psi(\frac{d+1}{2}) + \gamma)$, and by Proposition~\ref{prop:duality},
+\begin{equation}
+  \Fmax(r) \le \FBC(r) := 2\exp\!\left(\frac{\psi(r/2) + \gamma}{2}\right) < \sqrt{2e^\gamma\,r}
+  \qquad (\forall\, r \ge 2).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\noindent\textbf{Step 1 (Resolvent mean and radial Laplacian formulas).}
+Because $c_k(d)^{-1} = \frac{1}{2(d-1)}(\frac{1}{k+1} - \frac{1}{k + (d+1)/2})$, the sum $S_d := \tau_1 + \tau_2 \stackrel{d}{=} \sum_{k=0}^\infty E_k$ (independent $E_k \sim \operatorname{Exp}(c_k(d))$) has finite mean $\E[S_d] = \frac{\psi((d+1)/2)+\gamma}{2(d-1)} < \infty$. For radial functions on $\HH^d$, $\Delta_{\HH^d} f(r) = f''(r) + (d-1)\coth(r) f'(r)$ satisfies $\Delta_{\HH^d}(\log\cosh r) = (d-1) + \sech^2 r$, $\Delta_{\HH^d}(\sech^{2m} r) = 2m(2m-d+1)\sech^{2m} r - 2m(2m+1)\sech^{2m+2} r$, and $\Delta_{\HH^d}(\cosh r) = d\cosh r$ (yielding $\E[d_{\HH}(Z_x, x)] \le \log 2 + d\,t$ for $Z_x \sim P_t^{(d)}(x, \cdot)$).
+
+\medskip\noindent\textbf{Step 2 (Exact polynomial resolvent recursion via coefficient comparison).}
+Setting $x := \sech^2 r$ and $c_m := \frac{(2m)!}{4^m(m!)^2}$, define for $N \ge 0$ the radial polynomials
+\[
+  Q_N^{(d)}(r) := (d - 1) + \sum_{m=1}^N a_{N, m}(d)\,x^m + a_{N, N+1}^{\mathrm{top}}(d)\,x^{N+1},
+\]
+with $a_{N,m}(d) := (d-1)c_m \frac{(N+1)!}{(N+1-m)!}\frac{\Gamma(N - m + (d+1)/2)}{\Gamma(N + (d+1)/2)}$ ($0 \le m \le N$, where $a_{N,0}(d) = d-1$) and $a_{N,N+1}^{\mathrm{top}}(d) := \frac{2\Gamma(N+3/2)\Gamma((d+1)/2)}{\sqrt{\pi}\Gamma(N+(d+1)/2)}$. At $N = 0$, $\Gamma(3/2) = \frac{1}{2}\sqrt{\pi}$ gives $a_{0,1}^{\mathrm{top}}(d) = 1$, so $Q_0^{(d)}(r) = (d - 1) + x = \Delta_{\HH^d}(\log\cosh r)$.
+
+For any $N \ge 0$, applying $(1 - c_N(d)^{-1}\Delta_{\HH^d})$ to $Q_N^{(d)}$ and comparing coefficients of $x^m$ confirms $(1 - c_N(d)^{-1}\Delta_{\HH^d})Q_N^{(d)} = Q_{N+1}^{(d)}$ term by term:
+\begin{itemize}[leftmargin=1.8em,itemsep=0.2em]
+  \item \emph{Degree $m = 0$:} $\Delta_{\HH^d}(1) = 0$ leaves the constant term $d - 1$ unchanged.
+  \item \emph{Degrees $1 \le m \le N$:} Using $\frac{c_{m-1}}{c_m} = \frac{2m}{2m-1}$ and $\Gamma(z+1) = z\Gamma(z)$ gives
+  \[
+    a_{N,m-1}(d) = a_{N,m}(d)\,\frac{2m}{2m-1}\,\frac{N - m + (d+1)/2}{N + 2 - m}
+    \qquad (2 \le m \le N),
+  \]
+  while $\Delta_{\HH^d}(1) = 0$ contributes $0$ at $m = 1$. Collecting the diagonal contribution from $x^m$ and the shift-up contribution from $x^{m-1}$ yields
+  \begin{align*}
+    &\left(1 - \frac{2m(2m - d + 1)}{c_N(d)} + \frac{4m(m-1)(N - m + (d+1)/2)}{(N + 2 - m)\,c_N(d)}\right) a_{N,m}(d) \\
+    &\qquad = \frac{(N + 2)(N - m + (d+1)/2)}{(N + 2 - m)(N + (d+1)/2)}\,a_{N,m}(d) = a_{N+1,m}(d).
+  \end{align*}
+  \item \emph{Degree $m = N + 1$:} Legendre's duplication formula $\frac{\Gamma(N + 3/2)}{\sqrt{\pi}} = (N+1)!\,c_{N+1}$ and $c_N = \frac{2N+2}{2N+1}c_{N+1}$ give $a_{N,N}(d) = \frac{(d-1)(N+1)}{2N+1}a_{N,N+1}^{\mathrm{top}}(d)$ and $a_{N+1,N+1}(d) = \frac{(d-1)(N+2)}{2N+d+1}a_{N,N+1}^{\mathrm{top}}(d)$. Hence the coefficient of $x^{N+1}$ in $(1 - c_N(d)^{-1}\Delta_{\HH^d})Q_N^{(d)}$ equals
+  \begin{align*}
+    &\left(1 - \frac{2(N+1)(2N+3-d)}{c_N(d)} + \frac{2N(2N+1)}{c_N(d)}\cdot\frac{(d-1)(N+1)}{2N+1}\right)a_{N,N+1}^{\mathrm{top}}(d) \\
+    &\qquad = \frac{(d-1)(N+2)}{2N+d+1}\,a_{N,N+1}^{\mathrm{top}}(d) = a_{N+1,N+1}(d).
+  \end{align*}
+  \item \emph{Degree $m = N + 2$:} Only the shift-up term from $x^{N+1}$ contributes, giving
+  \[
+    \frac{2(N+1)(2N+3)}{c_N(d)}\,a_{N,N+1}^{\mathrm{top}}(d)
+    = \frac{N + 3/2}{N + (d+1)/2}\,a_{N,N+1}^{\mathrm{top}}(d) = a_{N+1,N+2}^{\mathrm{top}}(d).
+  \]
+\end{itemize}
+
+\medskip\noindent\textbf{Step 3 (Pointwise limit, uniform majorant, and Green-kernel convergence).}
+For every fixed $m \ge 1$, $\frac{a_{N,m}(d)}{(d-1)c_m} = \prod_{j=0}^{m-1} \frac{N + 1 - j}{N + (d-1)/2 - j} \to 1$ as $N \to \infty$, while $a_{N,N+1}^{\mathrm{top}}(d)x^{N+1} \to 0$ on $x \in (0, 1)$. For $d \ge 3$, every factor in the product is at most $1$ and $a_{N,N+1}^{\mathrm{top}}(d) = 2(N+1)!\,c_{N+1}\frac{\Gamma((d+1)/2)}{\Gamma(N+(d+1)/2)} \le 2c_{N+1} \le (d-1)c_{N+1}$, so termwise comparison with $(d-1)\sum_{m=0}^\infty c_m x^m = (d-1)(1-x)^{-1/2} = (d-1)\coth r$ gives $0 < Q_N^{(d)}(r) \le (d-1)\coth r$. For $d = 2$, $c_m = \frac{\Gamma(m+1/2)}{\sqrt{\pi}\,m!}$ yields $a_{N,m}(2) = \frac{c_m c_{N+1-m}}{c_{N+1}}$ ($1 \le m \le N$) and $a_{N,N+1}^{\mathrm{top}}(2) = 1$; splitting the sum at $\lfloor (N+1)/2 \rfloor$ and using $c_{\lceil (N+1)/2 \rceil}/c_{N+1} \le 2$ together with $x^m \le x^{N+1-m}$ for $m > \lfloor (N+1)/2 \rfloor$ bounds $0 < Q_N^{(2)}(r) \le (2 + 2 + 1)\coth r = 5\coth r$. Hence $Q_N^{(d)}(r) \to (d-1)\coth r = \Delta_{\HH^d} r$ pointwise on $(0, \infty)$ with an integrable majorant.
+
+Integrating against the radial Green kernel of the resolvents $(1 - c_k(d)^{-1}\Delta_{\HH^d})^{-1} = \E_{E_k}[P_{E_k}^{(d)}]$ and sending $N \to \infty$ by dominated convergence yields
+\[
+  \E_{S_d}\!\big[P_{S_d}^{(d)}\big((d-1)\coth r\big)\big](x) = (d-1) + \sech^2 d_{\HH}(o, x) = \Delta_{\HH^d}(\log\cosh d_{\HH}(o, x))
+  \qquad (\forall\,x \in \HH^d).
+\]
+
+\medskip\noindent\textbf{Step 4 (Weak harmonicity across $r = 0$, radial Liouville uniqueness, and conclusion).}
+To pass from $\Delta_{\HH^d} r = (d-1)\coth r$ on $\HH^d \setminus \{o\}$ to weak harmonicity across $r = 0$, approximate $r$ by the smooth globally bounded-Laplacian regularization $r_\varepsilon(z) := \sqrt{d_{\HH}(o, z)^2 + \varepsilon^2}$ ($\varepsilon > 0$), for which $\Delta_{\HH^d} r_\varepsilon = \frac{\varepsilon^2}{(r^2 + \varepsilon^2)^{3/2}} + (d-1)\frac{r}{\sqrt{r^2 + \varepsilon^2}}\coth r$. For any test function $\varphi \in C_c^\infty(\HH^d)$, pairing against $P_{S_d}^{(d)}\varphi$ and sending $\varepsilon \to 0^+$ causes the singular term $\frac{\varepsilon^2}{(r^2+\varepsilon^2)^{3/2}}\sinh^{d-1} r$ to vanish in $L^1_{\mathrm{loc}}(\HH^d)$ for every $d \ge 2$ while $(d-1)\frac{r}{\sqrt{r^2+\varepsilon^2}}\coth r \le (d-1)\coth r$ passes by dominated convergence, proving $\Delta_{\HH^d}(K^{(d)} - \log\cosh r) = 0$ weakly on all of $\HH^d$ where $K^{(d)}(d_{\HH}(o, x)) := \E_{S_d}[(P_{S_d}^{(d)} d_{\HH}(o, \cdot))(x)]$. Since $H(x) := K^{(d)}(d_{\HH}(o, x)) - \log\cosh d_{\HH}(o, x)$ is locally bounded across $o$ (as $K^{(d)}(r) \le r + \log 2 + d\,\E[S_d]$), elliptic regularity (Weyl's lemma, or the local spherical mean-value property around $o$) ensures $H$ extends smoothly across the removable singularity at $r = 0$. Radiality then gives $\frac{d}{dr}(\sinh^{d-1}(r)\,H'(r)) = 0$ on $(0, \infty)$, so $\sinh^{d-1}(r)\,H'(r) = c$ is constant; boundedness of $H$ near $r = 0$ forces $c = 0$ (since $\int_0^1 \sinh^{-(d-1)}(r)\,dr = \infty$ for $d \ge 2$), whence $H'(r) \equiv 0$ and $H(r) \equiv C_d$ is constant on $[0, \infty)$ (radial Liouville uniqueness). As $r \to \infty$, $\Delta_{\HH^d} r = (d-1)\coth r \to d - 1$ implies $\E[(P_{S_d}^{(d)} d_{\HH}(x_i, \cdot))(x_j)] - r \to (d-1)\E[S_d] = \frac{1}{2}(\psi(\frac{d+1}{2}) + \gamma)$, while $\log\cosh r - r \to -\log 2$; hence $C_d = \log 2 + \frac{1}{2}(\psi(\frac{d+1}{2}) + \gamma) = T_d^{\mathrm{BC}}$. By Chapman--Kolmogorov and Theorem~\ref{thm:crofton-defect}(i), $\E[d_{\HH}(Z_i, Z_j)]$ is a convex mixture of cut metrics $(d_{\HH}(Z_i, Z_j))_{i<j} \in \Cut_n$, so $L(P) + T_d^{\mathrm{BC}}(J - I) \in \Cut_n$. Proposition~\ref{prop:duality} gives $\Fmax(d + 1) \le \FBC(d + 1)$, and $\psi(r/2) < \log(r/2)$ yields $\FBC(r) < \sqrt{2e^\gamma\,r}$.
+\end{proof}
+
+\section{Self-Contained Hyperbolic-Geometric Proofs for $n \le 6$}
+\label{app:small-order}
+
+Tang and Wang~\cite{TW26} already settled Conjecture~1.10 of~\cite{HHSw} at order~$6$ by proving strictly stronger sharp constants for both $n = 6$ hypermetric orbits—namely $C_A(4) = 4$ ($F_P \le \sqrt{2}$) for Orbit~3 and $C_B(4) = \frac{27}{4}$ ($F_P \le (\frac{27}{4})^{1/4}$) for Orbit~4, obtained as the $m = 4$ specializations of their two infinite hypermetric families $h_A(m)$ and $h_B(m)$—and proved the exact order-$7$ pure clique-web constant $F_{7,1} = (1 + \cos\frac{\pi}{5})^{5/4}$ (\cite[Section~5.1]{TW26}). For completeness, this appendix records alternative self-contained hyperbolic-geometric proofs of $\Fpts(n) = 2$ for $n \le 6$ via Hadamard--Vandermonde duality, a four-point Lorentzian pairwise bound, and M\"obius positivity polynomials, together with the complete integer Double Description enumeration of $\Cut_4, \Cut_5, \Cut_6$ (Table~\ref{tab:cut-facets}).
+
+A hypermetric vector $b \in \Z^n$ satisfying $\sum_{i=1}^n b_i = 1$ defines symmetric edge weights $\beta^{(b)}_{ij} := b_i b_j$ ($1 \le i < j \le n$) with total weight $W(b) := \frac{\|b\|_2^2 - 1}{2}$, and $\langle \beta^{(b)}, \delta_S \rangle = s(1 - s) \le 0$ ($s := \sum_{i \in S} b_i \in \Z$) confirms $\beta^{(b)} \in \Cut_n^*$. Exact integer Double Description enumeration~\cite{FP96} over $\Q^{\binom{n}{2}}$ matches the Deza--Laurent classification $\Cut_n = \Hyp_n$ for all $n \le 6$~\cite{DL97} (Table~\ref{tab:cut-facets}; see Appendix~\ref{app:verifier} for the companion script covering both Table~\ref{tab:cut-facets} and the symbolic M\"obius polynomials in Lemma~\ref{lem:orbit3-4}(ii)). For every triangle ($W = 1$), $\cosh d_{12} \le \cosh(d_{13} + d_{23}) \le 2\cosh d_{13}\cosh d_{23}$ forces $F_P \le 2$.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete $S_n$-orbit classification of facets of $\Cut_n = \Hyp_n$ for $n \in \{4, 5, 6\}$ under exact integer Double Description enumeration.}
+\label{tab:cut-facets}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}ccccl@{}}
+\toprule
+\textbf{Cone} & $\binom{n}{2}$ & \textbf{Nonzero cuts} & \textbf{Total facets} & $S_n$-\textbf{orbits} $(b_{\mathrm{sorted}},\; W,\; \text{count})$ \\
+\midrule
+$\Cut_4$ & $6$ & $7$ & $12$ & $(1, 1, 0, -1),\; W=1,\; 12$ \\
+$\Cut_5$ & $10$ & $15$ & $40$ & $(1, 1, 0, 0, -1),\; W=1,\; 30$;\quad $(1, 1, 1, -1, -1),\; W=2,\; 10$ \\
+$\Cut_6$ & $15$ & $31$ & $210$ & $(1, 1, 0, 0, 0, -1),\; W=1,\; 60$;\quad $(1, 1, 1, 0, -1, -1),\; W=2,\; 60$; \\
+         &      &      &       & $(2, 1, 1, -1, -1, -1),\; W=4,\; 60$;\quad $(1, 1, 1, 1, -1, -2),\; W=4,\; 30$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{lemma}[All-Dimension $K_{2,3}$ Collapse; cf.\ {\cite[Theorem~A]{HHSw}}]
+\label{lem:k23-collapse}
+For every $d \ge 1$ and all $x_1, x_2, x_3, x_4, x_5 \in \HH^d$, the pentagonal hypermetric $b = (1, 1, 1, -1, -1)$ ($W = 2$) satisfies
+\begin{equation}
+  F_P(\beta_{K_{2,3}}) = \left(\frac{P_{12} P_{13} P_{23} P_{45}}{P_{14} P_{24} P_{34} P_{15} P_{25} P_{35}}\right)^{1/2} \le 2,
+\end{equation}
+and this bound is sharp, approached in the one-dimensional alternating limit on a single geodesic. (This pentagonal inequality was first proved by Huang, Huh, Soskin, and Wang~\cite[Theorem~A]{HHSw}; the proof below gives an alternative self-contained upper-half-space derivation.)
+\end{lemma}
+
+\begin{proof}
+\noindent\textbf{Step 1 (Upper half-space normalization and spherical triangle lift).}
+By an $O^+(1, d)$ isometry in the upper half-space model $\HH^d = \R^{d-1} \times (0, \infty)$, normalize $x_4 = (0, 1)$, $x_5 = (0, \sqrt{t})$ with $t > 0$, and $x_i = (z_i, h_i)$ for $i \in \{1, 2, 3\}$. Set $r_i^2 := \|z_i\|_2^2 + h_i^2 > 0$ and $D_{ij} := \|z_i - z_j\|_2^2 + h_i^2 + h_j^2$. Using $P((z, h), (z', h')) = (\|z - z'\|_2^2 + h^2 + (h')^2)/(2hh')$, every factor of $2$ and $h_1, h_2, h_3$ cancels identically, so $F_P(\beta_{K_{2,3}}) \le 2$ is equivalent to
+\[
+  t(1 + t)\,D_{12} D_{13} D_{23} \le \prod_{i=1}^3 (r_i^2 + 1)(r_i^2 + t).
+\]
+Define the orthogonal lift $w_i := (z_i, h_i e_i) \in \R^{d-1} \oplus \R^3$, where $e_1, e_2, e_3$ are orthonormal. Then $\|w_i\|_2 = r_i$ and $\|w_i - w_j\|_2^2 = D_{ij}$ for $1 \le i < j \le 3$. Let $\hat{w}_i := w_i / r_i \in S^{d+1}$ and $\theta_{ij} := \arccos(\hat{w}_i \cdot \hat{w}_j) \in [0, \pi]$. By the spherical triangle inequality on $S^{d+1}$, $\theta_{23} \le \min(\theta_{12} + \theta_{13},\; 2\pi - \theta_{12} - \theta_{13})$. Choosing $u_1 := 1$, $u_2 := e^{i\theta_{12}}$, $u_3 := e^{-i\theta_{13}} \in S^1 \subset \C$ yields circular angles $\phi_{12} = \theta_{12}$, $\phi_{13} = \theta_{13}$, and $\phi_{23} = \min(\theta_{12} + \theta_{13}, 2\pi - \theta_{12} - \theta_{13}) \ge \theta_{23}$. Monotonicity of $\cos$ on $[0, \pi]$ gives $\operatorname{Re}(u_i \bar{u}_j) = \cos\phi_{ij} \le \cos\theta_{ij} = \hat{w}_i \cdot \hat{w}_j$, so $\zeta_i := r_i u_i \in \C$ satisfies $|\zeta_i| = r_i$ and $D_{ij} = \|w_i - w_j\|_2^2 \le |\zeta_i - \zeta_j|^2$.
+
+\medskip\noindent\textbf{Step 2 (Hadamard--Vandermonde bound and sharpness).}
+Consider the $3 \times 3$ complex matrix
+\[
+  M := \begin{pmatrix}
+    \sqrt{t} & \sqrt{1+t}\,\zeta_1 & \zeta_1^2 \\
+    \sqrt{t} & \sqrt{1+t}\,\zeta_2 & \zeta_2^2 \\
+    \sqrt{t} & \sqrt{1+t}\,\zeta_3 & \zeta_3^2
+  \end{pmatrix}.
+\]
+Its determinant satisfies $|\det M|^2 = t(1+t)\prod_{1 \le i < j \le 3} |\zeta_i - \zeta_j|^2$, and its $i$-th row has squared norm $t + (1+t)|\zeta_i|^2 + |\zeta_i|^4 = (r_i^2 + 1)(r_i^2 + t)$. Applying Hadamard's inequality $|\det M|^2 \le \prod_{i=1}^3 \|M_{i,\cdot}\|_2^2$ gives
+\[
+  t(1+t)\,D_{12} D_{13} D_{23} \le t(1+t)\prod_{1 \le i < j \le 3} |\zeta_i - \zeta_j|^2 = |\det M|^2 \le \prod_{i=1}^3 (r_i^2 + 1)(r_i^2 + t).
+\]
+Placing the five points on a single vertical geodesic in alternating order $x_1 \ll x_4 \ll x_2 \ll x_5 \ll x_3$ (heights $(10^{-8}, 1, 10^8, 10^{-4}, 10^4)$ with $z_i = 0$) achieves $F_P(\beta_{K_{2,3}}) = 1.99999996 \to 2$.
+\end{proof}
+
+\begin{lemma}[Sharp Four-Point Lorentz Pairwise Inequality]
+\label{lem:4pt-pairwise}
+For all $x_i, x_j \in \HH^d$ with $a := x_{i,0} \ge 1$, $b := x_{j,0} \ge 1$, and $P := \innerL{x_i}{x_j} \ge 1$, and all $v_2, v_3 \in \overline{B_2^d(1)}$ with $u := (1, v_2)$ and $w := (1, v_3)$,
+\begin{equation}
+  \sqrt{\innerL{x_i}{u}\,\innerL{x_i}{w}} + \sqrt{\innerL{x_j}{u}\,\innerL{x_j}{w}} \ge \frac{P}{ab}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $c_1 := \sqrt{\innerL{x_i}{w}/\innerL{x_i}{u}} > 0$, $c_2 := \sqrt{\innerL{x_j}{w}/\innerL{x_j}{u}} > 0$, $\alpha := \sqrt{c_1 c_2}$, $t := \sqrt{c_1/c_2}$, and $\tau := t^2 + t^{-2} \ge 2$. Since $\|v_2\|_2, \|v_3\|_2 \le 1$, Cauchy--Schwarz on the spatial part of $c_1 x_i + c_2 x_j$ gives
+\[
+  \innerL{c_1 x_i + c_2 x_j}{u} \ge (c_1 a + c_2 b) - \sqrt{(c_1 a + c_2 b)^2 - (c_1^2 + c_2^2 + 2c_1 c_2 P)} =: g(c_1, c_2),
+\]
+and identically for $c_1^{-1} x_i + c_2^{-1} x_j$ paired with $w$. Since $c_1 = \alpha t$, $c_2 = \alpha t^{-1}$, $c_1^{-1} = \alpha^{-1} t^{-1}$, and $c_2^{-1} = \alpha^{-1} t$,
+\[
+  L := \sqrt{\innerL{x_i}{u}\,\innerL{x_i}{w}} + \sqrt{\innerL{x_j}{u}\,\innerL{x_j}{w}}
+  = \innerL{\alpha t x_i + \alpha t^{-1} x_j}{u}
+  = \innerL{\alpha^{-1} t^{-1} x_i + \alpha^{-1} t x_j}{w}.
+\]
+Positive homogeneity of degree $1$ of $g$ implies $L \ge \alpha g(t, t^{-1})$ and $L \ge \alpha^{-1} g(t^{-1}, t)$; multiplying yields $L \ge \sqrt{g(t, t^{-1}) g(t^{-1}, t)}$.
+
+Set $S_1 := t a + t^{-1} b$, $S_2 := t^{-1} a + t b$, $S_1 S_2 = a^2 + b^2 + ab\tau$, and $Q := \tau + 2P$. Because $P \le ab + \sqrt{(a^2 - 1)(b^2 - 1)}$, exact polynomial expansion gives
+\[
+  S_1 S_2 - Q \ge (ab - 1)(\tau - 2) + \big(\sqrt{a^2 - 1} - \sqrt{b^2 - 1}\big)^2 \ge 0.
+\]
+Writing $S_1 = \sqrt{Q}\cosh\alpha_1$ and $S_2 = \sqrt{Q}\cosh\alpha_2$ yields $(S_1 + \sqrt{S_1^2 - Q})(S_2 + \sqrt{S_2^2 - Q}) \le (\sqrt{S_1 S_2} + \sqrt{S_1 S_2 - Q})^2$ via $\cosh\alpha_1\cosh\alpha_2 - \cosh^2\frac{\alpha_1 + \alpha_2}{2} = \sinh^2\frac{\alpha_1 - \alpha_2}{2} \ge 0$. Using $g(t, t^{-1}) = Q/(S_1 + \sqrt{S_1^2 - Q})$ gives
+\[
+  L \ge \sqrt{g(t, t^{-1}) g(t^{-1}, t)} \ge \frac{Q}{\sqrt{S_1 S_2} + \sqrt{S_1 S_2 - Q}} = \sqrt{S_1 S_2} - \sqrt{S_1 S_2 - Q}.
+\]
+Since $\sqrt{S_1 S_2} \ge a + b \ge 2 > P/(ab)$ (as $P \le 2ab - 1 < 2ab$), squaring $\sqrt{S_1 S_2} - \sqrt{S_1 S_2 - Q} \ge P/(ab)$ twice gives the equivalent quadratic inequality $A_q \tau^2 + B_q \tau + C_q \ge 0$ with $A_q = a^4 b^4 > 0$. Symbolic verification confirms the exact discriminant identity
+\[
+  4 A_q C_q - B_q^2 = 16 P^2 a^5 b^5\big(ab\det_3 + P^2 - ab\big),
+  \qquad \det_3 := 2abP - P^2 - a^2 - b^2 + 1 \ge 0,
+\]
+where $\det_3 \ge 0$ is the $3 \times 3$ Gram condition $|P - ab| \le \sqrt{(a^2 - 1)(b^2 - 1)}$ for $(1, 0), x_i, x_j \in \HH^d$.
+If $P \ge \sqrt{ab}$, then $4A_q C_q - B_q^2 \ge 0$ and $A_q > 0$, so $A_q \tau^2 + B_q \tau + C_q \ge 0$ holds for all $\tau \in \R$.
+If $1 \le P < \sqrt{ab}$, the quadratic vertex is $\tau^* = -\frac{B_q}{2A_q} = -\frac{P(2a^2 b^2 - 2Pab + P)}{a^2 b^2} < 0 < 2$ (as $P < \sqrt{ab} \le ab$ implies $2a^2 b^2 - 2Pab + P > 0$). Thus the minimum on $[2, \infty)$ occurs at $\tau = 2$, where the quadratic factors identically as
+\[
+  \big(2a^2 b^2 + 2ab(ab - a - b)P + P^2\big)\big(2a^2 b^2 + 2ab(ab + a + b)P + P^2\big).
+\]
+The second factor is strictly positive. For the first factor, if $(a - 1)(b - 1) \ge 1$ then $ab - a - b \ge 0$; if $0 \le (a - 1)(b - 1) < 1$ then $|ab - a - b| = |1 - (a - 1)(b - 1)| \le 1$, so
+\[
+  2a^2 b^2 + 2ab(ab - a - b)P + P^2 = \big(P + ab(ab - a - b)\big)^2 + a^2 b^2\big(2 - (ab - a - b)^2\big) > 0. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[Alternative Geometric Collapse of $n = 6$ Orbit~3 and Orbit~4; cf.\ {\cite{TW26}}]
+\label{lem:orbit3-4}
+For every $d \ge 1$ and every six-tuple $x_1, \dots, x_6 \in \HH^d$:
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item For Orbit~3, $b = (2, 1, 1, -1, -1, -1)$ ($W = 4$), the geometric reduction below proves $F_P(\beta_{\mathrm{O3}}) \le 2$ (and Tang and Wang~\cite{TW26} proved the strictly stronger sharp constant $C_A(4) = 4$, i.e., $F_P(\beta_{\mathrm{O3}}) \le \sqrt{2} = 1.4142135623730950488\dots$).
+  \item For Orbit~4, $b = (1, 1, 1, 1, -1, -2)$ ($W = 4$), the geometric reduction below proves $F_P(\beta_{\mathrm{O4}}) < 2$ (and Tang and Wang~\cite{TW26} proved the strictly stronger sharp constant $C_B(4) = \frac{27}{4}$, i.e., $F_P(\beta_{\mathrm{O4}}) \le (27/4)^{1/4} = 1.6118548977353128793\dots$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(i)} Apply an $O^+(1, d)$ isometry mapping $x_1$ to $(1, 0) \in \HH^d$, and set $v_k := x_{k,\mathrm{spatial}}/x_{k,0} \in B_2^d(1)$ for $k \in \{2, \dots, 6\}$, $m_{ij} := 1 - v_i \cdot v_j$, and
+\[
+  A_k := \frac{(1 - v_2 \cdot v_k)(1 - v_3 \cdot v_k)}{1 - \|v_k\|_2^2} = \innerL{x_k}{(1, v_2)}\,\innerL{x_k}{(1, v_3)}
+  \qquad (k \in \{4, 5, 6\}).
+\]
+For any permutation $\{i, j, k\} = \{4, 5, 6\}$, dividing $F_P(\beta_{\mathrm{O3}})^4$ by the $K_{2,3}(1, 2, 3; i, j)$ ratio (which is at most $4$ by Lemma~\ref{lem:k23-collapse}) leaves the exact quotient $R_k := m_{ik} m_{jk}/A_k$, so $F_P(\beta_{\mathrm{O3}})^4 \le 4\min(R_4, R_5, R_6)$. If $R_k > 4$ held for every $k \in \{4, 5, 6\}$, then $2\sqrt{A_k} < \sqrt{m_{ik} m_{jk}} \le \frac{1}{2}(m_{ik} + m_{jk})$ by AM--GM; summing over $k \in \{4, 5, 6\}$ would give $2(\sqrt{A_4} + \sqrt{A_5} + \sqrt{A_6}) < m_{45} + m_{46} + m_{56}$. Yet Lemma~\ref{lem:4pt-pairwise} applied to each pair $\{i, j\} \subset \{4, 5, 6\}$ states $m_{ij} \le \sqrt{A_i} + \sqrt{A_j}$, whose sum over all three pairs is $m_{45} + m_{46} + m_{56} \le 2(\sqrt{A_4} + \sqrt{A_5} + \sqrt{A_6})$, a contradiction. Hence $\min(R_4, R_5, R_6) \le 4$ and $F_P(\beta_{\mathrm{O3}}) \le 2$. A one-dimensional alternating cluster $(x_1, x_4) \ll x_5 \ll x_2 \ll x_6 \ll x_3$ achieves $1.4142135482 \to \sqrt{2}$.
+
+\emph{(ii)} Permuting indices $(5, 6)$ so that $b = (1, 1, 1, 1, -2, -1)$, apply an $O^+(1, d)$ isometry mapping $x_5$ to $(1, 0) \in \HH^d$. Write $x_k = (\cosh R_k, \sinh R_k\,\hat{v}_k)$ and $v_k := (\tanh R_k)\hat{v}_k \in B_2^d(1)$ for $k \in \{1, 2, 3, 4, 6\}$, with $r := \|v_6\|_2 \in [0, 1)$. Define the scalars $c_{ij} := \frac{1}{2}(1 - v_i \cdot v_j) \in (0, 1)$ ($1 \le i < j \le 4$) and $u_i := \frac{1}{2}(1 - v_i \cdot v_6) \in (0, 1)$ ($1 \le i \le 4$), which lie strictly in $(0, 1)$ since $\|v_k\|_2 < 1$. Cancelling $\cosh R_1, \dots, \cosh R_4$ identically gives
+\[
+  F_P(\beta_{\mathrm{O4}})^4 = \frac{P_{56}^2 \prod_{1 \le i < j \le 4} P_{ij}}{\prod_{i=1}^4 P_{i5}^2 P_{i6}}
+  = (1 - r^2)\,\frac{\prod_{1 \le i < j \le 4} (2 c_{ij})}{\prod_{i=1}^4 (2 u_i)}.
+\]
+For each $\ell \in \{1, 2, 3, 4\}$, dividing by the $K_{2,3}(\{1, 2, 3, 4\} \setminus \{\ell\}; 5, 6)$ ratio ($\le 4$ by Lemma~\ref{lem:k23-collapse}) cancels $(1 - r^2)$ and yields
+\[
+  F_P(\beta_{\mathrm{O4}})^4 \le 16\,\frac{\prod_{i \neq \ell} c_{i\ell}}{u_\ell} =: 16\,R_\ell.
+\]
+It remains to prove $\min_\ell R_\ell < 1$. Set $U := \sum_{i=1}^4 u_i \in (0, 4)$. Since $(\sum_{i=1}^4 v_i)\cdot v_6 = 4 - 2U$ and $\|v_6\|_2 < 1$, Cauchy--Schwarz gives $\|\sum_{i=1}^4 v_i\|_2 \ge |4 - 2U|$. The exact componentwise identity
+\[
+  \sum_{1 \le i < j \le 4} c_{ij} = 4 - \frac{1}{4}\Big\|\sum_{i=1}^4 v_i\Big\|_2^2 - \frac{1}{4}\sum_{i=1}^4 (1 - \|v_i\|_2^2)
+  \le 4 - (2 - U)^2 = U(4 - U)
+\]
+upper-bounds the edge sum. Relabel so $1 > u_1 \ge u_2 \ge u_3 \ge u_4 > 0$, define probability weights $\lambda_i := u_i / U \in (0, 1)$ ($\sum_{i=1}^4 \lambda_i = 1$), and set $s := 1 - \lambda_1 = \lambda_2 + \lambda_3 + \lambda_4 \in (0, \frac{3}{4}]$, noting that $u_1 = U(1 - s) < 1$ forces $U < \frac{1}{1 - s}$. Taking the $\lambda$-weighted geometric mean of $R_1, \dots, R_4$, applying weighted AM--GM with weights $\lambda_i + \lambda_j > 0$ ($\sum_{i<j}(\lambda_i + \lambda_j) = 3$) to $c_{ij}/(\lambda_i + \lambda_j)$, and using $\prod_{i=1}^4 u_i^{\lambda_i} = U \prod_{i=1}^4 \lambda_i^{\lambda_i}$ yields
+\[
+  \min_\ell R_\ell \le \prod_{\ell=1}^4 R_\ell^{\lambda_\ell} = \frac{\prod_{1 \le i < j \le 4} c_{ij}^{\lambda_i + \lambda_j}}{\prod_{i=1}^4 u_i^{\lambda_i}}
+  \le \frac{U^2 (4 - U)^3}{27}\,G(\lambda),
+  \qquad G(\lambda) := \prod_{i=1}^4 \left(\frac{\prod_{j \neq i}(\lambda_i + \lambda_j)}{\lambda_i}\right)^{\lambda_i}.
+\]
+For $i = 1$, three-term AM--GM gives $\prod_{j=2}^4 (\lambda_1 + \lambda_j) \le (1 - \frac{2}{3}s)^3$. For $i \in \{2, 3, 4\}$, write $\lambda_i = s\mu_i$ ($\sum_{i=2}^4 \mu_i = 1$, $\mu_i > 0$), bound $\prod_{k \in \{2,3,4\}\setminus\{i\}} (s\mu_i + s\mu_k) \le \big(\frac{s(1+\mu_i)}{2}\big)^2$, and apply concavity of $\log$ with weights $\mu_i$:
+\[
+  \prod_{i=2}^4 \left(\frac{\prod_{j \neq i}(\lambda_i + \lambda_j)}{\lambda_i}\right)^{s\mu_i}
+  \le \left(s\sum_{i=2}^4 \frac{(1 - s + s\mu_i)(1 + \mu_i)^2}{4}\right)^s
+  \le \left(\frac{s(3 - s)}{2}\right)^s,
+\]
+using $\sum_{i=2}^4 \mu_i^3 \le \sum_{i=2}^4 \mu_i^2 \le 1$ in the polynomial expansion of the sum.
+
+Since $\frac{d}{dU}(U^2(4 - U)^3) = U(4 - U)^2(8 - 5U)$, the factor $\frac{U^2(4-U)^3}{27}$ increases strictly on $(0, \frac{8}{5}]$ to its global maximum $\frac{4096}{3125}$ at $U = \frac{8}{5}$ and decreases on $[\frac{8}{5}, 4)$:
+\begin{itemize}[leftmargin=1.8em,itemsep=0.25em]
+  \item \emph{Regime $s \in (0, \frac{1}{4}]$:} Here $U < \frac{1}{1-s} \le \frac{4}{3} < \frac{8}{5}$, so $\log(\min_\ell R_\ell) < f_1(s)$, where
+  \[
+    f_1(s) := 3\log\!\Big(1 - \frac{4}{3}s\Big) - 5\log(1 - s) + 3(1 - s)\log\!\Big(1 - \frac{2}{3}s\Big) - (1 - s)\log(1 - s) + s\log\!\Big(\frac{s(3 - s)}{2}\Big).
+  \]
+  Symbolic differentiation gives $\lim_{s\to 0^+} f_1(s) = 0$ and $f_1''(s) = \frac{P_1(s)}{s(3-s)^2(1-s)^2(3-2s)^2(3-4s)^2}$. Under $s = \frac{1}{4(1+t)}$ ($t \ge 0$), the M\"obius polynomial $(4(1+t))^6 P_1(s) = Q_1(t)$ has strictly positive coefficients
+  \[
+    Q_1(t) = 2985984\,t^6 + 13436928\,t^5 + 24468480\,t^4 + 22868352\,t^3 + 11379888\,t^2 + 2764080\,t + 234704,
+  \]
+  proving $f_1''(s) > 0$ on $(0, \frac{1}{4}]$. The endpoint check $e^{4f_1(1/4)} = \frac{377957122048000000000}{984770902183611232881} < 1$ implies $f_1(s) \le \max(f_1(0^+), f_1(\frac{1}{4})) = 0$, hence $\min_\ell R_\ell < 1$.
+
+  \item \emph{Regime $s \in [\frac{1}{4}, \frac{3}{4}]$:} Bounding $\frac{U^2(4-U)^3}{27} \le \frac{4096}{3125}$ yields $\log(\min_\ell R_\ell) \le f_2(s)$, where
+  \[
+    f_2(s) := \log\!\Big(\frac{4096}{3125}\Big) + 3(1 - s)\log\!\Big(1 - \frac{2}{3}s\Big) - (1 - s)\log(1 - s) + s\log\!\Big(\frac{s(3 - s)}{2}\Big).
+  \]
+  Symbolic differentiation gives $f_2''(s) = \frac{P_2(s)}{s(3-s)^2(1-s)(3-2s)^2}$, and under $s = \frac{1 + 3t}{4(1+t)}$ ($t \ge 0$) the M\"obius polynomial
+  \[
+    Q_2(t) := (4(1+t))^4 P_2(s) = 1620\,t^4 + 13176\,t^3 + 32832\,t^2 + 33096\,t + 11948
+  \]
+  has strictly positive coefficients, proving $f_2''(s) > 0$ on $[\frac{1}{4}, \frac{3}{4}]$. Both endpoint checks $e^{4f_2(1/4)} = \frac{12094627905536}{25949267578125} < 1$ and $e^{4f_2(3/4)} = \frac{84537841287168}{95367431640625} < 1$ force $f_2(s) < 0$ on $[\frac{1}{4}, \frac{3}{4}]$, giving $\min_\ell R_\ell < 1$.
+\end{itemize}
+Thus $F_P(\beta_{\mathrm{O4}}) < 2$ for every finite configuration in $\HH^d$. Placing $x_5 = (0, 1)$, $x_6 = (0, H)$, an equilateral triangle $x_1, x_2, x_3$ of unit radius in $\R^2 \times \{0\}$ at height $\epsilon \to 0^+$, and $x_4 = ((0, 0, R), \epsilon)$ in $\HH^4$ with $1 \ll H^2 \ll R^2$ yields $F_P(\beta_{\mathrm{O4}}) \to (27/4)^{1/4}$ (reaching $1.6118540918$ at $H = 10^3$, $R = 10^6$, $\epsilon = 10^{-6}$).
+\end{proof}
+
+\begin{theorem}[Exact Small-Order Threshold and $n = 7$ Clique-Web Jump]
+\label{thm:small-order}
+For every $n \in \{3, 4, 5, 6\}$, $\Cut_n = \Hyp_n$ and all extreme rays of $\Cut_n^*$ collapse to at most $2$ across all dimensions $d \ge 1$ (settling Conjecture~1.10 of~\cite{HHSw} at order~$6$, first proved in strictly stronger sharp form by Tang and Wang~\cite{TW26}), whereas $n = 7$ admits the Baldi--Kummer~\cite{BK} / Tang--Wang~\cite{TW26} facet $CW_{7,2}^1$ exceeding $2$ (with exact order-$7$ constant $F_{7,1} = (1 + \cos\frac{\pi}{5})^{5/4}$ proved in~\cite[Section~5.1]{TW26}):
+\begin{align}
+  \Fpts(3) = \Fpts(4) = \Fpts(5) = \Fpts(6) = 2
+  &< \left(1 + \cos\frac{\pi}{5}\right)^{5/4} \nonumber \\
+  &= 2.0979894909802146591\dots \le \Fpts(7).
+\end{align}
+\end{theorem}
+
+\begin{proof}
+By Table~\ref{tab:cut-facets}, every extreme ray of $\Cut_n^*$ for $3 \le n \le 6$ belongs to the triangle orbit ($F_P \le 2$), $K_{2,3}$ (Lemma~\ref{lem:k23-collapse}), Orbit~3 (Lemma~\ref{lem:orbit3-4}(i)), or Orbit~4 (Lemma~\ref{lem:orbit3-4}(ii)). The triangle inequality attains $2$ in the one-dimensional geodesic limit for all $n \ge 3$, establishing $\Fpts(n) = 2$ for $n \in \{3, 4, 5, 6\}$. At $n = 7$, the odd circular wheel $CW_{7,2}^1$ of Theorem~\ref{thm:circular-wheels} ($M = 5$, $W = 4$, valid across all $63$ nonzero cuts) achieves $F_P(CW_{7,2}^1) = (1 + \tanh^2 R\cos\frac{\pi}{5})^{5/4} \uparrow (1 + \cos\frac{\pi}{5})^{5/4}$ on a radius-$R$ pentagram in $\HH^2$ (attaining $2.09798948 > 2$ at $R = 10$).
+\end{proof}
+
+\section{Verification Scripts and Reproducibility}
+\label{app:verifier}
+
+All computer-assisted steps, symbolic polynomial factorizations, rational Double Description enumerations, and numerical tables in this paper are reproduced cold by the standalone companion bundle \path{verifier_bundle/} at \url{https://github.com/nelsondsouza-dev/lorentzian-hypermetric-collapse} (requiring only Python~3.10+ with \texttt{mpmath}, \texttt{sympy}, \texttt{scipy}, and \texttt{numpy}; integrity hashes are recorded in \path{verifier_bundle/SHA256SUMS.txt}). Running \path{python3 -B verify_all.py} executes the following four scripts under single-threaded BLAS:
+\begin{itemize}[leftmargin=1.8em,itemsep=0.35em]
+  \item \path{verify_gaussian_halfspace_duality_exact_single_origin_collapse_and_noncommuting_boundary_limit_dichotomy.py} --- Table~\ref{tab:quantized-gaussian} (40-digit quantized Gaussian bounds), Theorem~\ref{thm:gaussian-single} ($q = 1$ collapse and Mills--Euler law), and the non-commuting boundary-limit blowups of Section~\ref{sec:vc-blowup}.
+  \item \path{verify_exact_h2_and_all_q_boundary_constants_spherical_cap_duality_and_dimension_separation.py} --- Tables~\ref{tab:exact-q} and~\ref{tab:s2-s3-certs}, Theorems~\ref{thm:h2-exact}--\ref{thm:all-q-exact} (exact $\Fbdry(\HH^2)$, finite-$q$ constants, and $O(q^{-1/2})$ rate), and Theorem~\ref{thm:s2-s3-sep} (25-digit interval-arithmetic verification of the $S^2$ and $S^3$ rational cap certificates across $535$ and $502$ adaptive dyadic leaf intervals).
+  \item \path{verify_small_order_facets_orbit4_and_circular_wheels.py} --- Table~\ref{tab:circular-wheels} (odd circular wheels peaking at $M = 7$, $n = 9$), Table~\ref{tab:cut-facets} (exact rational Double Description enumeration of $\Cut_4, \Cut_5, \Cut_6$), and Lemma~\ref{lem:orbit3-4}(ii) (exact SymPy M\"obius polynomials $Q_1(t), Q_2(t)$, rational endpoint checks, and the 50-digit $\HH^4$ witness).
+  \item \path{verify_universal_h3_hypermetric_collapse_and_rkhs_log_majorization.py} --- Tables~\ref{tab:rkhs-cert} and~\ref{tab:h3-boundary-mult} (60-digit RKHS log-majorization, dual determinant identity, and $\partial\HH^3$/$\partial\HH^2$ boundary hypermetric collapse).
+\end{itemize}

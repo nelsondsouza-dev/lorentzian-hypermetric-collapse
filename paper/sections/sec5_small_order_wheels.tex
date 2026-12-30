@@ -1,0 +1,137 @@
+\section{Infinite Odd Circular Wheels and the Unique Peak at $n = 9$}
+\label{sec:small-wheels}
+
+Because $\log F_P(\beta)$ is a convex combination along any conic decomposition $\beta = \sum_r \lambda_r \beta^{(r)}$ ($\lambda_r > 0$, $W(\beta^{(r)}) > 0$), $\sup_{\beta \in \Cut_n^* \setminus \{0\}} F_P(\beta)$ is attained on the extreme rays of $\Cut_n^*$. For $n \le 6$, Deza and Laurent~\cite{DL97} showed $\Cut_n = \Hyp_n$, and Tang and Wang~\cite{TW26} settled Conjecture~1.10 of~\cite{HHSw} at order $6$ with sharp constants $C_A(4) = 4$ and $C_B(4) = \frac{27}{4}$, showing $\Fpts(n) = 2$ for $n \in \{3, 4, 5, 6\}$ (Appendix~\ref{app:small-order} gives self-contained hyperbolic-geometric proofs of $\Fpts(n) = 2$ for $n \le 6$ via Hadamard--Vandermonde duality, a four-point Lorentzian pairwise bound, and M\"obius positivity polynomials). At $n = 7$, Baldi and Kummer~\cite{BK} refuted Conjecture~1.10 of~\cite{HHSw} via the non-hypermetric facet $CW_{7,2}^1$, and Tang and Wang~\cite[Section~5.1]{TW26} determined its exact optimal constant $F_{7,1} = (1 + \cos\frac{\pi}{5})^{5/4}$.
+
+\subsection{Coincident-Hub Spectral Law and Non-Coincident-Hub Collapse}
+\label{subsec:circular-wheels}
+
+Tang and Wang~\cite[Section~5.1, Theorem~1.10, and Proposition~5.4]{TW26} studied the pure clique-web family $CW_{q+2r+1, q}^r$ ($p = q + 2r + 1$, $n = p + q = 2q + 2r + 1$), proving exact optimality for $(p, q, r) = (5, 2, 1)$ in~\cite[Section~5.1]{TW26} and the general lower bounds $C_{n,r} \ge \max\{2^{q(r+1)-4}\Theta^5, L_{p,r}^{\mathrm{poly}}\}$ via regular $p$-gon realizations on $S^1$ with $w_a = \mathbf{0}$ (\cite[Theorem~1.10 and Proposition~5.4]{TW26}). Holding $(q, r) = (2, 1)$ fixed while varying the odd cycle length $M = 2m + 1 \ge 5$ yields an orthogonal infinite family $\beta^{(M)} = CW_{M+2, 2}^1$ on $n = M + 2$ vertices $\{0, 1, \dots, M - 1\} \cup \{a, b\}$ (cycle indices modulo $M$):
+\begin{equation}
+  \beta^{(M)}_{k, k+1} = +1 \quad (0 \le k \le M - 1), \qquad
+  \beta^{(M)}_{a, b} = +1, \qquad
+  \beta^{(M)}_{k, a} = \beta^{(M)}_{k, b} = -1 \quad (0 \le k \le M - 1),
+\end{equation}
+with $\beta^{(M)}_{ij} = 0$ on all remaining pairs. Its total weight is $W(\beta^{(M)}) = 2M - (M + 1) = M - 1 = 2m > 0$, and its numerator-edge weight sum is $E_+(\beta^{(M)}) = M + 1$. Note that $M = 5$ ($n = 7$) coincides with $CW_7^1$ of~\cite[Section~5.1]{TW26}, whereas for odd $M \ge 7$ ($n \ge 9$) $CW_{M+2,2}^1$ departs from the $p = q + 2r + 1$ family of~\cite[Theorem~1.10 and Proposition~5.4]{TW26} by keeping $r = 1$ fixed.
+
+\begin{theorem}[Infinite Odd Circular-Wheel Peak and Non-Coincident-Hub Collapse]
+\label{thm:circular-wheels}
+Let $M = 2m + 1 \ge 5$ be odd and set $g(M) := (1 + \cos\frac{\pi}{M})^{M/(M-1)}$.
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item \emph{(Universal cut-cone validity.)} $\beta^{(M)} \in \Cut_{M+2}^*$ for every odd $M \ge 5$.
+  \item \emph{(Exact all-dimension coincident-hub spectral law.)} For every $d \ge 1$ and every finite configuration $p_0, \dots, p_{M-1}, p_a, p_b \in \HH^d$ with coincident hubs $p_a = p_b$,
+  \begin{equation}
+    F_P\big(\beta^{(M)}; p_0, \dots, p_{M-1}, p_a, p_a\big) < g(M),
+  \end{equation}
+  and $\sup_{p \in (\HH^2)^{M+2},\, p_a = p_b} F_P(\beta^{(M)}) = g(M)$, approached by the regular $M$-star polygon on $S^1_R \subset \HH^2$ as $R \to \infty$.
+  \item \emph{(Unique global peak at $M = 7$, $n = 9$.)} Over all odd integers $M \ge 5$, $g(M)$ achieves a unique strict global maximum at $M = 7$ ($n = 9$):
+  \begin{equation}
+    g(5) < g(7) = \left(1 + \cos\frac{\pi}{7}\right)^{7/6} = 2.1157816128313243366\dots > g(9) > g(11) > \cdots \to 2.
+  \end{equation}
+  Consequently, $\Fpts(9) \ge (1 + \cos\frac{\pi}{7})^{7/6} > 2.11578161$.
+  \item \emph{(Exact non-coincident-hub collapse in all $d \ge 1$.)} Place the geodesic midpoint of $p_a, p_b$ at $(1, 0) \in \HH^d$ with $p_a = (\cosh\alpha, \sinh\alpha\,e_1)$ and $p_b = (\cosh\alpha, -\sinh\alpha\,e_1)$ ($2\alpha = d_{\HH}(p_a, p_b)$, $s := \tanh^2\alpha \in [0, 1)$), and write $p_k = (\cosh r_k, \sinh r_k\,u_k)$, $v_k := (\tanh r_k)u_k \in B_2^d(1)$, and $x_k := v_k \cdot e_1 \in (-1, 1)$. Then:
+  \begin{enumerate}[leftmargin=1.6em,label=(\alph*)]
+    \item If $\sum_{k=0}^{M-1} x_k^2 \le M - 2$, then $F_P(\beta^{(M)}) \le (1 - s^2)^{1/(M-1)} g(M) \le g(M)$ for all $s \in [0, 1)$.
+    \item For every configuration in $\HH^d$ and every $s \in (0, 1)$,
+    \begin{equation}
+      F_P\big(\beta^{(M)}\big)^{M-1} \le 2^{M-3}\,\frac{(1 + s)(1 + \sqrt{s})^2}{2 s^2}.
+    \end{equation}
+    In particular, $F_P(\beta^{(M)}) < g(M)$ holds strictly for all odd $M \ge 5$ when $s \ge \frac{17}{20}$ and for all odd $M \ge 7$ when $s \ge \frac{3}{4}$, and separating the hubs forces
+    \begin{equation}
+      \limsup_{d_{\HH}(p_a, p_b) \to \infty} F_P\big(\beta^{(M)}\big) \le 2.
+    \end{equation}
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(i)} Let $\emptyset \neq S \subsetneq \{0, \dots, M - 1, a, b\}$. By complement symmetry $S \leftrightarrow S^c$, assume without loss of generality that $a \notin S$. Set $A := S \cap \{0, \dots, M - 1\}$, $k := |A| \in \{0, \dots, M\}$, and $c(A) := |E_{C_M}(A, A^c)|$. Because $C_M$ is a $2$-regular odd cycle, $c(A) = 2k - 2|E_{C_M}(A)| \le 2k$, and $c(A)$ is even with $c(A) \le M$, forcing $c(A) \le M - 1$.
+If $b \notin S$, then $\langle \beta^{(M)}, \delta_S \rangle = c(A) - 2k \le 0$.
+If $b \in S$, then $\langle \beta^{(M)}, \delta_S \rangle = c(A) + 1 - k - (M - k) = c(A) - (M - 1) \le 0$.
+Thus $\beta^{(M)} \in \Cut_{M+2}^*$ (exhaustive checks also confirm all $63$ nonzero cuts for $M = 5$ with $20$ tight, $255$ for $M = 7$ with $42$ tight, and $1023$ for $M = 9$ with $93$ tight).
+
+\emph{(ii)} Apply an $O^+(1, d)$ isometry placing $p_a = p_b = (1, 0) \in \HH^d$. Then $P(p_a, p_b) = 1$, $P(p_k, p_a) = P(p_k, p_b) = \cosh r_k$, and $P(p_k, p_{k+1}) = \cosh r_k \cosh r_{k+1}(1 - v_k \cdot v_{k+1})$. Multiplying around $C_M$ cancels $\prod_{k=0}^{M-1} \cosh^2 r_k$, and $M$-term AM--GM gives
+\[
+  F_P\big(\beta^{(M)}\big)^{M-1} = \prod_{k=0}^{M-1} (1 - v_k \cdot v_{k+1}) \le \left(1 - \frac{1}{M}\sum_{k=0}^{M-1} v_k \cdot v_{k+1}\right)^M.
+\]
+The eigenvalues of the cycle adjacency matrix $A_{C_M}$ are $2\cos(2\pi j/M)$ ($0 \le j \le M - 1$), with minimum $2\cos(\pi(M - 1)/M) = -2\cos\frac{\pi}{M}$. Applying this Rayleigh bound coordinatewise to $V = (v_0, \dots, v_{M-1}) \in \R^{M \times d}$ gives
+\[
+  \sum_{k=0}^{M-1} v_k \cdot v_{k+1} = \frac{1}{2}\tr(V^\top A_{C_M} V) \ge -\cos\frac{\pi}{M}\sum_{k=0}^{M-1} \|v_k\|_2^2 > -M\cos\frac{\pi}{M},
+\]
+since $\|v_k\|_2 = \tanh r_k < 1$ for finite points. Hence $F_P(\beta^{(M)}) < g(M)$. In $\HH^2$, taking $p_a = p_b = (1, 0)$ and $p_k = (\cosh R, \sinh R\cos\frac{\pi(M - 1)k}{M}, \sinh R\sin\frac{\pi(M - 1)k}{M})$ gives $u_k \cdot u_{k+1} = -\cos\frac{\pi}{M}$ on every cycle edge, so $F_P(\beta^{(M)}) = (1 + \tanh^2 R\cos\frac{\pi}{M})^{M/(M-1)} \uparrow g(M)$ as $R \to \infty$ (Table~\ref{tab:circular-wheels}).
+
+\emph{(iii)} Thirty-digit evaluation yields $g(5) < g(7) > g(9)$ (Table~\ref{tab:circular-wheels}). To prove $g(M)$ decreases strictly for all real $M \ge 7$, set
+\[
+  h(M) := \log g(M) = \frac{M}{M - 1}\left(\log 2 + 2\log\cos\frac{\pi}{2M}\right) \qquad (M > 1).
+\]
+Differentiating gives
+\[
+  (M - 1)^2 h'(M) = -\log 2 - 2\log\cos\frac{\pi}{2M} + \frac{\pi(M - 1)}{M}\tan\frac{\pi}{2M}.
+\]
+On $(0, \frac{\pi}{2})$, $\eta(x) := x\tan x + 2\log\cos x$ satisfies $\eta(0) = 0$ and $\eta'(x) = \frac{2x - \sin(2x)}{2\cos^2 x} > 0$, so $-2\log\cos x < x\tan x$. Substituting $x = \frac{\pi}{2M}$ bounds $(M - 1)^2 h'(M)$ above by $-\log 2 + \pi\phi(x)$, where $\phi(x) := (1 - \frac{x}{\pi})\tan x$. On $(0, \frac{\pi}{14}]$,
+\[
+  \phi'(x) = \Big(1 - \frac{x}{\pi}\Big)\sec^2 x - \frac{1}{\pi}\tan x \ge \Big(1 - \frac{1}{14}\Big) - \frac{1}{\pi}\tan\frac{\pi}{14} \ge 0.85591927 > 0,
+\]
+so $\phi$ increases strictly on $(0, \frac{\pi}{14}]$. For every real $M \ge 7$, $x = \frac{\pi}{2M} \in (0, \frac{\pi}{14}]$ yields $(M - 1)^2 h'(M) < -\log 2 + \pi(1 - \frac{1}{14})\tan\frac{\pi}{14} \le -0.02731687 < 0$, proving $g(M)$ decreases strictly on $[7, \infty)$.
+
+\emph{(iv)} With $p_a = (\cosh\alpha, \sinh\alpha\,e_1)$, $p_b = (\cosh\alpha, -\sinh\alpha\,e_1)$, and $s = \tanh^2\alpha \in [0, 1)$, direct hyperboloid computation gives $P(p_a, p_b) = \cosh(2\alpha) = \frac{1+s}{1-s}$ and $P(p_k, p_a)P(p_k, p_b) = \frac{\cosh^2 r_k}{1-s}(1 - s x_k^2)$. Cancelling $\prod_{k=0}^{M-1}\cosh^2 r_k$ yields the exact midpoint-boost identity
+\[
+  F_P\big(\beta^{(M)}\big)^{M-1} = (1 + s)(1 - s)^{M-1}\,\frac{\prod_{k=0}^{M-1}(1 - v_k \cdot v_{k+1})}{\prod_{k=0}^{M-1}(1 - s x_k^2)}.
+\]
+
+For~(a), concavity of $u \mapsto \log(1 - s u)$ on $[0, 1]$ with $\log(1 - s\cdot 0) = 0$ gives $\log(1 - s u) \ge u\log(1 - s)$ for all $u \in [0, 1]$. Summing over $u = x_k^2 \in [0, 1)$ under $\sum_{k=0}^{M-1} x_k^2 \le M - 2$ gives $\prod_{k=0}^{M-1}(1 - s x_k^2) \ge (1 - s)^{M-2}$, so $(1+s)(1-s)^{M-1}/\prod_{k=0}^{M-1}(1 - s x_k^2) \le (1 + s)(1 - s) = 1 - s^2 \le 1$. Combining with the cycle bound from~(ii) yields $F_P(\beta^{(M)}) \le (1 - s^2)^{1/(M-1)} g(M) \le g(M)$.
+
+For~(b), because $M$ is odd, the signs of $x_0, \dots, x_{M-1}$ cannot strictly alternate around $C_M$, so some cycle edge satisfies $x_k x_{k+1} \ge 0$. Relabeling the cycle and reflecting $e_1 \mapsto -e_1$ if needed (which swaps $p_a \leftrightarrow p_b$), assume $x_1 \ge 0$ and $x_2 \ge 0$, with distinct neighbors $x_0, x_3 \in (-1, 1)$ (distinct since $M \ge 5$). Writing $v_k = (x_k, y_k)$ with $\|y_k\|_2 \le \sqrt{1 - x_k^2}$, Cauchy--Schwarz gives $1 - v_k \cdot v_{k+1} \le \Phi(x_k, x_{k+1}) \le 2$, where $\Phi(u, v) := 1 - u v + \sqrt{1 - u^2}\sqrt{1 - v^2}$. Bounding the remaining $M - 3$ cycle edges by $2$ and the remaining $M - 4$ vertex denominators by $1 - s x_k^2 \ge 1 - s$ leaves
+\[
+  F_P\big(\beta^{(M)}\big)^{M-1} \le 2^{M-3}(1 + s)(1 - s)^3\,\frac{\Phi(x_0, x_1)\,\Phi(x_1, x_2)\,\Phi(x_2, x_3)}{(1 - s x_0^2)(1 - s x_1^2)(1 - s x_2^2)(1 - s x_3^2)}.
+\]
+To decouple $x_0$ (and identically $x_3$), fix $x \in [0, 1)$ and $s \in (0, 1)$, and set $\tilde{h}_0 := \frac{1+\sqrt{s}}{2\sqrt{s}}(1 + x)$ and $C := \frac{\tilde{h}_0}{1-s}$. For any $u \in [-1, 1]$, replacing $u$ with $-|u|$ increases $-u x$ without altering $u^2$; set $z := |u| \in [0, 1]$. Then
+\[
+  C(1 - s z^2) - (1 + x z) = \kappa_1 + C s(1 - z^2) + x(1 - z),
+  \qquad \kappa_1 := C(1 - s) - (1 + x) = \frac{1 - \sqrt{s}}{2\sqrt{s}}(1 + x) > 0.
+\]
+Since $z \in [0, 1]$ implies $1 + z \le 2$ and thus $1 - z \ge \frac{1}{2}(1 - z^2)$, setting $\kappa_2 := C s + \frac{x}{2} > 0$ and applying two-term AM--GM yields
+\[
+  C(1 - s z^2) - (1 + x z) \ge \kappa_1 + \kappa_2(1 - z^2) \ge 2\sqrt{\kappa_1 \kappa_2}\,\sqrt{1 - z^2}.
+\]
+Multiplying $4\kappa_1 \kappa_2 - (1 - x^2)$ by $(1 - s)$ and substituting $\tilde{h}_0 = (1 - s)C$ gives the exact algebraic identity
+\[
+  (1 - s)\big(4\kappa_1 \kappa_2 - (1 - x^2)\big) = \frac{x(1 - \sqrt{s})(1 + \sqrt{s})^2(1 + x)}{\sqrt{s}} \ge 0.
+\]
+Thus $2\sqrt{\kappa_1 \kappa_2} \ge \sqrt{1 - x^2}$, proving $(1 - s)\frac{\Phi(u, x)}{1 - s u^2} \le \frac{1+\sqrt{s}}{2\sqrt{s}}(1 + x)$ for all $u \in [-1, 1]$, $x \in [0, 1)$, and $s \in (0, 1)$. Applying this bound to $x_0$ and $x_3$ consumes $(1 - s)^2$ and leaves
+\[
+  F_P\big(\beta^{(M)}\big)^{M-1} \le 2^{M-3}(1 + s)\frac{(1 + \sqrt{s})^2}{4s}\cdot\frac{(1 - s)(1 + x_1)(1 + x_2)\,\Phi(x_1, x_2)}{(1 - s x_1^2)(1 - s x_2^2)}.
+\]
+Write $x_1 = \cos\theta_1$ and $x_2 = \cos\theta_2$ with $\theta_1, \theta_2 \in (0, \frac{\pi}{2}]$. Then $1 + x_i = 2\cos^2\frac{\theta_i}{2}$ and $\Phi(x_1, x_2) = 1 - \cos(\theta_1 + \theta_2) = 2\sin^2\frac{\theta_1 + \theta_2}{2}$. Writing $1 - s x_i^2 = (1 - s) + s\sin^2\theta_i$ and applying AM--GM to $(1 - s)^2 + s^2\sin^2\theta_1\sin^2\theta_2 \ge 2s(1 - s)\sin\theta_1\sin\theta_2$ gives
+\[
+  (1 - s x_1^2)(1 - s x_2^2) \ge s(1 - s)(\sin\theta_1 + \sin\theta_2)^2 = 4s(1 - s)\sin^2\frac{\theta_1 + \theta_2}{2}\cos^2\frac{\theta_1 - \theta_2}{2}.
+\]
+Cancelling $(1 - s)$ and $4\sin^2\frac{\theta_1 + \theta_2}{2}$ yields
+\[
+  \frac{(1 - s)(1 + x_1)(1 + x_2)\,\Phi(x_1, x_2)}{(1 - s x_1^2)(1 - s x_2^2)}
+  \le \frac{2}{s}\left(\frac{\cos\frac{\theta_1}{2}\cos\frac{\theta_2}{2}}{\cos\frac{\theta_1 - \theta_2}{2}}\right)^2 < \frac{2}{s},
+\]
+because $\cos\frac{\theta_1 - \theta_2}{2} = \cos\frac{\theta_1}{2}\cos\frac{\theta_2}{2} + \sin\frac{\theta_1}{2}\sin\frac{\theta_2}{2} > \cos\frac{\theta_1}{2}\cos\frac{\theta_2}{2} > 0$ on $(0, \frac{\pi}{2}]^2$. Substituting this back proves $F_P(\beta^{(M)})^{M-1} \le 2^{M-3}\frac{(1+s)(1+\sqrt{s})^2}{2s^2}$ for all $s \in (0, 1)$.
+
+As $s \to 1^-$, the right-hand side converges to $2^{M-3}\cdot 4 = 2^{M-1}$, giving $\limsup_{d_{\HH}(p_a,p_b)\to\infty} F_P(\beta^{(M)}) \le 2$. Finally, $g(M)^{M-1} = 2^{M-3}\cdot 8\cos^{2M}\frac{\pi}{2M}$. Because $\frac{d}{dM}[2M\log\cos\frac{\pi}{2M}] = 2\log\cos x + 2x\tan x > x\tan x > 0$ (using $2\log\cos x + x\tan x > 0$ from~(iii)), $8\cos^{2M}\frac{\pi}{2M}$ increases strictly with $M$, while $s \mapsto \frac{(1+s)(1+\sqrt{s})^2}{2s^2} = \frac{1}{2}(s^{-1}+1)(s^{-1/2}+1)^2$ decreases strictly on $(0, 1]$. At $s = \frac{17}{20}$, the upper factor is at most $4.72922592 < 4.84343239 \le 8\cos^{10}\frac{\pi}{10} \le 8\cos^{2M}\frac{\pi}{2M}$ for all odd $M \ge 5$; at $s = \frac{3}{4}$, it is at most $5.41652348 < 5.60667069 \le 8\cos^{14}\frac{\pi}{14} \le 8\cos^{2M}\frac{\pi}{2M}$ for all odd $M \ge 7$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact coincident-hub limits $g(M) = (1 + \cos\frac{\pi}{M})^{M/(M-1)}$ and finite $R = 10$ realizations in $\HH^2$ for the odd circular wheels $CW_{M+2,2}^1$.}
+\label{tab:circular-wheels}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}ccclcc@{}}
+\toprule
+\textbf{Odd $M$} & $n = M + 2$ & $W$ & \textbf{Exact $g(M)$} & \textbf{Rounded down} & \textbf{$R = 10$ witness ($\HH^2$)} \\
+\midrule
+$5$ & $7$ & $4$ & $2.0979894909802146591\dots$ & $2.09798949$ & $2.09798948$ \\
+$\mathbf{7}$ & $\mathbf{9}$ & $\mathbf{6}$ & $\mathbf{2.1157816128313243366\dots}$ & $\mathbf{2.11578161}$ & $\mathbf{2.1157816}$ \\
+$9$ & $11$ & $8$ & $2.1071697731167760084\dots$ & $2.10716977$ & $2.10716976$ \\
+$11$ & $13$ & $10$ & $2.0958397913867839261\dots$ & $2.09583979$ & $2.09583978$ \\
+$13$ & $15$ & $12$ & $2.0855948912918020583\dots$ & $2.08559489$ & $2.08559488$ \\
+\bottomrule
+\end{tabular}
+\end{table}

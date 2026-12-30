@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  citecolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdftitle={Unbounded Lorentzian Ratios, Gaussian Halfspace Duality, and Low-Dimensional Hypermetric Collapse},
+  pdfauthor={Nelson D'souza}
+}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Unified mathematical macros
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\dS}{\mathrm{dS}}
+\newcommand{\Ln}{\mathcal{L}_n^+}
+\newcommand{\BR}{\underline{\mathrm{BR}}}
+\newcommand{\Cut}{\operatorname{Cut}}
+\newcommand{\Hyp}{\operatorname{Hyp}}
+\newcommand{\NT}{\mathrm{NT}}
+\newcommand{\NegType}{\operatorname{NegType}}
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\Fmax}{F_{\max}}
+\newcommand{\Fpts}{F_{\max}^{\mathrm{pts}}}
+\newcommand{\Fbdry}{F_{\mathrm{bdry}}}
+\newcommand{\Fsph}{F_{\mathrm{sph}}}
+\newcommand{\Fsphplus}{F_{\mathrm{sph}}^+}
+\newcommand{\Fbip}{F_{\max}^{\mathrm{bip}}}
+\newcommand{\FBC}{F_{\mathrm{BC}}}
+\newcommand{\innerL}[2]{\langle #1, #2 \rangle_{1,d}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\cone}{cone}
+\DeclareMathOperator{\erfi}{erfi}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\artanh}{artanh}
+
+\title{\textbf{Unbounded Lorentzian Ratios, Gaussian Halfspace Duality,\\and Low-Dimensional Hypermetric Collapse}}
+\author{Nelson D'souza\\Independent Research}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Huang, Huh, Soskin, and Wang conjectured that normalized reduced bounded ratios $F_P(\beta)$ on Lorentzian matrices never exceed $2$ and asked (Footnote~3) whether $\sup F_P(\beta)$ is uniformly bounded across orders. Working in $\HH^d \subset \R^{1,d}$ via $O^+(1,d)$ isometries, I answer Footnote~3 in the negative unconditionally: $\sup F_P(\beta) = +\infty$ even for bipartite negative-edge graphs, at rates $\Omega(\log r/\log\log\log r)$ and $\Omega(\sqrt{\log r/\log\log\log r})$ in rank~$r$, while negative-type ratios collapse to at most~$1$. Gaussian halfspace duality gives $\Fbdry(1)=2$, $\Fbdry(\HH^2)=\frac{1}{4}e^{8G/\pi}$, and $\Fbdry(q)=e^{\pi/2}(1-\frac{\pi^{3/2}}{2\sqrt{q}}+O(q^{-1}))$, and I prove $\Fpts(n)=2$ for $n\le 6$ with an odd circular-wheel peak at $n=9$. Finally, RKHS log-majorization proves all-$q$ boundary hypermetric collapse in $\HH^3$ and $\HH^2$, lifting via visual--Poisson averaging to interior collapse (Theorem~\ref{thm:visual-poisson}) for mixed $(P, Q_k)$, leaving bare-$P$ interior collapse open for $q \ge 3$.
+\end{abstract}
+
+\tableofcontents
+
+\input{sections/sec1_intro}
+\input{sections/sec2_prelim_crofton_nt}
+\input{sections/sec3_gaussian_boundary}
+\input{sections/sec4_vertex_cover_blowup}
+\input{sections/sec5_small_order_wheels}
+\input{sections/sec6_hypermetric_collapse}
+\input{sections/sec7_open_problems_appendix}
+
+\begin{thebibliography}{99}
+
+\bibitem{BT76}
+A.~Baernstein~II and B.~A.~Taylor,
+\emph{Spherical rearrangements, subharmonic functions, and $*$-functions in $n$-space},
+Duke Math.\ J.\ \textbf{43} (1976), 245--268.
+
+\bibitem{BK}
+L.~Baldi and M.~Kummer,
+\emph{A note on bounded ratios},
+arXiv:2609.03934v1, September 2026.
+
+\bibitem{DL97}
+M.~M.~Deza and M.~Laurent,
+\emph{Geometry of Cuts and Metrics},
+Algorithms and Combinatorics, vol.~15, Springer, Berlin, 1997.
+
+\bibitem{FP96}
+K.~Fukuda and A.~Prodon,
+\emph{Double description method revisited},
+in \emph{Combinatorics and Computer Science}, Lecture Notes in Comput.\ Sci., vol.~1120, Springer, Berlin, 1996, pp.~91--111.
+
+\bibitem{GW95}
+M.~X.~Goemans and D.~P.~Williamson,
+\emph{Improved approximation algorithms for maximum cut and satisfiability problems using semidefinite programming},
+J.\ ACM \textbf{42} (1995), 1115--1145.
+
+\bibitem{HHSw}
+D.~Huang, J.~Huh, D.~Soskin, and B.~Wang,
+\emph{Bounded ratios for Lorentzian matrices},
+arXiv:2510.25030v3 (2025, updated November 2026).
+
+\bibitem{Pl54}
+R.~L.~Plackett,
+\emph{A reduction formula for normal multivariate integrals},
+Biometrika \textbf{41} (1954), 351--360.
+
+\bibitem{San76}
+L.~A.~Santal\'o,
+\emph{Integral Geometry and Geometric Probability},
+Encyclopedia of Mathematics and Its Applications, vol.~1, Addison-Wesley, Reading, MA, 1976.
+
+\bibitem{TW26}
+H.~Tang and L.~X.~W.~Wang,
+\emph{Sharp optimal bounding constants of bounded ratios for Lorentzian matrices},
+arXiv:2612.38194v1, December 2026.
+
+\bibitem{Zhou26}
+Q.~Zhou,
+\emph{A Rank-Three Counterexample to the Uniform Bound Conjecture for Bounded Ratios of Lorentzian Matrices},
+Zenodo preprint (record~22030975/22030976; no arXiv identifier), August 2026,
+\url{https://zenodo.org/records/22030976}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-30",
+  "window_days": 120,
+  "queries": [
+    "bounded ratios Lorentzian matrices cut cone",
+    "Lorentzian polynomials multiplicative inequalities Alexandrov Fenchel",
+    "rank three counterexample uniform bound Lorentzian",
+    "hypermetric cone hyperbolic distance L1 embedding"
+  ],
+  "sources": [
+    "arxiv",
+    "openalex",
+    "seminal"
+  ],
+  "hits": [
+    {
+      "id": "arXiv:2510.25030v3",
+      "source": "arxiv",
+      "title": "Bounded ratios for Lorentzian matrices",
+      "authors": ["Daoji Huang", "June Huh", "Daniel Soskin", "Botong Wang"],
+      "year": 2025,
+      "updated": "2026-11",
+      "status": "cited",
+      "notes": "Establishes BR(L_n^+) = Cut_n^*, Theorem A (n<=5 / K_{2,3}), Conjecture 1.10 (<=2), and Footnote 3 (uniform bound across orders)."
+    },
+    {
+      "id": "arXiv:2609.03934v1",
+      "source": "arxiv",
+      "title": "A note on bounded ratios",
+      "authors": ["Lorenzo Baldi", "Mario Kummer"],
+      "year": 2026,
+      "published": "2026-09-03",
+      "status": "cited",
+      "notes": "Refutes Conjecture 1.10 of HHSW at order n=7 via the non-hypermetric facet CW_7^1."
+    },
+    {
+      "id": "doi:10.5281/zenodo.22030975",
+      "source": "openalex",
+      "openalex_id": "https://openalex.org/W7203883218",
+      "title": "A Rank-Three Counterexample to the Uniform Bound Conjecture for Bounded Ratios of Lorentzian Matrices",
+      "authors": ["Qiping Zhou"],
+      "year": 2026,
+      "published": "2026-08-20",
+      "status": "cited",
+      "notes": "Cited as unpublished [28] in HHSW 2510.25030v3 Footnote 3; no arXiv identifier; Zenodo record 22030975/22030976."
+    },
+    {
+      "id": "arXiv:2612.38194v1",
+      "source": "arxiv",
+      "title": "Sharp optimal bounding constants of bounded ratios for Lorentzian matrices",
+      "authors": ["Hao Tang", "Larry X. W. Wang"],
+      "year": 2026,
+      "published": "2026-12-23",
+      "status": "cited",
+      "notes": "Settles n=6 with sharp constants C_A(4)=4 and C_B(4)=27/4, proves exact F_{7,1} (Sec. 5.1), lower bounds for CW_{q+2r+1,q}^r (Thm. 1.10, Prop. 5.4), and Euclidean reduction C(u_s)=2^s sup F_s (Prop. 4.3)."
+    },
+    {
+      "id": "arXiv:2609.05341v3",
+      "source": "arxiv",
+      "title": "Bounded ratios for Lorentzian polynomials",
+      "authors": ["Aayush Bathija", "Prince Rohatgi", "Daniel Soskin"],
+      "year": 2026,
+      "published": "2026-09-04",
+      "status": "orthogonal",
+      "notes": "Studies bounded ratios for general Lorentzian polynomials of higher degree rather than Lorentzian matrices across order n and hyperbolic geometry."
+    },
+    {
+      "id": "arXiv:2609.06145v4",
+      "source": "arxiv",
+      "title": "Bounded Ratios of Lorentzian Polynomials I: The Ternary Theory and Optimal Bounding Constants",
+      "authors": ["Dijia Chen", "Bowen Gan", "Ivy Liu", "Zemeng Wang", "Chengzhi Wu"],
+      "year": 2026,
+      "published": "2026-09-05",
+      "status": "orthogonal",
+      "notes": "Ternary Lorentzian polynomials (3 variables, general degree) rather than n-by-n Lorentzian matrices."
+    },
+    {
+      "id": "arXiv:2609.07098v3",
+      "source": "arxiv",
+      "title": "Bounded Ratios of Lorentzian Polynomials II: Quadratic Derivatives",
+      "authors": ["Dijia Chen", "Bowen Gan", "Ivy Liu", "Zemeng Wang", "Chengzhi Wu"],
+      "year": 2026,
+      "published": "2026-09-07",
+      "status": "orthogonal",
+      "notes": "Quadratic-derivative bounded ratios for Lorentzian polynomials; does not overlap with Footnote 3 blowup, Gaussian halfspace duality, or H^3 hypermetrics."
+    },
+    {
+      "id": "ISBN:978-3-540-61708-2",
+      "source": "seminal",
+      "title": "Geometry of Cuts and Metrics",
+      "authors": ["Michel Marie Deza", "Monique Laurent"],
+      "year": 1997,
+      "status": "cited",
+      "notes": "Seminal reference for Cut_n, Hyp_n (n<=6), NegType_n, and hyperbolic L1 embeddings."
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+\section[Gaussian Halfspace Duality and Exact Boundary Constants]{Gaussian Halfspace Duality, Exact Boundary Constants, and Consecutive-Dimension Separation}
+\label{sec:boundary}
+
+Throughout this section, define the standard Gaussian tail $\Phi(-t) := \frac{1}{\sqrt{2\pi}}\int_t^\infty e^{-x^2/2}\,dx$, density $\phi(t) := \frac{1}{\sqrt{2\pi}}e^{-t^2/2}$, exponential weight $w(t) := \sqrt{2\pi}\,e^{t^2/2}$, and Mills ratio
+\begin{equation}
+  h(t) := \Phi(-t)\,w(t) = \sqrt{\frac{\pi}{2}}\,e^{t^2/2}\operatorname{erfc}\!\left(\frac{t}{\sqrt{2}}\right) = \int_0^\infty e^{-tx - x^2/2}\,dx \qquad (t \ge 0).
+\end{equation}
+For $q \ge 2$, $k \in \{0, 1, \dots, \lfloor q/2 \rfloor\}$, and $p \in [0, \frac{1}{2}]$, define the origin-split cost and slack-benefit functions
+\begin{equation}
+  c_q(k) := \frac{2k(q - k)}{q(q - 1)}, \qquad b_q(k, p) := \frac{2k}{q}\!\left(2p - \frac{k - 1}{q - 1}\right).
+\end{equation}
+Let $\Pi_q$ denote the set of measurable policies $\pi(t)$ assigning to each $t \ge 0$ a probability distribution on $\{0, 1, \dots, \lfloor q/2 \rfloor\}$ supported on $\{0\}$ for all $t$ above some finite cutoff $t_{\max} < \infty$, and define the quantized Gaussian-origin variational bound
+\begin{equation}
+  T_q^* := \inf_{\pi \in \Pi_q}\left\{\int_0^\infty \E_{\pi(t)}[c_q(K)]\,w(t)\,dt \;:\; \int_0^\infty \E_{\pi(t)}\big[b_q(K, \Phi(-t))\big]\,w(t)\,dt \ge \log 2\right\}.
+\end{equation}
+I write $T_q := \log \Fbdry(q)$ for the exact boundary log-constant, bounded above by $T_q^*$ and evaluated in closed form in Theorem~\ref{thm:all-q-exact}.
+
+\subsection{Gaussian Halfspace Duality, Single-Origin Collapse, and Quantized Bounds}
+
+\begin{theorem}[Gaussian Halfspace Duality, Single-Origin Collapse, and Quantized Bounds]
+\label{thm:gaussian-single}
+\mbox{}
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item \emph{(Gaussian halfspace covariance identity.)} For every $d \ge 1$ and every distinct pair $u, v \in S^{d-1}$ with $\rho := u \cdot v \in [-1, 1)$,
+  \begin{equation}
+    2\int_0^\infty \Prob_{g \sim \mathcal{N}(0, I_d)}(g \cdot u \ge t,\; g \cdot v \ge t)\,w(t)\,dt = \log 2 - \log(1 - u \cdot v),
+  \end{equation}
+  and equivalently, with $2\int_0^\infty \Phi(-t)^2\,w(t)\,dt = \log 2$,
+  \begin{equation}
+    2\int_0^\infty \operatorname{Cov}_{g \sim \mathcal{N}(0, I_d)}\big(\1_{g \cdot u \ge t},\; \1_{g \cdot v \ge t}\big)\,w(t)\,dt = -\log(1 - u \cdot v).
+  \end{equation}
+  \item \emph{(Cut-cone interior perturbation lemma.)} For every $n \ge 3$ and every pair $1 \le a < b \le n$,
+  \begin{equation}
+    C^{(a, b)} := \frac{1}{2^{n-3}} \sum_{\substack{S \subset [n] \\ a \in S,\, b \notin S}} \delta_S \in \Cut_n
+  \end{equation}
+  equals $(J - I) + E_{ab}$, where $(E_{ab})_{ij} = \1_{\{i, j\} = \{a, b\}}$. Consequently, every symmetric zero-diagonal matrix $\Delta$ with $\max_{i < j} |\Delta_{ij}| \le \eta$ satisfies $\Delta + \eta\big(1 + 2\binom{n}{2}\big)(J - I) \in \Cut_n$.
+  \item \emph{(Exact single-origin collapse.)} Across all $d \ge 1$, $\Fbdry(1) = 2$, whereas
+  \begin{equation}
+    2 = \Fbdry(1) < \left(1 + \cos\frac{\pi}{7}\right)^{7/6} = 2.11578161\ldots \le \Fbdry(2).
+  \end{equation}
+  \item \emph{(Quantized variational upper bound.)} For every integer $q \ge 2$, $\Fbdry(q) \le e^{T_q^*}$. Setting $H(x) := \int_0^x h(t)\,dt = \frac{\pi}{2}\erfi(\frac{x}{\sqrt{2}}) - \frac{x^2}{2}\,{}_2F_2(1, 1; \frac{3}{2}, 2; \frac{x^2}{2})$, the unique optimal policies for $q = 2, 3$ are single steps $K(t) = \1_{[0, t_q]}(t)$ satisfying
+  \begin{align*}
+    q = 2:\quad & 2H(t_2) = \log 2 \;(t_2 \approx 0.31056512), & T_2^* &= \pi\erfi(t_2/\sqrt{2}) \approx 0.79116848,\; e^{T_2^*} \le 2.20597256, \\
+    q = 3:\quad & \tfrac{4}{3}H(t_3) = \log 2 \;(t_3 \approx 0.49597752), & T_3^* &= \tfrac{2}{3}\pi\erfi(t_3/\sqrt{2}) \approx 0.86409311,\; e^{T_3^*} \le 2.37285319.
+  \end{align*}
+  In general (see Table~\ref{tab:quantized-gaussian}), $e^{T_4^*} \le 2.51525606 < \frac{1}{4}e^{8G/\pi}$ and $e^{T_{49}^*} \le 4.79604919 < e^{\pi/2} < 4.82285906 \le e^{T_{50}^*}$.
+  \item \emph{(Mills--Euler--Mascheroni law.)} For every $T > 0$,
+  \begin{equation}
+    2\log T + \gamma + \log 2 < 2\int_0^T h(t)\,dt < 2\log T + \gamma + \log 2 + \frac{1}{T^2},
+  \end{equation}
+  so for every integer $q \ge 3$,
+  \begin{equation}
+    T_q^* \le \frac{q}{q - 1}\left(\log(2\log q) + \gamma + \frac{1}{2\log q} + \frac{1}{q\sqrt{4\pi}(\log q)^{3/2}}\right), \qquad \lim_{q \to \infty} \frac{e^{T_q^*}}{\log q} = 2e^\gamma.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Certified 40-digit quantized Gaussian-origin variational bounds $e^{T_q^*}$ across selected $q$ (see Appendix~\ref{app:verifier}).}
+\label{tab:quantized-gaussian}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$q$ & $T_q^*$ (12-digit) & Certified upper bound $e^{T_q^*}$ & Benchmark comparison \\
+\midrule
+$1$   & $0.693147180560$ & $2$ (exact sharp) & $\Fbdry(1) = 2$ \\
+$2$   & $0.791168478392$ & $2.20597256$      & $4.26\%$ above $(1+\cos\frac{\pi}{7})^{7/6}$ \\
+$3$   & $0.864093108306$ & $2.37285319$      & Closed form $\frac{2}{3}\pi\erfi(t_3/\sqrt{2})$ \\
+$4$   & $0.922374608827$ & $2.51525606$      & Below $\frac{1}{4}e^{8G/\pi} \approx 2.57588424$ \\
+$5$   & $0.970986614163$ & $2.64054838$      & $45.1\%$ below $e^{\pi/2}$ \\
+$6$   & $1.012709528430$ & $2.75305039$      & $42.8\%$ below $e^{\pi/2}$ \\
+$10$  & $1.137738207817$ & $3.11970426$      & $35.1\%$ below $e^{\pi/2}$ \\
+$20$  & $1.321029552584$ & $3.74727742$      & $22.1\%$ below $e^{\pi/2}$ \\
+$48$  & $1.562101163203$ & $4.76883082$      & Strictly below $e^{\pi/2}$ \\
+$49$  & $1.567792492453$ & $4.79604919$      & Largest $q$ with $e^{T_q^*} < e^{\pi/2} \approx 4.81047738$ \\
+$50$  & $1.573366918501$ & $4.82285907$      & First $q$ above $e^{\pi/2}$; capped by Lemma~\ref{lem:finite-r-transfer} \\
+$100$ & $1.762488181919$ & $5.82691781$      & Capped at $e^{\pi/2}$ by Lemma~\ref{lem:finite-r-transfer} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+\emph{(i)} For $g \sim \mathcal{N}(0, I_d)$ and $u, v \in S^{d-1}$ with $u \cdot v = \rho \in [-1, 1)$, $(X, Y) := (g \cdot u, g \cdot v)$ is standard bivariate normal with correlation $\rho$, independent of $d$. Write $\Phi_2(t, t; \rho) := \Prob(X \ge t, Y \ge t)$ and let $p_\rho(x, y)$ be the joint density. By Plackett's identity~\cite{Pl54} ($\partial_\rho p_\rho = \partial_x\partial_y p_\rho$), integrating over $[t, \infty)^2$ gives for $\rho \in (-1, 1)$ and $t \ge 0$,
+\[
+  \frac{\partial}{\partial \rho}\Phi_2(t, t; \rho) = p_\rho(t, t) = \frac{1}{2\pi\sqrt{1 - \rho^2}}\exp\!\left(-\frac{t^2}{1 + \rho}\right) > 0.
+\]
+Multiplying by $2w(t) = 2\sqrt{2\pi}\,e^{t^2/2}$ and integrating over $t \in [0, \infty)$ yields
+\[
+  \int_0^\infty 2w(t)\,\frac{\partial \Phi_2(t, t; \rho)}{\partial \rho}\,dt
+  = \frac{\sqrt{2/\pi}}{\sqrt{1 - \rho^2}}\int_0^\infty \exp\!\left(-\frac{1 - \rho}{2(1 + \rho)}t^2\right) dt
+  = \frac{1}{1 - \rho}.
+\]
+Because $\Phi_2(t, t; -1) = \Prob(X \ge t, -X \ge t) = 0$ for $t > 0$ and the integrand is nonnegative, Tonelli's theorem gives $2\int_0^\infty \Phi_2(t, t; \rho)\,w(t)\,dt = \int_{-1}^\rho \frac{ds}{1 - s} = \log 2 - \log(1 - \rho)$ for every $\rho \in [-1, 1)$. Setting $\rho = 0$ gives $2\int_0^\infty \Phi(-t)^2\,w(t)\,dt = \log 2$, and subtracting yields the centered covariance identity.
+
+\emph{(ii)} Exactly $2^{n-2}$ subsets $S \subset [n]$ satisfy $a \in S$ and $b \notin S$, each cutting $\{a, b\}$, so $C^{(a,b)}_{ab} = 2$. For any other pair $\{i, j\} \neq \{a, b\}$, membership of at least one endpoint in $S$ is an independent fair coin flip, so half of the $2^{n-2}$ subsets cut $\{i, j\}$, giving $C^{(a,b)}_{ij} = 1$. Hence $C^{(a,b)} = (J - I) + E_{ab} \in \Cut_n$. For symmetric zero-diagonal $\Delta$ with $|\Delta_{ij}| \le \eta$, setting $c_{ab} := \Delta_{ab} + \eta \in [0, 2\eta]$ ($a < b$) yields
+\[
+  \sum_{a < b} c_{ab}\,C^{(a, b)} = \Delta + \left(\eta + \sum_{a < b} c_{ab}\right)(J - I) \in \Cut_n.
+\]
+Adding $(2\binom{n}{2}\eta - \sum_{a < b} c_{ab})(J - I) \in \Cut_n$ (using $J - I = \frac{1}{2}\sum_{k=1}^n \delta_{\{k\}} \in \Cut_n$) gives $\Delta + \eta(1 + 2\binom{n}{2})(J - I) \in \Cut_n$.
+
+\emph{(iii)} Fix $q = 1$ with origin $o$, finite distinct $U = \{u_1, \dots, u_m\} \subset S^{d-1}$ ($m \ge 2$), and $\varepsilon > 0$. For $T_{\max} > 0$, define the Gaussian halfspace cut metric on $U \cup \{o\}$ by
+\[
+  D_{T_{\max}}(x, y) := \int_0^{T_{\max}} \E_{g \sim \mathcal{N}(0, I_d)}\big[\delta_{A_{g, t}}(x, y)\big]\,w(t)\,dt \in \Cut_{m+1},
+  \qquad A_{g, t} := \{i \in U : g \cdot u_i \ge t\}.
+\]
+Its entries are $D_{T_{\max}}(u_i, o) = \int_0^{T_{\max}} h(t)\,dt =: M(T_{\max}) < \infty$ and, by~(i),
+\[
+  D_{T_{\max}}(u_i, u_j) = 2M(T_{\max}) - \log 2 + \log(1 - u_i \cdot u_j) + E_{ij}(T_{\max}),
+\]
+where $E_{ij}(T_{\max}) := 2\int_{T_{\max}}^\infty \Phi_2(t, t; u_i \cdot u_j)\,w(t)\,dt \to 0$ as $T_{\max} \to \infty$. Set $\eta_0 := \frac{\varepsilon}{2(1 + 2\binom{m+1}{2})}$. Pick $T_{\max}$ so that $\max_{i \neq j} E_{ij}(T_{\max}) \le \eta_0$, then pick $R_0 > 0$ so that for all $R_{\min} \ge R_0$, both $w_{\{u_i\}} := \log\cosh R_i + \log 2 - M(T_{\max}) \ge 0$ and
+\[
+  \max_{i \neq j} \left|\log\frac{1 - \tanh R_i \tanh R_j\,(u_i \cdot u_j)}{1 - u_i \cdot u_j}\right| \le \eta_0.
+\]
+Adding $\sum_{i=1}^m w_{\{u_i\}}\delta_{\{u_i\}} \in \Cut_{m+1}$ to $D_{T_{\max}}$ produces $\widetilde{D} \in \Cut_{m+1}$ satisfying $\widetilde{D}(u_i, o) = L_R(u_i, o) + \log 2$ and $\widetilde{D}(u_i, u_j) = L_R(u_i, u_j) + \log 2 - \Delta_{ij}$ with $|\Delta_{ij}| \le 2\eta_0$. By~(ii) and Proposition~\ref{prop:duality}, $F_{P(X_R(U, \{o\}))}(\beta) \le 2e^\varepsilon$, so sending $\varepsilon \to 0$ gives $\Fbdry(1) \le 2$. Testing $U = \{u, -u\}$ at equal radius $R$ with triangle weights $\beta_{12} = +1$, $\beta_{1o} = \beta_{2o} = -1$ gives $F_P(\beta) = \frac{\cosh(2R)}{\cosh^2 R} = 2 - \sech^2 R \to 2$, establishing $\Fbdry(1) = 2$. For $q = 2$, the odd circular wheel $CW_{9, 2}^1$ on a regular $7$-gon in $S^1$ with $2$ origins (Section~\ref{sec:small-wheels}) gives $\Fbdry(2) \ge (1 + \cos\frac{\pi}{7})^{7/6} = 2.11578161\ldots > 2$.
+
+\emph{(iv)} Fix $q \ge 2$, a feasible policy $\pi \in \Pi_q$ supported on $K > 0$ within $[0, t_{\max}]$, $T(\pi) := \int_0^{t_{\max}} \E_{\pi(t)}[c_q(K)]\,w(t)\,dt$, and $T_{\max} > t_{\max}$. At each $t \in [0, T_{\max}]$, draw independently $g \sim \mathcal{N}(0, I_d)$, $K \sim \pi(t)$, and a uniform $K$-subset $O_1 \subset O_q$ to form $S = A_{g, t} \cup O_1$, and integrate $\E[\delta_S]\,w(t)\,dt$ over $[0, T_{\max}]$ to obtain $D_{12} \in \Cut_{m+q}$. With $p := \Phi(-t)$ and $s := K/q$,
+\begin{align*}
+  \E[\delta_S(o_a, o_b)] &= \frac{2K(q - K)}{q(q - 1)} = c_q(K), \qquad \E[\delta_S(u_i, o_a)] = p(1 - s) + (1 - p)s, \\
+  \E[\delta_S(u_i, u_j)] &= 2p(1 - p) - 2\operatorname{Cov}(\1_{g \cdot u_i \ge t}, \1_{g \cdot u_j \ge t}).
+\end{align*}
+Elementary algebra yields the pointwise identity
+\[
+  2\E[\delta_S(u_i, o_a)] - \E[\delta_S(u_i, u_j)] - \E[\delta_S(o_a, o_b)] = 2\operatorname{Cov}_{ij}(t) + 2p^2 - b_q(K, p).
+\]
+Integrating against $w(t)\,dt$ over $[0, T_{\max}]$ and applying~(i) gives $D_{12}(o_a, o_b) = T(\pi)$, $D_{12}(u_i, o_a) = M(T_{\max})$ independent of $i, a$, and
+\[
+  D_{12}(u_i, o_a) + D_{12}(u_j, o_a) - D_{12}(u_i, u_j) - D_{12}(o_a, o_b)
+  = -\log(1 - u_i \cdot u_j) - \widetilde{E}_{ij}(T_{\max}) + C_\pi(T_{\max}),
+\]
+where $\widetilde{E}_{ij}(T_{\max}) := 2\int_{T_{\max}}^\infty \operatorname{Cov}_{ij}(t)\,w(t)\,dt \to 0$ and
+\begin{align*}
+  C_\pi(T_{\max}) &:= \int_0^{T_{\max}} \big(2p^2 - \E_{\pi(t)}[b_q(K, p)]\big)\,w(t)\,dt \\
+  &\phantom{:}= \left(\log 2 - \int_0^{t_{\max}} \E_{\pi(t)}[b_q(K, p)]\,w(t)\,dt\right) - \int_{T_{\max}}^\infty 2p^2 w(t)\,dt < 0
+\end{align*}
+by feasibility of $\pi$. Adding the bipartite cut $\frac{-C_\pi(T_{\max})}{2}\delta_U$ (zero on $O_q \times O_q$ and $U \times U$) cancels $C_\pi(T_{\max})$ identically, and adding singleton cuts $\sum_{i=1}^m w_{\{u_i\}}\delta_{\{u_i\}}$ matches $L_R + T(\pi)$ on $O_q \times O_q$ and $U \times O_q$ for all sufficiently large $R_{\min}$. Absorbing the $U \times U$ residual via~(ii) and sending $T_{\max} \to \infty$, $R_{\min} \to \infty$, and $\pi \to \inf$ proves $\Fbdry(q) \le e^{T_q^*}$.
+
+By Lagrangian duality, for multiplier $\lambda > 0$, minimizing $\int_0^\infty (c_q(K) - \lambda b_q(K, \Phi(-t)))\,w(t)\,dt$ selects pointwise at $p = \Phi(-t) \in (0, \frac{1}{2}]$ the integer $k \in \{0, \dots, \lfloor q/2 \rfloor\}$ maximizing the affine function $L_k(p) := \lambda b_q(k, p) - c_q(k)$. The upper envelope of $\{L_k\}_{k=0}^{\lfloor q/2 \rfloor}$ partitions $[0, \frac{1}{2}]$ into finitely many intervals on which a single $k$ is optimal, with $k = 0$ near $p = 0$. On each interval, $\int_0^x w(t)\,dt = \pi\erfi(x/\sqrt{2})$ and $\int_0^x h(t)\,dt = H(x)$ (verified by termwise differentiation of $\sqrt{\frac{\pi}{2}}e^{x^2/2}\operatorname{erf}(x/\sqrt{2})$). For $q \in \{2, 3\}$, $\lfloor q/2 \rfloor = 1$ leaves only $k \in \{0, 1\}$, giving the closed-form single-step formulas; solving the exact concave-envelope root $\lambda^*(q)$ at 40-digit precision yields Table~\ref{tab:quantized-gaussian}.
+
+\emph{(v)} Inserting $h(t) = \int_0^\infty e^{-tx - x^2/2}\,dx$ and applying Tonelli's theorem for $T > 0$ gives
+\[
+  2\int_0^T h(t)\,dt
+  = 2\int_0^\infty \frac{e^{-x^2/2} - e^{-Tx}}{x}\,dx + 2\int_0^\infty \frac{e^{-Tx}(1 - e^{-x^2/2})}{x}\,dx.
+\]
+Combining Frullani's integral and Euler's integral for $\gamma$ evaluates the first term to
+\[
+  2\int_0^\infty \frac{e^{-x} - e^{-Tx}}{x}\,dx + 2\int_0^\infty \frac{e^{-x^2/2} - e^{-x^2}}{x}\,dx + 2\int_0^\infty \frac{e^{-x^2} - e^{-x}}{x}\,dx = 2\log T + \log 2 + \gamma,
+\]
+while $0 < 1 - e^{-x^2/2} < \frac{x^2}{2}$ bounds the second strictly between $0$ and $\int_0^\infty x e^{-Tx}\,dx = T^{-2}$. Subtracting $2\int_0^T \Phi(-t)h(t)\,dt = \log 2 - 2\int_T^\infty \Phi(-t)h(t)\,dt$ and using $h(t) < 1/t$ (so $2\int_T^\infty \Phi(-t)h(t)\,dt < \frac{2e^{-T^2/2}}{\sqrt{2\pi}\,T^3}$) yields
+\[
+  2\log T + \gamma < 2\int_0^T (1 - \Phi(-t))h(t)\,dt < 2\log T + \gamma + \frac{1}{T^2} + \frac{2e^{-T^2/2}}{\sqrt{2\pi}\,T^3}.
+\]
+For $q \ge 3$, set $T_0 := \sqrt{2\log q}$, and for $t \le T_0$ write $k := \lfloor qp \rfloor$ and $f := qp - k \in [0, 1)$, drawing $K = k + 1$ with probability $f$ and $K = k$ with probability $1 - f$ (and $K = 0$ for $t > T_0$), folded by $K \mapsto \min(K, q - K)$ when $q$ is odd and $K = (q + 1)/2$ (since $c_q(q - K) = c_q(K)$ and $b_q(q - K, p) - b_q(K, p) = 2(1 - 2K/q)(2p - 1) \ge 0$ for $K > q/2$, $p \le \frac{1}{2}$). For the unfolded draw $s := K/q$, $\E[s] = p$, $\operatorname{Var}(s) = \frac{f(1 - f)}{q^2}$, and
+\[
+  2p^2 - \E[b_q(K, p)] = \frac{2}{q(q - 1)}\big(f(1 - f) - qp(1 - p)\big) \le 0
+\]
+everywhere on $[0, T_0]$ (for $k = 0$ it equals $-\frac{2}{q}p^2 \le 0$; for $k \ge 1$, $qp(1 - p) \ge 1 - \frac{1}{q} \ge \frac{2}{3}$ gives $f(1 - f) \le \frac{1}{4} \le \frac{3}{8}qp(1 - p)$, so $f(1 - f) - qp(1 - p) \le -\frac{5}{8}qp(1 - p)$). Because $\Phi(-0.43) > \frac{1}{3} \ge \frac{1}{q}$, $T_0 > 0.43$, $h(0.43) > 0.90$, and $1 - \Phi(-t) \ge \frac{1}{2}$,
+\[
+  \int_0^{T_0} \big(2p^2 - \E[b_q(K, p)]\big)\,w(t)\,dt < -\frac{5}{4(q - 1)}\cdot 0.43 \cdot \frac{1}{2}\cdot 0.90 = -\frac{0.241875}{q - 1},
+\]
+which strictly exceeds the tail $\int_{T_0}^\infty 2p^2 w(t)\,dt < \frac{1}{\sqrt{4\pi}(\log q)^{3/2}q}$ for all $q \ge 3$. Thus the policy is feasible and $T_q^* \le \frac{q}{q - 1}\int_0^{T_0} 2(1 - \Phi(-t))h(t)\,dt$ gives the stated upper bound and $\limsup_{q \to \infty} e^{T_q^*} / \log q \le 2e^\gamma$.
+
+For the matching lower bound, relax $s = k/q$ to $[0, \frac{1}{2}]$. Pointwise maximization of $\lambda b_q(s, p) - c_q(s)$ for $\lambda \in (1, q)$ gives $s^*(p) = \frac{p - p_{\mathrm{cut}}}{1 - 2p_{\mathrm{cut}}}\1_{p \ge p_{\mathrm{cut}}}$ with $p_{\mathrm{cut}} := \Phi(-t_{\mathrm{cut}}) = \frac{q - \lambda}{2\lambda(q - 1)}$. Feasibility at $t_{\mathrm{cut}}$ forces
+\[
+  \int_{t_{\mathrm{cut}}}^\infty 2p(t)^2 w(t)\,dt \le \frac{1}{q - 1}\int_0^{t_{\mathrm{cut}}} 2s^*(1 - s^*)\,w(t)\,dt \le \frac{2\log t_{\mathrm{cut}} + \gamma + 2}{q - 1}
+\]
+for $t_{\mathrm{cut}} \ge 1$. Using the Mills lower bound $h(t) > \frac{t}{t^2 + 1}$ (proved by differentiating $e^{-t^2/2}\frac{t}{t^2+1}$), the left-hand side is at least $\frac{c_0}{t_{\mathrm{cut}}^3}e^{-t_{\mathrm{cut}}^2/2}$ for an absolute constant $c_0 > 0$, forcing $t_{\mathrm{cut}}^2/(2\log q) \to 1$. Since $p_{\mathrm{cut}}\int_0^{t_{\mathrm{cut}}} w(t)\,dt = O(t_{\mathrm{cut}}^{-2}) \to 0$, $T_q^* \ge \frac{q}{q-1}\int_0^{t_{\mathrm{cut}}} 2s^*(1 - s^*)\,w(t)\,dt = \log(2\log q) + \gamma - o(1)$, proving $\lim_{q \to \infty} e^{T_q^*} / \log q = 2e^\gamma$.
+\end{proof}
+
+\subsection{Obtuse-Angle Hemisphere Lower Bounds and Finite-$R$ Sign-Rigidity Transfer}
+
+Before proving the universal $e^{\pi/2}$ boundary cap and exact constants, I record the self-contained obtuse-angle spherical-cap lower bound construction on $S^k \subset \partial_\infty \HH^{k+1}$ ($k \ge 1$), which supplies both the $q \to \infty$ asymptotics and the lower bounds for consecutive-dimension separation.
+
+\begin{lemma}[Obtuse-Angle Spherical-Cap Lower Bounds]
+\label{lem:hemisphere-lb}
+For every integer $k \ge 1$, let $\sigma_k$ be normalized surface measure on $S^k$, $Z_k := \int_0^\pi \sin^{k-1}\theta\,d\theta = \frac{\sqrt{\pi}\,\Gamma(k/2)}{\Gamma((k+1)/2)}$, $I_k := \int_0^{\pi/2} u\cos^{k-1}u\,du$, and $c_k := \frac{1}{2} - \frac{2}{\pi Z_k}I_k \in [\frac{1}{4}, \frac{1}{2})$. Define
+\begin{equation}
+  F(S^k) := \exp\!\left(\frac{\pi}{2}\cdot\frac{\int_0^{\pi/2} \log(1 + \sin u)\cos^{k-1}u\,du}{\int_0^{\pi/2} u\cos^{k-1}u\,du}\right).
+\end{equation}
+Then:
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item For the obtuse-angle kernel $w_0(u \cdot v) := \1_{u \cdot v \le 0}$ on $S^k$, the continuous cut functional $\mathcal{C}_k(S, y) := \iint_{S \times S^c} w_0(u \cdot v)\,d\sigma_k^2 - \frac{1}{2}(x(1 - y) + (1 - x)y) + c_k y(1 - y)$ satisfies $\mathcal{C}_k(S, y) \le 0$ for every measurable $S \subset S^k$ ($\sigma_k(S) = x$) and every $y \in [0, 1]$. Zero-error finite partitioning of $S^k$ into cells of chordal diameter $\le \delta < \frac{1}{2}$ paired with $q$ origins yields $\Fbdry(\HH^{k+1}) \ge F(S^k)$.
+  \item The sequence $\{F(S^k)\}_{k \ge 1}$ is strictly increasing with $F(S^k) < e^{\pi/2}$ and obeys the asymptotic law
+  \begin{equation}
+    \log F(S^k) = \frac{\pi}{2} - \frac{\pi^{3/2}}{4\sqrt{2k}} + O(k^{-1}) \longrightarrow \frac{\pi}{2} \qquad (k \to \infty).
+  \end{equation}
+  In particular,
+  \begin{align*}
+    F(S^1) &= \frac{1}{4}e^{8G/\pi} \approx 2.57588424, \\
+    F(S^2) &= \exp\!\left(\frac{\pi(2\log 2 - 1)}{\pi - 2}\right) \ge 2.89521184, \\
+    F(S^3) &= \exp\!\left(\frac{8\pi G - 2\pi^2\log 2 + \pi^2 - 4\pi}{\pi^2 - 4}\right) \ge 3.10047552, \\
+    F(S^4) &= \exp\!\left(\frac{\pi(24\log 2 - 13)}{4(3\pi - 7)}\right) \ge 3.24646849,
+  \end{align*}
+  and $F(S^5) \ge 3.35740678$, where $G := \sum_{m=0}^\infty \frac{(-1)^m}{(2m+1)^2}$ is Catalan's constant.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(i)} Assume $x \in [0, \frac{1}{2}]$ by $(S, y) \leftrightarrow (S^c, 1 - y)$ symmetry. Maximizing the quadratic in $y$ replaces $-\frac{1}{2}(x + y - 2xy) + c_k y(1 - y)$ by $-R_k(x)$, where $R_k(x) := \frac{1}{2}x$ on $[0, x_c]$ ($x_c := \frac{1 - 2c_k}{2}$) and $R_k(x) := \frac{1 - c_k}{4} - \frac{(1 - 2x)^2}{16c_k}$ on $[x_c, \frac{1}{2}]$. Because $w_0(u \cdot v)$ is nonincreasing in $u \cdot v$, two-point spherical polarization~\cite{BT76} (reflecting across hyperplanes separating $e_1$ and $-e_1$ strictly increases $\iint_{S \times S}(-w_0 + \varepsilon u\cdot v)$ while increasing $\int_S u_1\,d\sigma_k$) reduces cut validity to spherical caps $S_{\mathrm{cap}}(x) = \{u_1 > \tau_k(x)\}$: $\operatorname{cut}_{w_0}(S) \le \operatorname{cut}_{w_0}(S_{\mathrm{cap}}(x))$.
+
+At the hemisphere $S_{\mathrm{hemi}} = \{u_1 > 0\}$, the lune probability $\Prob_{e \in S^k}(e\cdot u > 0 > e\cdot v) = \frac{\theta(u, v)}{2\pi}$ gives $\operatorname{cut}_{w_0}(S_{\mathrm{hemi}}) = \frac{1}{2\pi Z_k}\int_{\pi/2}^\pi \theta\sin^{k-1}\theta\,d\theta = \frac{1}{8} + \frac{I_k}{2\pi Z_k} = \frac{1 - c_k}{4} = R_k(\frac{1}{2})$. On $[0, x_c]$, $\operatorname{cut}_{w_0}(S_{\mathrm{cap}}(x)) \le \frac{1}{2}x = R_k(x)$. For $k = 1$, $x_c = \frac{1}{4}$ and $\operatorname{cut}_{w_0}(S_{\mathrm{cap}}(x)) = \frac{1}{2}x - (x - \frac{1}{4})^2 = R_1(x)$ identically on $[\frac{1}{4}, \frac{1}{2}]$. For $k \ge 2$, parameterizing $S(\alpha_0) = \{u_1 > \sin\alpha_0\}$ ($\alpha_0 \in [0, \frac{\pi}{2}]$) gives $\frac{d}{dx}\operatorname{cut}_{w_0}(S_{\mathrm{cap}}(x)) = \frac{1}{2} - 2p_{\mathrm{in}}(\alpha_0)$, where $p_{\mathrm{in}}(\alpha_0) = \frac{1}{Z_k}\int_{\alpha_0}^{\pi/2 - \alpha_0} \cos^{k-1}(a) F_{k-1}(-\tan\alpha_0\tan a)\,da$ for $\alpha_0 < \frac{\pi}{4}$ (with $F_{k-1}$, $f_{k-1}$ the CDF and density of the first coordinate on $S^{k-1}$). Differentiating and substituting $t_0 := \tan\alpha_0$, $s := t_0\tan a$, $w := s^2$, and the M\"obius variable $v := \frac{t_0^2(1 - w)}{t_0^2 + w}$ collapses the integral to a monomial:
+\[
+  \frac{dp_{\mathrm{in}}}{dx}(\alpha_0) = F_{k-1}(-\tan^2\alpha_0) + \frac{(1 - \tan^4\alpha_0)^{(k-1)/2}}{(k - 1)Z_{k-1}} \ge 0,
+\]
+showing $p_{\mathrm{in}}(x)$ is convex on $[0, \frac{1}{2}]$. At $x = \frac{1}{2}$, Wallis's identity $(k - 1)Z_{k-1} = 2\pi / Z_k$ gives $\frac{dp_{\mathrm{in}}}{dx}(\frac{1}{2}) = \frac{1}{2} + \frac{Z_k}{2\pi} > \frac{1}{4c_k}$ for all $k \ge 2$ (checked directly for $k = 2, 3, 4$ and via $u\sqrt{\cos u} < \sin u$ on $(0, \frac{\pi}{2})$ plus $Z_k > \sqrt{2\pi/k}$ for $k \ge 5$). Consequently $\Delta_k(x) := R_k(x) - \operatorname{cut}_{w_0}(S_{\mathrm{cap}}(x))$ satisfies $\Delta_k'(x_c) \ge 0$, $\Delta_k'(\frac{1}{2}) = 0$, $\Delta_k''(\frac{1}{2}) > 0$, with convex $\Delta_k'(x)$ on $[x_c, \frac{1}{2}]$; hence $\Delta_k$ attains its minimum at an endpoint, giving $\Delta_k(x) \ge 0$ everywhere.
+
+Partitioning $S^k = \bigsqcup_{i=1}^N E_i$ into measurable cells of Euclidean diameter $\le \delta < \frac{1}{2}$ (so $u \cdot v > 0$ inside each $E_i \times E_i$) with representatives $u_i \in E_i$, measures $\mu_i = \sigma_k(E_i)$, and $q \ge 2$ origins $O_q$ with weights $\beta_{ij} = \iint_{E_i \times E_j} w_0(u \cdot v)\,d\sigma_k^2$, $\beta_{i, o_a} = -\frac{\mu_i}{2q}$, and $\beta_{o_a, o_b} = \frac{c_k}{q^2}$ satisfies $\langle \beta, \delta_{I \cup T}\rangle = \mathcal{C}_k(\bigcup_{i \in I} E_i, |T|/q) \le 0$ identically. Approximating $\beta$ from below by rational weights in $\Cut_{N+q}^* \cap \Q^{\binom{N+q}{2}} \subset \BR(\mathcal{L}_{N+q}^+)$ and sending $R \to \infty$, $\delta \to 0$, and $q \to \infty$ gives $\Fbdry(\HH^{k+1}) \ge F(S^k)$.
+
+\emph{(ii)} Writing $\log F(S^k) = \frac{\pi}{2}\E_{\mu_k}[\frac{\log(1 + \sin u)}{u}]$ with $d\mu_k(u) = \frac{u\cos^{k-1}u}{I_k}\,du$ on $(0, \frac{\pi}{2})$, $\frac{\log(1+\sin u)}{u}$ is strictly decreasing from $1$ at $0^+$ to $\frac{2}{\pi}\log 2$ at $\frac{\pi}{2}$. Because $\cos u$ is also strictly decreasing, Chebyshev's integral inequality gives $\log F(S^k) < \log F(S^{k+1}) < \frac{\pi}{2}$. For $k \in \{1, 2, 3, 4\}$, direct integration of $\int_0^{\pi/2}\log(1 + \sin u)\cos^{k-1}u\,du$ and $I_k$ gives the stated closed forms; 40-digit quadrature evaluates $F(S^5) = 3.3574067854\ldots \ge 3.35740678$. Finally, $u - \frac{u^2}{2} \le \log(1 + \sin u) \le u - \frac{u^2}{2} + \frac{u^3}{6}$ on $[0, \frac{\pi}{2}]$ and Laplace's method on $J_m(k) := \int_0^{\pi/2} u^m \cos^{k-1}u\,du = (k-1)^{-(m+1)/2}\int_0^\infty t^m e^{-t^2/2}\,dt\,(1 + O(k^{-1}))$ yield $\log F(S^k) = \frac{\pi}{2} - \frac{\pi^{3/2}}{4\sqrt{2k}} + O(k^{-1}) \to \frac{\pi}{2}$.
+\end{proof}
+
+\begin{lemma}[Finite-$R$ Exact Sign-Rigidity Transfer and Universal $e^{\pi/2}$ Ceiling]
+\label{lem:finite-r-transfer}
+\mbox{}
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item \emph{(Zero-loss envelope transfer.)} Fix integers $d \ge 2$, $q \ge 2$, and a finite distinct set $U = \{u_1, \dots, u_m\} \subset S^{d-1}$ ($m \ge 2$) with pairwise angles $\theta_{ij} := \arccos(u_i \cdot u_j) \in (0, \pi]$. Suppose $D_0 \in \Cut_{m+q}$ is an $R$-independent cut metric on $U \cup O_q$ satisfying $D_0(o_a, o_b) = T > 0$ for $a \neq b$, $D_0(u_i, o_a) = M_{UO}$, and $D_0(u_i, u_j) = M_{UU}(\theta_{ij})$. Define the envelope
+  \begin{equation}
+    F(\theta) := T + M_{UU}(\theta) - 2M_{UO}.
+  \end{equation}
+  If $F(\theta) \ge \log(1 - \cos\theta)$ for all $\theta \in (0, \pi]$ with strict inequality $F(\theta) > \log(1 - \cos\theta)$ for all $\theta \in (0, \frac{\pi}{2})$, then there exists an explicit threshold $R_0(U) < \infty$ (independent of $q$ and $\beta$) such that for every $R \in [R_0(U), \infty)^m$ and every signed $\beta \in \Cut_{m+q}^* \setminus \{0\}$,
+  \begin{equation}
+    F_{P(X_R(U, O_q))}(\beta) \le e^T.
+  \end{equation}
+  \item \emph{(Two-vertex sign rigidity and exact $q \to \infty$ boundary limit.)} Set $\delta_{\min}(U) := \min_{i \neq j}(1 - u_i \cdot u_j) \in (0, 2]$ and $L_{\max}(U) := \max(\log 2, \log(1/\delta_{\min}(U)))$. Whenever $\log\cosh R_{\min} \ge \frac{m-1}{2}(L_{\max}(U) + \frac{\pi}{2})$, every signed $\beta \in \Cut_{m+q}^* \setminus \{0\}$ obeys $F_{P(X_R(U, O_q))}(\beta) \le e^{\pi/2}$. Consequently, for every integer $q \ge 1$,
+  \begin{equation}
+    \Fbdry(q) \le \min\!\big(e^{T_q^*},\; e^{\pi/2}\big) \qquad (e^{T_1^*} := 2), \qquad \text{and} \qquad \lim_{q \to \infty} \Fbdry(q) = e^{\pi/2}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(i)} Normalize $W(\beta) = 1$. Since $D_0 \in \Cut_{m+q}$ gives $\langle \beta, D_0 \rangle \le 0$,
+\[
+  \log F_{P(X_R(U, O_q))}(\beta) - T \le \sum_{x < y} \beta_{xy}\big(\log P_{xy} + T - (D_0)_{xy}\big).
+\]
+Set $\eta_i := \log\cosh R_i + T - M_{UO}$ and $\Delta_{ij}^{(R)} := F(\theta_{ij}) - \log(1 - \tanh R_i \tanh R_j\cos\theta_{ij})$ for $1 \le i < j \le m$. Evaluating the three blocks $(o_a, o_b)$, $(u_i, o_a)$, and $(u_i, u_j)$ and collecting $\eta_i$ with coefficient $d_i(\beta) = -\sum_{y \neq u_i} \beta_{u_i, y} \ge 0$ gives
+\[
+  \sum_{x < y} \beta_{xy}\big(\log P_{xy} + T - (D_0)_{xy}\big) = -\sum_{i=1}^m \eta_i d_i(\beta) - \sum_{1 \le i < j \le m} \beta_{ij}\Delta_{ij}^{(R)}.
+\]
+If $\theta_{ij} \in [\frac{\pi}{2}, \pi]$, then $\cos\theta_{ij} \le 0$ gives $1 - \tanh R_i \tanh R_j\cos\theta_{ij} \le 1 - \cos\theta_{ij}$, so $\Delta_{ij}^{(R)} \ge F(\theta_{ij}) - \log(1 - \cos\theta_{ij}) \ge 0$ for all $R_i, R_j > 0$. If $\theta_{ij} \in (0, \frac{\pi}{2})$, then $e^{F(\theta_{ij})} > 1 - \cos\theta_{ij}$ gives $\frac{1 - e^{F(\theta_{ij})}}{\cos\theta_{ij}} < 1$, so $\Delta_{ij}^{(R)} \ge 0$ whenever $\tanh^2 R_{\min} \ge \max_{\theta_{ij} < \pi/2} \max\big(0, \frac{1 - e^{F(\theta_{ij})}}{\cos\theta_{ij}}\big)$. With $\theta_{\min} := \min_{i < j} \theta_{ij} > 0$ and $F_{\mathrm{env}}(U) := \max_{i < j} F(\theta_{ij})$, every pair satisfies $\Delta_{ij}^{(R)} \le \Delta_{\max}(U) := F_{\mathrm{env}}(U) + \max(0, -\log(1 - \cos\theta_{\min}))$. Evaluating the two-vertex cut $S = \{u_i, u_j\}$ yields
+\[
+  \langle \beta, \delta_{\{u_i, u_j\}} \rangle = -d_i(\beta) - d_j(\beta) - 2\beta_{ij} \le 0 \implies \max(0, -\beta_{ij}) \le \frac{d_i(\beta) + d_j(\beta)}{2}.
+\]
+Splitting $\beta_{ij} = \beta_{ij}^+ - \beta_{ij}^-$ and using $\sum_{1 \le i < j \le m}(d_i + d_j) = (m - 1)\sum_{i=1}^m d_i$ gives
+\[
+  -\sum_{i=1}^m \eta_i d_i(\beta) - \sum_{i < j} \beta_{ij}\Delta_{ij}^{(R)} \le \sum_{i=1}^m d_i(\beta)\left(\frac{m - 1}{2}\Delta_{\max}(U) - \eta_i\right) \le 0
+\]
+once $\log\cosh R_{\min} \ge M_{UO} - T + \frac{m - 1}{2}\Delta_{\max}(U)$.
+
+\emph{(ii)} Lift $U \cup O_q$ to unit vectors in $S^{d+m+q-1}$ via the orthogonal Beltrami--Klein lift
+\[
+  z_i := \big((\tanh R_i)u_i,\; (\sech R_i)e_i,\; 0\big) \;\;(1 \le i \le m), \qquad z_a := (0,\; 0,\; f_a) \;\;(1 \le a \le q),
+\]
+where $\{e_1, \dots, e_m, f_1, \dots, f_q\}$ are orthonormal vectors orthogonal to $\R^d$. Then $z_i \cdot z_j = \tanh R_i \tanh R_j (u_i \cdot u_j)$ and $z_i \cdot z_a = z_a \cdot z_b = 0$. Let $\theta_{xy} := \arccos(z_x \cdot z_y) \in (0, \pi]$. Since $\theta \in \Cut_{m+q}$ is the spherical Crofton metric and $\theta_{ia} = \theta_{ab} = \frac{\pi}{2}$, subtracting $\frac{\pi}{2}\sum_{x<y}\beta_{xy} = -\frac{\pi}{2}$ from $\langle \beta, \theta \rangle \le 0$ gives $\sum_{1 \le i < j \le m} \beta_{ij}(\theta_{ij} - \frac{\pi}{2}) \le \frac{\pi}{2}$. Concavity of $\log(1 - \cos\theta)$ at $\theta = \frac{\pi}{2}$ yields $\log(1 - z_i \cdot z_j) \le \theta_{ij} - \frac{\pi}{2}$. Because $|\log(1 - z_i \cdot z_j)| \le L_{\max}(U)$ and $|\theta_{ij} - \frac{\pi}{2}| \le \frac{\pi}{2}$, applying $\max(0, -\beta_{ij}) \le \frac{1}{2}(d_i(\beta) + d_j(\beta))$ gives
+\begin{align*}
+  \log F_{P(X_R(U, O_q))}(\beta)
+  &\le \frac{\pi}{2} + \sum_{i=1}^m d_i(\beta)\!\left[\frac{m - 1}{2}\!\left(L_{\max}(U) + \frac{\pi}{2}\right) - \log\cosh R_i\right] \le \frac{\pi}{2}.
+\end{align*}
+Thus $\Fbdry(q) \le \min(e^{T_q^*}, e^{\pi/2})$ for every $q \ge 1$. Because duplicating an origin vertex with split weights preserves cut validity and $W(\beta)$, $q \mapsto \Fbdry(q)$ is nondecreasing. Lemma~\ref{lem:hemisphere-lb} gives $\lim_{q \to \infty} \Fbdry(q) \ge \sup_{k \ge 1} F(S^k) = e^{\pi/2}$, establishing equality.
+\end{proof}
+
+\subsection{Exact Planar Constant, Exact All-$q$ Constants, and Dimension Separation}
+
+For any random cut $S = A \cup O_1$ on $U \cup O_q$ where $A \subset S^{d-1}$ has $\Prob(u \in A) = p$ and $\Prob(u \in A, v \in A) = \phi(\theta_{uv})$ and each $o_a \in O_q$ joins $O_1$ independently with probability $s \in [0, \frac{1}{2}]$,
+\begin{equation}
+  \E[\delta_S(o_a, o_b)] = 2s(1 - s), \qquad \E[\delta_S(u_i, o_a)] = p + s - 2ps, \qquad \E[\delta_S(u_i, u_j)] = 2p - 2\phi(\theta_{ij}),
+\end{equation}
+combining to $2s(1 - s) + (2p - 2\phi(\theta)) - 2(p + s - 2ps) = 2s(2p - s) - 2\phi(\theta)$.
+
+\begin{theorem}[Exact $\HH^2$ Boundary Constant]
+\label{thm:h2-exact}
+Across all $q \ge 1$, all finite distinct $U \subset S^1$, and all signed $\beta \in \Cut_{|U|+q}^* \setminus \{0\}$,
+\begin{equation}
+  \Fbdry(\HH^2) = \frac{1}{4}\,e^{8G/\pi} = 2.5758842445914836\ldots
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For $q = 1$, Theorem~\ref{thm:gaussian-single}(iii) gives $\Fbdry(\HH^2, 1) \le 2 < \frac{1}{4}e^{8G/\pi}$. Fix $q \ge 2$ and finite distinct $U \subset S^1$. On $S^1$, a uniform random arc $A_p$ of normalized length $p \in [\frac{1}{4}, \frac{1}{2}]$ has pair overlap $\phi_p(\theta) = \max(0, p - \frac{\theta}{2\pi})$. Set $s(p) := 2p - \frac{1}{2} \in [0, \frac{1}{2}]$ and $\rho(p) := \frac{\pi^2}{\sin^2(\pi p)} \in [\pi^2, 2\pi^2]$, and integrate the independent $(A_p, \mathrm{Bern}(s(p)))$ cut against $\rho(p)\,dp$ over $[\frac{1}{4}, \frac{1}{2}]$ to form $D_0 \in \Cut_{m+q}$. Since $2s(p)(2p - s(p)) = 2p - \frac{1}{2}$ and $\frac{d}{dp}(-\pi\cot(\pi p)) = \rho(p)$, integration by parts gives
+\[
+  \int_{1/4}^{1/2} \left(2p - \frac{1}{2}\right)\rho(p)\,dp = \Big[-\!\left(2p - \tfrac{1}{2}\right)\pi\cot(\pi p)\Big]_{1/4}^{1/2} + 2\int_{1/4}^{1/2} \pi\cot(\pi p)\,dp = \log 2.
+\]
+For $\theta \in [\frac{\pi}{2}, \pi]$, $\frac{\theta}{2\pi} \in [\frac{1}{4}, \frac{1}{2}]$, so integrating by parts on $[\frac{\theta}{2\pi}, \frac{1}{2}]$ gives $2\int_{\theta/(2\pi)}^{1/2}(p - \frac{\theta}{2\pi})\rho(p)\,dp = -2\log\sin\frac{\theta}{2} = \log 2 - \log(1 - \cos\theta)$, forcing $F(\theta) = \log(1 - \cos\theta)$ identically on $[\frac{\pi}{2}, \pi]$. For $\theta \in (0, \frac{\pi}{2})$, $\phi_p(\theta) = p - \frac{\theta}{2\pi}$ throughout $[\frac{1}{4}, \frac{1}{2}]$, giving $F(\theta) = \int_{1/4}^{1/2}(\frac{\theta}{\pi} - \frac{1}{2})\rho(p)\,dp = \theta - \frac{\pi}{2} > \log(1 - \cos\theta)$ by strict concavity of $\log(1 - \cos\theta)$.
+
+Integrating $2s(p)(1 - s(p)) = -8p^2 + 8p - \frac{3}{2}$ by parts twice yields
+\begin{align*}
+  T &= \int_{1/4}^{1/2} \left(-8p^2 + 8p - \frac{3}{2}\right)\rho(p)\,dp \\
+    &= 2\log 2 + \frac{16}{\pi}\int_{\pi/4}^{\pi/2}\log\sin x\,dx
+     = -2\log 2 + \frac{16}{\pi}\int_{\pi/4}^{\pi/2}\log(2\sin x)\,dx.
+\end{align*}
+Substituting $\log(2\sin x) = -\sum_{n=1}^\infty \frac{\cos(2nx)}{n}$ integrates to $\frac{G}{2}$, so $T = \frac{8G}{\pi} - \log 4$. Lemma~\ref{lem:finite-r-transfer}(i) yields $\Fbdry(\HH^2) \le e^T = \frac{1}{4}e^{8G/\pi}$, and Lemma~\ref{lem:hemisphere-lb} at $k = 1$ gives the matching lower bound.
+\end{proof}
+
+For standard bivariate normal correlation $\cos\theta$ and threshold $t \ge 0$, integrating Plackett's identity~\cite{Pl54} from $-1$ to $\cos\theta$ ($r = \cos\psi$) gives
+\begin{equation}
+  \Phi_2(t, t; \cos\theta) = \frac{1}{2\pi}\int_\theta^\pi \exp\!\left(-\frac{t^2}{2\cos^2(\psi/2)}\right)d\psi,
+  \qquad \frac{\partial}{\partial t}\Phi_2(t, t; \cos\theta) = -2\phi(t)\,\Phi\!\left(-t\tan\frac{\theta}{2}\right).
+\end{equation}
+For $q \ge 2$, $j \in \{1, \dots, \lfloor q/2 \rfloor\}$, $t \ge 0$, and $\theta \in (0, \pi]$, set $s := j/q \in (0, \frac{1}{2}]$ and factor the normalized Gaussian cut ratio as
+\begin{align}
+  R_q(j, t; \theta) &:= \frac{b_q(j, \Phi(-t)) - 2\Phi_2(t, t; \cos\theta)}{c_q(j)} = \frac{1}{q} + \frac{q - 1}{q}\,G\!\left(\frac{j}{q}, t; \theta\right), \\
+  G(s, t; \theta) &:= \frac{2\Phi(-t) - s - \Phi_2(t, t; \cos\theta)/s}{1 - s}.
+\end{align}
+
+\begin{theorem}[Exact All-Dimension Finite-$q$ Boundary Constants and $O(q^{-1/2})$ Rate]
+\label{thm:all-q-exact}
+\mbox{}
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item \emph{(Universal monotonicity lemma.)} For every $\theta \in (\frac{\pi}{2}, \pi)$ and every $s \in (0, \frac{1}{2}]$, the maximum $g(s; \theta) := \max_{t \ge 0} G(s, t; \theta)$ is uniquely attained at $t^*(s, \theta) := \cot(\theta/2)\,\Phi^{-1}(1 - s)$, with $t^*(\frac{1}{2}, \theta) = 0$ and $g(\frac{1}{2}; \theta) = \frac{2\theta}{\pi} - 1$, and $s \mapsto g(s; \theta)$ is strictly increasing on $(0, \frac{1}{2}]$.
+  \item \emph{(Exact zero-gap formulas for all $q \ge 2$.)} For every even integer $q = 2m \ge 2$, setting $a_{2m} := \frac{m - 1}{2m - 1}$,
+  \begin{equation}
+    \Fbdry(2m) = \exp\!\left(\frac{m}{2m - 1}\,\max_{\theta \in (\pi a_{2m}, \pi]} \frac{\log(1 - \cos\theta)}{\frac{\theta}{\pi} - a_{2m}}\right).
+  \end{equation}
+  For every odd integer $q = 2m + 1 \ge 3$, setting $t_m(\theta) := \cot(\theta/2)\,\Phi^{-1}\!\big(\frac{m + 1}{2m + 1}\big)$,
+  \begin{equation}
+    \Fbdry(2m + 1) = \exp\!\left(\frac{m + 1}{2m + 1}\,\max_{\theta \in (\frac{\pi}{2}, \pi)} \frac{\log(1 - \cos\theta)}{b_{2m+1}(m, \Phi(-t_m(\theta))) - 2\Phi_2(t_m(\theta), t_m(\theta); \cos\theta)}\right).
+  \end{equation}
+  Table~\ref{tab:exact-q} records exact values for $q = 1, \dots, 7$. In particular, $\Fbdry(2) = 2.1160322575748946\ldots > (1 + \cos\frac{\pi}{7})^{7/6}$ (already exceeded in finite dimension $d = 51$: $\Fbdry(\HH^{51}, 2) \ge 2.11596861\ldots$), and $q = 7$ is the exact origin multiplicity crossing $\Fbdry(\HH^2)$: $\Fbdry(6) < \frac{1}{4}e^{8G/\pi} < \Fbdry(7)$.
+  \item \emph{(Exact $O(q^{-1/2})$ convergence rate to $e^{\pi/2}$.)} For every even integer $q \ge 52$,
+  \begin{equation}
+    \frac{\pi}{2} - \frac{\pi^{3/2}}{2\sqrt{q - 1}} \le \log \Fbdry(q) \le \frac{\pi}{2} - \frac{\pi^{3/2}}{2\sqrt{q - 1}} + \left(1 + \frac{11\pi}{6}\right)\frac{\pi}{2(q - 1)},
+  \end{equation}
+  and across all integers $q \to \infty$,
+  \begin{equation}
+    \lim_{q \to \infty}\sqrt{q}\left(\frac{\pi}{2} - \log\Fbdry(q)\right) = \frac{\pi^{3/2}}{2} \approx 2.78416400,
+    \qquad \Fbdry(q) = e^{\pi/2}\left(1 - \frac{\pi^{3/2}}{2\sqrt{q}} + O(q^{-1})\right).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Exact all-dimension boundary constants $\Fbdry(q) = e^{T_q}$ for $q = 1, \dots, 7$ ($T_q = \log\Fbdry(q)$).}
+\label{tab:exact-q}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}clllll@{}}
+\toprule
+$q$ & Parity & Optimal $\theta_q^*$ & Optimal $t_q^*$ & Exact $T_q = \log \Fbdry(q)$ & Exact $\Fbdry(q) = e^{T_q}$ \\
+\midrule
+$1$ & odd  & $\pi$           & ---               & $0.6931471806$ & $2$ (exact) \\
+$2$ & even & $2.6731758811$  & $0$               & $0.7495427585$ & $2.1160322576$ \\
+$3$ & odd  & $2.4665491854$  & $0.1511641522$    & $0.8157431466$ & $2.2608551950$ \\
+$4$ & even & $2.3658344023$  & $0$               & $0.8557234283$ & $2.3530760469$ \\
+$5$ & odd  & $2.2819336121$  & $0.1161380370$    & $0.8983097128$ & $2.4554491871$ \\
+$6$ & even & $2.2289856864$  & $0$               & $0.9252366090$ & $2.5224650277$ \\
+$7$ & odd  & $2.1805714365$  & $0.0938332512$    & $0.9552448137$ & $2.5993068510$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+\emph{(i)} Fix $\theta \in (\frac{\pi}{2}, \pi)$ and $s \in (0, \frac{1}{2}]$. Differentiating gives $\frac{\partial G}{\partial t} = \frac{2\phi(t)}{1 - s}[\frac{1}{s}\Phi(-t\tan\frac{\theta}{2}) - 1]$. For $s = \frac{1}{2}$ this is nonpositive on $[0, \infty)$, so $t^* = 0$ and $g(\frac{1}{2}; \theta) = \frac{2\theta}{\pi} - 1$. For $s \in (0, \frac{1}{2})$, the bracket decreases strictly from $\frac{1}{2s} - 1 > 0$ to $-1$, vanishing uniquely at $t^* = z\cot(\theta/2)$ with $z := \Phi^{-1}(1 - s) > 0$. By the envelope theorem,
+\[
+  \frac{d}{ds}g(s; \theta) = \frac{\partial G}{\partial s}(s, t^*; \theta) = \frac{N(s; \theta)}{(1 - s)^2},
+  \qquad N(s; \theta) := \big(2\Phi(-t^*) - 1\big) + \frac{1 - 2s}{s^2}\Phi_2(t^*, t^*; \cos\theta),
+\]
+satisfying $N(s; \frac{\pi}{2}) = N(s; \pi) = 0$. Differentiating with respect to $\theta \in (\frac{\pi}{2}, \pi)$ at fixed $s$ gives
+\[
+  \frac{\partial N}{\partial \theta}(s; \theta) = \frac{1}{2\pi s^2}\exp\!\left(-\frac{z^2}{2\sin^2(\theta/2)}\right) B_s(\theta),
+  \qquad B_s(\theta) := \frac{s(1 - s)z}{\phi(z)\sin^2(\theta/2)} - (1 - 2s),
+\]
+which strictly decreases in $\theta \in (\frac{\pi}{2}, \pi)$. Using the Komatsu--Birnbaum Mills bound $h(z) = \frac{s}{\phi(z)} > \frac{2}{z + \sqrt{z^2 + 4}}$ (proved from $\frac{d}{dz}[\Phi(-z) - \frac{2\phi(z)}{z + \sqrt{z^2 + 4}}] < 0$) together with $1 - s = \Phi(z) < \frac{(\sqrt{z^2 + 4} + z)^2}{8} = \frac{2}{(\sqrt{z^2 + 4} - z)^2}$ (since $\frac{d}{dz}\frac{(\sqrt{z^2+4}+z)^2}{8} > \frac{1}{2} > \phi(z)$ for $z > 0$) gives $B_s(\frac{\pi}{2}) > 1 - \frac{(\sqrt{z^2+4}-z)^2}{2}(1 - s) > 0$. By Rolle's theorem, $N(s; \theta) > 0$ throughout $(\frac{\pi}{2}, \pi)$, so $\frac{d}{ds}g(s; \theta) > 0$.
+
+\emph{(ii)} For the upper bounds: when $q = 2m$, taking the Goemans--Williamson~\cite{GW95} hemisphere cut $A_g = \{g \cdot u \ge 0\}$ paired with a uniform $m$-subset $O_1 \subset O_{2m}$ weighted by $w_{2m}^* := \max_{\theta \in (\pi a_{2m}, \pi]} \frac{\log(1 - \cos\theta)}{\theta/\pi - a_{2m}}$ yields $D_0 \in \Cut_{|U|+2m}$ with $D_0(o_a, o_b) = T_{2m} := \frac{m}{2m - 1}w_{2m}^*$ and linear envelope $F(\theta) = w_{2m}^*(\frac{\theta}{\pi} - a_{2m})$. This line is tangent to the strictly concave $\log(1 - \cos\theta)$ at $\theta_{2m}^* \in (\frac{\pi}{2}, \pi)$ and lies strictly above it elsewhere, so Lemma~\ref{lem:finite-r-transfer}(i) yields $\Fbdry(2m) \le e^{T_{2m}}$.
+
+When $q = 2m + 1 \ge 3$, set $s_m := \frac{m}{2m + 1}$, $z_m := \Phi^{-1}(1 - s_m)$, and $H(\theta, t) := b_{2m+1}(m, \Phi(-t)) - 2\Phi_2(t, t; \cos\theta)$. For $t \in (0, z_m)$, $p = \Phi(-t)$ obeys $|p - s_m| < \frac{1}{2(2m+1)}$, giving $H(\frac{\pi}{2}, t)/c_{2m+1}(m) > \frac{1}{q}(1 - \frac{1}{2(m+1)}) > 0$. Writing both even and odd objectives via $R_q(j, t; \theta) = \frac{1}{q} + \frac{q-1}{q}G(j/q, t; \theta)$, part~(i) gives $g(s_m; \theta) < g(\frac{1}{2}; \theta) < 1$ and hence $R_{2m+1}(m, t_m(\theta); \theta) < R_{2m}(m, 0; \theta)$ at every $\theta \in (\frac{\pi}{2}, \pi)$, forcing $T_{2m+1} > T_{2m} \ge T_2 > \log 2$ and placing the odd-$q$ maximum at an interior point $\theta_q^* \in (\frac{\pi}{2}, \pi)$. Setting $t_q^* := t_m(\theta_q^*)$ and $w_q^* := T_q / c_q(m)$ and taking the single halfspace cut $A_{g, t_q^*}$ paired with a uniform $m$-subset $O_1 \subset O_{2m+1}$ gives $D(\theta) := w_q^* H(\theta, t_q^*) - \log(1 - \cos\theta)$ satisfying $D(\theta_q^*) = D'(\theta_q^*) = 0$ and $D'(\theta) = \cot\frac{\theta}{2}(Q(\theta) - 1)$, where $Q(\theta) := \frac{w_q^*}{\pi}\tan\frac{\theta}{2}\exp(-\frac{(t_q^*)^2}{2\cos^2(\theta/2)})$. Since $(\log Q)'(\theta) = \frac{1 - (t_q^*)^2\tan^2(\theta/2)}{\sin\theta}$, $Q(\theta)$ rises strictly on $(0, 2\arctan(1/t_q^*))$ and falls strictly on $(2\arctan(1/t_q^*), \pi)$. Because $t_q^*\tan\frac{\theta_q^*}{2} = z_m \le \Phi^{-1}(\frac{2}{3}) \approx 0.43072730 < 1$, it follows that $\theta_q^* < 2\arctan(1/t_q^*)$ and $Q'(\theta_q^*) > 0$; thus $Q(\theta) < 1$ on $(0, \theta_q^*)$ (so $D$ decreases to $D(\theta_q^*) = 0$ and stays strictly positive on $(0, \theta_q^*)$), while on $(\theta_q^*, \pi)$ unimodality of $Q$ implies $Q(\theta) - 1$ changes sign at most once from $+$ to $-$, forcing $\min_{[\theta_q^*, \pi]} D = \min(0, D(\pi))$. At $\theta = \pi$, $\Phi_2(t_q^*, t_q^*; -1) = 0$ and $t_q^* = z_m\cot(\theta_q^*/2) < z_m$ give $\Phi(-t_q^*) > s_m$, so $H(\pi, t_q^*)/c_q(m) > b_q(m, s_m)/c_q(m) = \frac{2m^2+m+1}{2m^2+3m+1} \ge \frac{11}{14}$ for all $m \ge 3$; hence $D(\pi) > (\frac{11}{14})T_6 - \log 2 > 0$ for all $m \ge 3$ (and $D(\pi) = 0.02458134\ldots > 0$, $0.09442267\ldots > 0$ directly at $q = 3, 5$). Lemma~\ref{lem:finite-r-transfer}(i) yields $\Fbdry(2m + 1) \le e^{T_{2m+1}}$.
+
+For the matching lower bounds, fix $\theta_0 \in (\frac{\pi}{2}, \pi)$, partition $S^k = \bigsqcup_{i=1}^N E_i$ ($k \ge 4$) into cells of diameter $\le \varepsilon < \theta_0 / 4$ with representatives $u_i \in E_i$ and measures $w_i = \sigma_k(E_i)$, and set $\beta_{u_i, u_j} = 2M\iint_{E_i \times E_j} Z_k^{-1}\1_{\theta(u, v) \ge \theta_0}\,d\sigma_k^2$, $\beta_{u_i, o_a} = -\frac{2M}{q}w_i$, and $\beta_{o_a, o_b} = \frac{M - 1}{\binom{q}{2}}$. By spherical polarization~\cite{BT76} (Lemma~\ref{lem:hemisphere-lb}(i)), $\beta \in \Cut_{N+q}^*$ holds for $M = M_{q, k}(\theta_0)$, where $M_{q, k}(\theta_0)^{-1}$ maximizes $\frac{1}{c_q(j)}\big(b_q(j, p_k(\alpha)) - 2\E_{S^k}[\phi_{k, \alpha}(\theta) \mid \theta \ge \theta_0]\big)$ over $1 \le j \le \lfloor q/2 \rfloor$ and $\alpha \in (0, \frac{\pi}{2}]$, with $\phi_{k, \alpha}(\theta) = \frac{1}{\pi}\int_{\theta/2}^\alpha (1 - \frac{\cos^2\alpha}{\cos^2 v})^{(k-1)/2}dv$ ($\theta \le 2\alpha$). Scaling $\alpha$ by $u = \sqrt{k}\cos\alpha$ gives $p_k(\alpha) \to \Phi(-u)$ and $\phi_{k, \alpha}(\theta) \to \Phi_2(u, u; \cos\theta)$ uniformly on compact $u$-intervals $[0, U_0]$, with uniform Gaussian tail $p_k(\alpha) \le \sqrt{2}\Phi(-u/\sqrt{2})$. For the far tail $u > U_0$, nonnegativity of $\phi_{k,\alpha}$ and $1 \le j \le \lfloor q/2 \rfloor$ give $\frac{1}{c_q(j)}\big(b_q(j, p_k(\alpha)) - 2\E_{S^k}[\phi_{k,\alpha}(\theta) \mid \theta \ge \theta_q^*]\big) \le \frac{2(q-1)}{q-j}\,p_k(\alpha) < 4\sqrt{2}\,\Phi(-u/\sqrt{2})$, which falls strictly below the positive interior value $R_q(\lfloor q/2 \rfloor, t_q^*; \theta_q^*) = \frac{\log(1-\cos\theta_q^*)}{T_q} > 0$ uniformly in $k$ once $U_0$ is chosen sufficiently large. Hence only the compact interval $[0, U_0]$ contributes to the $\limsup$, giving
+\[
+  \limsup_{k \to \infty} M_{q, k}(\theta_q^*)^{-1} \le \max_{1 \le j \le \lfloor q/2 \rfloor}\;\sup_{u \ge 0}\; R_q(j, u; \theta_q^*) = R_q(\lfloor q/2 \rfloor, t_q^*; \theta_q^*)
+\]
+by~(i). Hence $\Fbdry(q) \ge e^{T_q}$. (At $q = 2$, $j = 1$, $\alpha = \frac{\pi}{2}$ maximizes the cap ratio for every finite $k$, giving $\Fbdry(\HH^{51}, 2) \ge 2.11596861\ldots$ at $k = 50$, $\theta_0 = 2.664$.)
+
+\emph{(iii)} On $[0, \frac{\pi}{2}]$, differentiating $f_{\mathrm{lb}}(u) = \log(1 + \sin u) - (u - \frac{u^2}{2})$ via $x = \tan(u/2)$ and $f_{\mathrm{ub}}(u) = u - \frac{u^2}{2} + \frac{u^3}{6} - \log(1 + \sin u)$ twice gives $u - \frac{u^2}{2} \le \log(1 + \sin u) \le u - \frac{u^2}{2} + \frac{u^3}{6}$. For even $q \ge 52$, set $a := \frac{\pi}{2(q - 1)} < \frac{1}{32}$ and $u := \theta - \frac{\pi}{2}$ in~(ii), so $T_q = (\frac{\pi}{2} + a)\max_{u \in (0, \pi/2]}\frac{\log(1 + \sin u)}{u + a}$. Testing $u_0 := \sqrt{2a}$ gives $T_q \ge \frac{\pi}{2} - \frac{\pi^{3/2}}{2\sqrt{q - 1}}$. Splitting $(0, \frac{\pi}{2}]$ at $\delta := 4\sqrt{2a} < 1$, concavity gives $\frac{\log(1 + \sin u)}{u + a} < 1 - \sqrt{2a}$ on $[\delta, \frac{\pi}{2}]$, while setting $c := \frac{1}{2} - \frac{\delta}{6}$ and applying AM-GM in $y = u + a$ gives $\frac{a + c u^2}{u + a} \ge \sqrt{2a} - \frac{11}{3}a$ on $(0, \delta]$, proving the upper bound. Monotonicity $\Fbdry(2m) \le \Fbdry(2m + 1) \le \Fbdry(2m + 2)$ extends the asymptotic rate to all integers $q$.
+\end{proof}
+
+\subsection{Continuum-Certified $S^2$ and $S^3$ Duality and Dimension Separation}
+
+From the 1D spherical cap-overlap integral $\phi_{k, \alpha}(\theta) = \frac{1}{\pi}\int_{\theta/2}^\alpha (1 - \frac{\cos^2\alpha}{\cos^2 v})^{(k-1)/2}dv$ ($0 \le \theta \le 2\alpha \le \pi$, and $0$ for $\theta \ge 2\alpha$), $\theta \mapsto \phi_{k, \alpha}(\theta)$ is strictly decreasing on $[0, 2\alpha]$ and satisfies closed forms on $S^2$ and $S^3$:
+\begin{align}
+  k = 2:\quad & p_2(\alpha) = \frac{1 - \cos\alpha}{2}, & \phi_{2, \alpha}(\theta) &= \frac{1}{2} - \frac{\psi}{2\pi} - \frac{\beta}{\pi}\cos\alpha, \\
+  && \cos\beta &= \cot\alpha\tan\frac{\theta}{2}, \quad \cos\psi = \frac{\cos\theta - \cos^2\alpha}{\sin^2\alpha}, \nonumber\\
+  k = 3:\quad & p_3(\alpha) = \frac{\alpha - \sin\alpha\cos\alpha}{\pi}, & \phi_{3, \alpha}(\theta) &= \frac{1}{\pi}\left(\alpha - \frac{\theta}{2} - \sin\alpha\cos\alpha + \cos^2\alpha\tan\frac{\theta}{2}\right).
+\end{align}
+Pairing finite positive rational atoms $\{(\alpha_r, s_r, w_r)\}_{r=1}^K$ ($\alpha_r \in (0, \frac{\pi}{2}]$, $s_r \in (0, \frac{1}{2}]$, $w_r > 0$) as uniform caps of radius $\alpha_r$ on $S^k$ with independent $\mathrm{Bern}(s_r)$ origin splits produces $D_0 \in \Cut_{m+q}$ with exact rational cost $T = \sum_{r=1}^K 2s_r(1 - s_r)w_r$ and nondecreasing envelope
+\begin{equation}
+  F(\theta) = \sum_{r=1}^K w_r\big[2s_r(2p_k(\alpha_r) - s_r) - 2\phi_{k, \alpha_r}(\theta)\big].
+\end{equation}
+
+\begin{theorem}[Continuum-Certified $S^2$/$S^3$ Bounds and Consecutive-Dimension Separation]
+\label{thm:s2-s3-sep}
+\mbox{}
+\begin{enumerate}[leftmargin=1.8em,label=(\roman*)]
+  \item The 19-atom rational certificate on $S^2$ ($T = \frac{68613287}{62500000} = 1.097812592$) and the 14-atom rational certificate on $S^3$ ($T = \frac{7498369}{6250000} = 1.19973904$) listed in Table~\ref{tab:s2-s3-certs} satisfy $F(0) > \log(1 - \cos(\pi/64))$ and $F(\theta_a) > \log(1 - \cos\theta_b)$ across adaptive dyadic partitions of $[\frac{\pi}{64}, \pi]$ ($535$ leaf intervals on $S^2$ and $502$ on $S^3$) under 25-digit interval-arithmetic verification (Appendix~\ref{app:verifier}). Combined with Lemma~\ref{lem:finite-r-transfer}(i) and Lemma~\ref{lem:hemisphere-lb}(ii),
+  \begin{align}
+    2.89521184 &\le \Fbdry(\HH^3) \le \exp\!\left(\frac{68613287}{62500000}\right) \le 2.99760187 < 3, \\
+    3.10047552 &\le \Fbdry(\HH^4) \le \exp\!\left(\frac{7498369}{6250000}\right) \le 3.31925062.
+  \end{align}
+  \item Combining $\Fbdry(\HH^1) = 2$, Theorem~\ref{thm:h2-exact}, part~(i), the bound $\Fbdry(\HH^6) \ge F(S^5) \ge 3.35740678$ from Lemma~\ref{lem:hemisphere-lb}(ii), and Lemma~\ref{lem:finite-r-transfer}(ii) establishes the strict consecutive-dimension separation ladder
+  \begin{equation}
+    2 = \Fbdry(\HH^1) < \frac{1}{4}e^{8G/\pi} = \Fbdry(\HH^2) < \Fbdry(\HH^3) < \Fbdry(\HH^4) < \Fbdry(\HH^6) < e^{\pi/2}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Exact rational spherical-cap certificates $(\alpha_r / \pi, s_r, w_r)$ on $S^2$ ($K = 19$) and $S^3$ ($K = 14$).}
+\label{tab:s2-s3-certs}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rlll@{\qquad}rlll@{}}
+\toprule
+\multicolumn{4}{c}{$S^2$ certificate ($T = 68613287 / 62500000$)} & \multicolumn{4}{c}{$S^3$ certificate ($T = 7498369 / 6250000$)} \\
+\cmidrule(r){1-4}\cmidrule(l){5-8}
+$r$ & $\alpha_r / \pi$ & $s_r$ & $w_r$ & $r$ & $\alpha_r / \pi$ & $s_r$ & $w_r$ \\
+\midrule
+ 1 & $11/40$  & $1/100$  & $6753/20000$   &  1 & $3/10$   & $3/100$  & $58057/100000$ \\
+ 2 & $29/100$ & $1/25$   & $1271/3125$    &  2 & $63/200$ & $1/20$   & $21291/50000$  \\
+ 3 & $3/10$   & $1/20$   & $987/5000$     &  3 & $33/100$ & $2/25$   & $20883/50000$  \\
+ 4 & $63/200$ & $2/25$   & $19683/50000$  &  4 & $69/200$ & $11/100$ & $1433/4000$    \\
+ 5 & $33/100$ & $11/100$ & $23647/100000$ &  5 & $9/25$   & $7/50$   & $8339/25000$   \\
+ 6 & $17/50$  & $13/100$ & $10039/100000$ &  6 & $3/8$    & $9/50$   & $30327/100000$ \\
+ 7 & $17/50$  & $7/50$   & $3973/50000$   &  7 & $39/100$ & $21/100$ & $974/3125$     \\
+ 8 & $71/200$ & $17/100$ & $16059/50000$  &  8 & $41/100$ & $13/50$  & $35771/100000$ \\
+ 9 & $37/100$ & $1/5$    & $221/1250$     &  9 & $17/40$  & $3/10$   & $5023/25000$   \\
+10 & $19/50$  & $11/50$  & $9181/50000$   & 10 & $11/25$  & $17/50$  & $12961/50000$  \\
+11 & $79/200$ & $1/4$    & $4539/20000$   & 11 & $91/200$ & $19/50$  & $4427/20000$   \\
+12 & $81/200$ & $7/25$   & $629/5000$     & 12 & $47/100$ & $21/50$  & $4613/20000$   \\
+13 & $21/50$  & $31/100$ & $101/400$      & 13 & $97/200$ & $23/50$  & $21683/100000$ \\
+14 & $87/200$ & $7/20$   & $14137/100000$ & 14 & $1/2$    & $1/2$    & $11569/100000$ \\
+15 & $89/200$ & $37/100$ & $511/3125$     &    &          &          &                \\
+16 & $23/50$  & $41/100$ & $817/4000$     &    &          &          &                \\
+17 & $19/40$  & $11/25$  & $2197/12500$   &    &          &          &                \\
+18 & $97/200$ & $23/50$  & $2053/20000$   &    &          &          &                \\
+19 & $1/2$    & $1/2$    & $12797/100000$ &    &          &          &                \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}
+Because both $F(\theta)$ and $\log(1 - \cos\theta)$ are nondecreasing on $(0, \pi]$, the two conditions $F(0) > \log(1 - \cos\theta_0)$ (with $\theta_0 = \frac{\pi}{64}$) and $F(\theta_a) > \log(1 - \cos\theta_b)$ on every subinterval $[\theta_a, \theta_b]$ of a finite cover of $[\theta_0, \pi]$ certify $F(\theta) > \log(1 - \cos\theta)$ everywhere on $(0, \pi]$. Interval-arithmetic verification at 25-digit precision confirms strictly positive lower margins on $(0, \frac{\pi}{64}]$ and across all $535$ dyadic subintervals for $S^2$ and $502$ for $S^3$ (minimum interval gap $> 6.6 \times 10^{-6}$ on $S^2$ and $> 2.1 \times 10^{-7}$ on $S^3$). Lemma~\ref{lem:finite-r-transfer}(i) yields the upper bounds in~(i), while Lemma~\ref{lem:hemisphere-lb}(ii) supplies the matching lower bounds and the strict separation in~(ii), using $\Fbdry(\HH^1) = \Fmax(2) = 2$ (as $|S^0| = 2$).
+\end{proof}
